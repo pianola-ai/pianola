@@ -1,0 +1,11 @@
+{
+  "name": "software-factory",
+  "owner": { "name": "owner" },
+  "plugins": [
+    {
+      "name": "issue-workflow",
+      "source": "./",
+      "description": "Mock plugin: a coordinator, a developer and a reviewer working on one issue"
+    }
+  ]
+}
