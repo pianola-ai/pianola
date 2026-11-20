@@ -1,5 +1,4 @@
 {
   "name": "issue-workflow",
-  "version": "0.0.1",
   "description": "Mock plugin: a coordinator, a developer and a reviewer working on one issue"
 }
