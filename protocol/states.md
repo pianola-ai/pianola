@@ -1,0 +1,14 @@
+# Issue states
+
+The coordinator decides what to do from the state of the issue. The plugin uses the abstract states below. Each project maps them to the statuses of its tracker with the keys `workflow.status.<state>` of the project file.
+
+| State | Meaning | Set by |
+|-------|---------|--------|
+| ready | the issue can be started | the project, before the plugin |
+| in_progress | a developer is working on the issue | the coordinator, when it starts the developer |
+| in_review | the pull request waits for the reviewer | the developer, as the last step |
+| changes_requested | the reviewer found problems to fix | the reviewer |
+| human_review | the review is positive and waits for the user or for the merge | the reviewer |
+| done | the pull request is merged | the coordinator, after the merge |
+
+Several states can be mapped to the same tracker status, if the project has no separate one.
