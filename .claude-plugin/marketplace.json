@@ -5,7 +5,7 @@
     {
       "name": "issue-workflow",
       "source": "./",
-      "description": "Mock plugin: a coordinator, a developer and a reviewer working on one issue"
+      "description": "Takes the issues of a project from ready to merged, with a coordinator skill and a developer and a reviewer agent working in separate contexts"
     }
   ]
 }

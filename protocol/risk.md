@@ -15,6 +15,12 @@ A pull request can be promoted from cold to hot, never the other way:
 
 The reviewer says in its report whether the pull request must be promoted, and why.
 
+## How the level is recorded
+
+- The level of an issue is its label. It is assigned when the issue is written.
+- A promotion changes the label to hot, and the coordinator writes a `Promoted to hot:` comment in the issue with the reason.
+- Only the user changes a label from hot back to cold.
+
 ## What the level changes
 
 After a positive review:

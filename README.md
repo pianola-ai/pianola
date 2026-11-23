@@ -1,49 +1,67 @@
 # issue-workflow
 
-Mock plugin for Claude Code. It checks how plugins are installed and how a coordinator, a developer and a reviewer work in separate contexts.
+A Claude Code plugin that takes the issues of a project from "ready" to "merged". Three parts do the work, each in its own context: a coordinator, a developer and a reviewer.
 
-## Components
+Status: draft. The parts have been written and reviewed on paper, and the flow has not been run end to end yet.
 
-- `coordinator` agent: reads the issue state and launches the developer or the reviewer.
-- `developer` agent: executes a trivial task and writes `dev-report.md`.
-- `reviewer` agent: randomly approves or requests changes, writing `review.md`.
-- `coordinate-issue` skill: slash command that launches the coordinator.
+## What it contains
 
-The agents exchange information only through files in `.mock-workflow/issue-<id>/`.
+- **`coordinate`** (skill): runs in your own session. It chooses which ready issues to start, launches the developer and the reviewer as subagents, checks what they report against the facts, brings the hot pull requests to you, merges the cold ones when the project allows it, and checks the cleanup after each merge. It does not write or review code.
+- **`developer`** (agent): takes one issue to a pull request with tests. It also addresses a review and cleans up its workspace after the merge.
+- **`reviewer`** (agent): checks a pull request against its issue and the project's rules, writes its report on the pull request, and sets the state of the issue. It also re-checks after the fixes.
+- **`protocol/`**: documents shared by the agents: the project file, the comments, the issue states, the risk levels, the final reports and the safety rules.
+- **`trackers/` and `pull_requests/`**: profiles with the default commands and the rendering rules of a tracker (Jira) and of a pull request host (GitHub).
 
-## Install locally (CLI and desktop app)
+## How a project configures it
 
-Register the marketplace (this folder):
+Everything that changes from project to project is in one file at the root of the project: `.software-factory/project.md`.
+
+- The YAML header holds values and commands, such as how to read an issue, how a workspace is created, the names of the states and the model of each agent.
+- The body holds the project's rules in words, in sections: "All agents", "Coordinator", "Developer", "Reviewer" and "Risk".
+
+A key that the project does not set takes the default of the tracker or pull request profile. `protocol/project-file.md` explains the file and lists the placeholders used in the commands.
+
+## Requirements
+
+- `git`
+- `gh`, the GitHub command line, for the GitHub profile
+- `acli`, the Atlassian command line, for the Jira profile
+
+## Install
+
+Register the marketplace, which is this repository, then install the plugin at user scope:
 
 ```powershell
 claude plugin marketplace add <path-to-this-repository>
 ```
 
-Install the plugin at user scope:
-
 ```powershell
 claude plugin install issue-workflow@software-factory --scope user
 ```
 
-## Quick test with the CLI only
-
-```powershell
-claude --plugin-dir <path-to-this-repository>
-```
-
-After editing files, run `/reload-plugins` in the session.
-
-## Install from GitHub
+From GitHub, in a Claude Code session:
 
 ```
 /plugin marketplace add sakamura-ai/software-factory
 /plugin install issue-workflow@software-factory
 ```
 
+To pick up a new commit, update the marketplace and the plugin, then open a new session:
+
+```powershell
+claude plugin marketplace update software-factory
+```
+
+```powershell
+claude plugin update issue-workflow@software-factory
+```
+
 ## Use
 
+In a project that has its `.software-factory/project.md`:
+
 ```
-/issue-workflow:coordinate-issue 1
+/issue-workflow:coordinate
 ```
 
-Expected result: a sequence of statuses (`IN_DEVELOPMENT`, `IN_REVIEW`, possibly `CHANGES_REQUESTED` again) ending in `DONE` or `DONE_FORCED`.
+Pass issue references to work only on those: `/issue-workflow:coordinate XXX-24 XXX-25`. If you only ask which issue is next, the coordinator answers and asks whether to start.

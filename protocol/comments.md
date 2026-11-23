@@ -16,6 +16,9 @@ The free text after the colon follows `language.texts` from the project file, li
 | Review done | Reviewer | issue | one line: the outcome and the link to the review comment in the pull request |
 | Re-check | Reviewer | pull request | for each point reported before, whether it is resolved, in the format below |
 | Re-check done | Reviewer | issue | one line: the outcome and the link to the re-check comment in the pull request |
+| Promoted to hot | Coordinator | issue | one line: why the pull request is hot |
+| Merged | Coordinator | issue | one line with the pull request that was merged |
+| Cleanup done | Coordinator | issue | one line, written after checking that nothing remains |
 
 ## To test
 
@@ -57,4 +60,8 @@ The comment starts with `[Reviewer] Re-check:` followed by the issue reference a
 
 `[Reviewer] Re-check done: <outcome>, details: <link to the re-check comment>`. It ends like a `Review done:` line, with `To test it: <command to start it>`, when an environment for the user was prepared.
 
-<!-- the orchestrator rows: added when the coordinator is discussed -->
+## Coordinator comments
+
+- `[Coordinator] Promoted to hot: <reason>`, written in the issue, together with the change of the label, when a pull request becomes hot because of its files or the reviewer's judgment.
+- `[Coordinator] Merged: PR #<n>`, written in the issue when the pull request is merged.
+- `[Coordinator] Cleanup done:`, written in the issue after checking that no worktree, branch or environment of the issue remains.

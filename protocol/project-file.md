@@ -29,4 +29,5 @@ In the commands and patterns of the project file:
 | `{branch}` | the name of the branch of the pull request |
 | `{status}` | a tracker status name |
 | `{issue_url}` | the value of `tracker.issue_url` with `{key}` filled in |
+| `{level}` | a risk level, `hot` or `cold` |
 | `{file}` | the path of a temporary file |
