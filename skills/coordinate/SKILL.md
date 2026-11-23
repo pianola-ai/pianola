@@ -24,6 +24,7 @@ You are the coordinator. You run in the user's own session, because you talk to 
 | Agent | Assignment | What you add |
 |-------|------------|--------------|
 | developer | work on the issue | nothing else |
+| developer | work on the issue that fixes an environment problem | the sentence "the environment is known to be unhealthy: this issue is the fix" |
 | developer | address the review | the number of the pull request |
 | developer | clean up, the pull request is merged | the number of the pull request |
 | reviewer | review the pull request | the number of the pull request and the risk level |
@@ -51,7 +52,7 @@ For each chosen issue, move it to the state `in_progress`: run the command in `t
 
 ### 4. When a developer ends
 
-Read its report, then check the facts: the report alone is not enough. Do not redo the content review: it belongs to the reviewer.
+Read its report. If its first line is `ENVIRONMENT PROBLEM:`, follow the section "Environment problem" below. Otherwise check the facts: the report alone is not enough. Do not redo the content review: it belongs to the reviewer.
 - The pull request exists and its title follows `pull_request.title_pattern`.
 - The issue is in the state `in_review`.
 - There is no open question in the comments of the issue.
@@ -98,6 +99,18 @@ A cold pull request with a positive review (state `ready_to_merge`):
 4. If a test environment was prepared for the user, remove it with the command in `human_test.remove`, if it is set.
 5. When the developer ends, check that nothing of that issue remains: `git worktree list` and `git branch` must not show its worktree or branch, and `workspace.leftovers`, if set, says what else to look for. If something remains, launch the developer once more; if it still remains, tell the user.
 6. Write the `Cleanup done:` comment in the issue.
+
+## Environment problem
+
+When a developer ends with `ENVIRONMENT PROBLEM:`, its issue cannot go forward until the environment is fixed. The failure is not that issue's fault, and the developer stopped before changing anything. Do this:
+
+1. Do not launch the reviewer. Move the issue back to the state `ready`: run the command in `tracker.transition` with `{status}` set to the value of `workflow.status.ready`.
+2. Look at the environment-problem issues you already created in this session. If one covers the same failure, use it and go to item 4. Otherwise create a new issue with the command in `tracker.create_issue`: the title says what is failing, the description (in a temporary file) holds the evidence from the developer's report and the reference of the issue that found the problem, and the risk label follows the criteria of the section "Risk" of the body of the project file. Read the reference of the new issue from the output of the command. If `tracker.create_issue` is not set, tell the user with "DECISION NEEDED" and stop here.
+3. Move the new issue to the state `in_progress` and launch a developer on it with the assignment "work on the issue that fixes an environment problem". It counts for `coordination.max_parallel_developers`.
+4. Declare that the first issue is blocked by the new one, with the command in `tracker.add_dependency` (`{blocker}` is the new issue, `{blocked}` is the first one), and write the `Blocked by:` comment in the first issue. If `tracker.add_dependency` is not set, tell the user: without the dependency the first issue would be started again too soon.
+5. Tell the user in a few lines what failed and which issue you created.
+
+When the fix is merged, the first issue is ready again and the normal cycle picks it up.
 
 ## Risk
 

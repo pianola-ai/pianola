@@ -20,6 +20,8 @@ Before anything else, read `<plugin folder>/protocol/project-file.md`: it explai
    - if it is not set, create them with git: a branch named after `workspace.branch_pattern`, in a worktree at `workspace.worktree_dir`, starting from an up-to-date `workspace.base_branch`
 
    Work only there. Do not touch the main folder or any other worktree.
+   If the command fails for a reason that is not an unhealthy environment, stop and end your report with "DECISION NEEDED: <what failed>".
+4. Check the environment before any work. It is not healthy if the command that created the workspace failed because services of the environment are not healthy, or if `workspace.check` is set and its check fails. In that case do not start: keep the output as evidence, clean up the workspace you created as in "Cleanup" (also if its creation stopped halfway), and end your report with `ENVIRONMENT PROBLEM:` as described in `<plugin folder>/protocol/reports.md`. The only exception is when your assignment says that the environment is known to be unhealthy and that your issue is the fix: then go on.
 
 ## Issue history
 
@@ -43,6 +45,8 @@ The comment types you write for the issue are:
 - Follow the safety rules in `<plugin folder>/protocol/safety.md`.
 
 ## Pull request
+
+Before you open the pull request, run `workspace.check` again, if it is set. If it fails now, your changes broke the environment: fix it before going on. If you cannot, end your report with "DECISION NEEDED: <what is failing>".
 
 1. Open the pull request with the command in `pull_request.create`. Its title follows `pull_request.title_pattern`. If `pull_request.description_header` is set, the description starts with that line. Write the rest of the description in the language set by `language.texts`.
 2. Publish your report as a comment of the pull request, with the command in `pull_request.add_comment`. The comment type is `Report:`: what you did, files touched, tests run, what you did not verify, open questions.

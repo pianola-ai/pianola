@@ -30,4 +30,8 @@ In the commands and patterns of the project file:
 | `{status}` | a tracker status name |
 | `{issue_url}` | the value of `tracker.issue_url` with `{key}` filled in |
 | `{level}` | a risk level, `hot` or `cold` |
+| `{summary}` | the title of an issue to create |
+| `{label}` | the risk label of an issue to create: `risk.label` with `{level}` filled in |
+| `{blocker}` | the reference of the issue that blocks another one |
+| `{blocked}` | the reference of the issue that is blocked |
 | `{file}` | the path of a temporary file |
