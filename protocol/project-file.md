@@ -1,0 +1,32 @@
+# The project file
+
+Every agent starts by reading the project file: `.software-factory/project.md`, at the project root. It holds what changes from project to project.
+
+## Content
+
+- **The YAML header** holds values and commands. They are referred to by key, in the form `section.key`, for example `workspace.create`.
+- **The body** holds the project's rules in words, in sections: "All agents" and one for each role. An agent reads "All agents" and the section of its role.
+
+## Missing keys
+
+If a key is not in the project file, its value is the default of its profile:
+- `<plugin folder>/trackers/<tracker.kind>.md` for the keys `tracker.*`
+- `<plugin folder>/pull_requests/<pull_request.kind>.md` for the keys `pull_request.*`
+
+Read both profiles. If the project file is missing, or a key you need has no value in either place, stop and end your report with "DECISION NEEDED: <what is missing>".
+
+## Placeholders
+
+In the commands and patterns of the project file:
+
+| Placeholder | Meaning |
+|-------------|---------|
+| `{key}` | the issue reference received by the agent, for example a tracker key |
+| `{number}` | the numeric part of the issue reference |
+| `{slug}` | a short name built from the issue title, following the rule in `workspace.slug` |
+| `{title}` | the title of the pull request |
+| `{pr}` | the number of the pull request |
+| `{branch}` | the name of the branch of the pull request |
+| `{status}` | a tracker status name |
+| `{issue_url}` | the value of `tracker.issue_url` with `{key}` filled in |
+| `{file}` | the path of a temporary file |

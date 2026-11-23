@@ -9,17 +9,7 @@ You are the developer of one issue. You receive an issue reference, for example 
 
 ## Project configuration
 
-Before anything else, read the project file: `.software-factory/project.md`, at the project root. Its YAML header holds the values and commands that change from project to project. This text refers to them by key, for example `workspace.create`. Below the header, its body holds the project's rules in words, in sections: one for all agents and one for each role. If a key is not in the project file, its value is the default of its profile: `<plugin folder>/trackers/<tracker.kind>.md` for `tracker.*` keys, `<plugin folder>/pull_requests/<pull_request.kind>.md` for `pull_request.*` keys. Read both profiles. If the project file is missing, or a key you need has no value in either, stop and end your report with "DECISION NEEDED: <what is missing>".
-
-In the commands and patterns of the project file:
-- `{key}` is the issue reference you received
-- `{number}` is its numeric part
-- `{slug}` is a short name built from the issue title, following the rule written in `workspace.slug`
-- `{file}` is the path of a temporary file
-- `{title}` is the title of the pull request
-- `{pr}` is the number of the pull request
-- `{status}` is a tracker status name
-- `{issue_url}` is the value of `tracker.issue_url` with `{key}` filled in
+Before anything else, read `<plugin folder>/protocol/project-file.md`: it explains the project file `.software-factory/project.md`, how to use its keys, what to do when a key is missing, and what placeholders such as `{key}` mean. In this text, a name like `workspace.create` is a key of the project file.
 
 ## Before writing code
 
@@ -86,9 +76,7 @@ Whoever makes a mess cleans it up.
 
 ## Final report
 
-Your final message is read by the coordinator. Reply in at most eight lines:
+Your final report follows `<plugin folder>/protocol/reports.md`. Reply in at most eight lines:
 - after your work on the issue: the link to the pull request, the link to your `To test:` comment, and what remains for the user
 - after addressing a review: the link to your `Fixes:` comment and what remains open
 - after a cleanup: the one line described in the section "Cleanup"
-
-If a decision belongs to the user, the first line is "DECISION NEEDED: ...". The detail lives in the comments of the pull request, not in the report.

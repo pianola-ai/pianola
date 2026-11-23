@@ -12,6 +12,10 @@ The free text after the colon follows `language.texts` from the project file, li
 | Fixes | Developer | pull request | point by point answer to the reviewer's findings: what was fixed and where |
 | Review response | Developer | issue | one line summary and the link to the developer's comment in the pull request |
 | To test | Developer | issue | what the user can try by hand, in the format below |
+| Review | Reviewer | pull request | the report of the review, in the format below |
+| Review done | Reviewer | issue | one line: the outcome and the link to the review comment in the pull request |
+| Re-check | Reviewer | pull request | for each point reported before, whether it is resolved, in the format below |
+| Re-check done | Reviewer | issue | one line: the outcome and the link to the re-check comment in the pull request |
 
 ## To test
 
@@ -25,4 +29,32 @@ The comment starts with `[Developer] To test:` followed by the issue reference a
 
 When a later change alters the steps, a new `To test:` comment is written. The latest one counts.
 
-<!-- reviewer and orchestrator rows: added when those agents are discussed -->
+## Review
+
+The comment starts with `[Reviewer] Review:` followed by the issue reference, the pull request and the risk level, for example `[Reviewer] Review: XXX-24, PR #109, risk hot`. It is published even when everything is fine. Then, in this order:
+
+- **Outcome:** one line, `No issues` (for example "LGTM") or `Needs fixes`. These two phrases are always in English: the coordinator reads them.
+- **Blocking:** each problem with the file and the reason, or `None`.
+- **Should fix:** each problem with the file and the reason.
+- **Notes:** anything else worth saying.
+- **Promote to hot:** yes or no, with the reason.
+- **Verified** and **Not verified:** what you checked and what you did not.
+
+## Review done
+
+`[Reviewer] Review done: <outcome>, details in PR #<n>: <link to the review comment>`. The outcome is `No issues` or `Needs fixes`, always in English. If the reviewer prepared an environment for the user to test the change by hand, the line ends with `To test it: <command to start it>`.
+
+## Re-check
+
+The comment starts with `[Reviewer] Re-check:` followed by the issue reference and the pull request, for example `[Reviewer] Re-check: XXX-24, PR #109`. Then, in this order:
+
+- **Outcome:** one line, `No issues` or `Needs fixes`, always in English.
+- **Points reported:** each point of the previous review, with `resolved` or `not resolved` and the reason.
+- **New problems:** problems introduced by the fixes, or `None`.
+- **Promote to hot:** yes or no, with the reason.
+
+## Re-check done
+
+`[Reviewer] Re-check done: <outcome>, details: <link to the re-check comment>`. It ends like a `Review done:` line, with `To test it: <command to start it>`, when an environment for the user was prepared.
+
+<!-- the orchestrator rows: added when the coordinator is discussed -->

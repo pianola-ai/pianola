@@ -8,7 +8,8 @@ The coordinator decides what to do from the state of the issue. The plugin uses 
 | in_progress | a developer is working on the issue | the coordinator, when it starts the developer |
 | in_review | the pull request waits for the reviewer | the developer, as the last step |
 | changes_requested | the reviewer found problems to fix | the reviewer |
-| human_review | the review is positive and waits for the user or for the merge | the reviewer |
+| human_review | the review is positive and the pull request is hot: it waits for the user | the reviewer |
+| ready_to_merge | the review is positive and the pull request is cold: it can be merged after the automated checks | the reviewer |
 | done | the pull request is merged | the coordinator, after the merge |
 
 Several states can be mapped to the same tracker status, if the project has no separate one.
