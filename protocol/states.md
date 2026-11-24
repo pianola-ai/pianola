@@ -12,4 +12,4 @@ The coordinator decides what to do from the state of the issue. The plugin uses 
 | ready_to_merge | the review is positive and the pull request is cold: it can be merged after the automated checks | the reviewer |
 | done | the pull request is merged | the coordinator, after the merge |
 
-Several states can be mapped to the same tracker status, if the project has no separate one.
+Each state is mapped to a tracker status of its own: two states mapped to the same status could not be told apart, because the roles read where an issue stands from the tracker.
