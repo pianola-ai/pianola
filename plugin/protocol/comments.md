@@ -2,7 +2,7 @@
 
 Every comment, in the issue and in the pull request, starts with the author in square brackets, then the comment type, then a colon: `[Developer] PR in review: ...`.
 Where the place renders markdown (the pull request) the author is bold: `**[Developer]**`. Where it does not (see the tracker profile), it is plain text.
-The free text after the colon follows `language.texts` from the project file, like the descriptions of pull requests. The author and the type are always in English.
+The free text after the colon follows `language.texts` from the config file, like the descriptions of pull requests. The author and the type are always in English.
 
 | Type | Author | Where | Content |
 |------|--------|-------|---------|

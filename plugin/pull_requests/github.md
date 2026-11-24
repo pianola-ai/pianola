@@ -1,6 +1,6 @@
 # GitHub pull request profile
 
-Default commands, used when the project file does not set the key:
+Default commands, used when the config file does not set the key:
 
 | Key | Default |
 |-----|---------|

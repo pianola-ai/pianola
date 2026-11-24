@@ -1,0 +1,337 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "config.schema.json",
+  "title": "Software Factory config file",
+  "description": "The keys of .software-factory/config.yaml. A key is referred to as section.key. Commands may use the placeholders listed in protocol/project-file.md. Keys of the tracker and pull_request sections that are not set take the default of their profile.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "tracker",
+    "pull_request",
+    "risk",
+    "workflow"
+  ],
+  "properties": {
+    "language": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "texts": {
+          "type": "string",
+          "description": "Language of the free text of comments and pull request descriptions, for example Italian. Authors, comment types and outcomes stay in English."
+        }
+      }
+    },
+    "tracker": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "description": "The tracker profile, a file trackers/<kind>.md of the plugin, for example jira."
+        },
+        "issue_url": {
+          "type": "string",
+          "description": "URL of an issue, with {key}. Fills the placeholder {issue_url}."
+        },
+        "list_ready": {
+          "type": "string",
+          "description": "Command that lists the ready issues. Needed by the coordinator when the human gives no issue references."
+        },
+        "read_issue": {
+          "type": "string",
+          "description": "Command that reads an issue, with {key}."
+        },
+        "list_comments": {
+          "type": "string",
+          "description": "Command that lists the comments of an issue, with {key}."
+        },
+        "add_comment": {
+          "type": "string",
+          "description": "Command that adds a comment to an issue, with {key} and {file}."
+        },
+        "transition": {
+          "type": "string",
+          "description": "Command that moves an issue to a status, with {key} and {status}."
+        },
+        "add_dependency": {
+          "type": "string",
+          "description": "Command that declares that {blocker} blocks {blocked}."
+        },
+        "blocked_by": {
+          "type": "string",
+          "description": "How to recognize that an issue is blocked by issues not done yet."
+        },
+        "create_issue": {
+          "type": "string",
+          "description": "Command that creates an issue, with {summary}, {file} and {label}, and prints its reference. Needed for environment problems."
+        }
+      },
+      "required": [
+        "kind"
+      ]
+    },
+    "pull_request": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "description": "The pull request host profile, a file pull_requests/<kind>.md of the plugin, for example github."
+        },
+        "create": {
+          "type": "string",
+          "description": "Command that opens a pull request, with {title} and {file}."
+        },
+        "add_comment": {
+          "type": "string",
+          "description": "Command that comments a pull request, with {pr} and {file}."
+        },
+        "read": {
+          "type": "string",
+          "description": "Command that reads a pull request and its comments, with {pr}."
+        },
+        "diff": {
+          "type": "string",
+          "description": "Command that prints the diff of a pull request, with {pr}."
+        },
+        "checks": {
+          "type": "string",
+          "description": "Command that prints the automated checks of a pull request, with {pr}."
+        },
+        "files": {
+          "type": "string",
+          "description": "Command that lists the files of a pull request, with {pr}."
+        },
+        "merge": {
+          "type": "string",
+          "description": "Command that merges a pull request, with {pr}."
+        },
+        "title_pattern": {
+          "type": "string",
+          "description": "Pattern of the title of a pull request, for example \"{title} ({key})\"."
+        },
+        "description_header": {
+          "type": "string",
+          "description": "First line of the description of a pull request, for example a link to the issue with {issue_url}."
+        }
+      },
+      "required": [
+        "kind"
+      ]
+    },
+    "workspace": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "create": {
+          "type": "string",
+          "description": "Command that creates the developer's workspace (branch, worktree and environment). Without it the developer uses git alone."
+        },
+        "check": {
+          "type": "string",
+          "description": "Command that checks the environment of a workspace, with {workspace}. Healthy when it exits with 0. Used for every workspace. Without it, environments are taken as healthy."
+        },
+        "stop": {
+          "type": "string",
+          "description": "Command that stops what the developer's workspace consumes, without deleting anything."
+        },
+        "remove": {
+          "type": "string",
+          "description": "Command that removes the developer's workspace."
+        },
+        "leftovers": {
+          "type": "string",
+          "description": "What else to look for after removing a workspace, beyond git worktrees and branches."
+        },
+        "slug": {
+          "type": "string",
+          "description": "Rule to build the slug from the issue title. Only the developer builds it; the other roles read it from the branch."
+        },
+        "base_branch": {
+          "type": "string",
+          "description": "Branch the developer starts from."
+        },
+        "branch_pattern": {
+          "type": "string",
+          "description": "Pattern of the developer's branch, for example feature/{key}-{slug}."
+        },
+        "worktree_dir": {
+          "type": "string",
+          "description": "Folder of the developer's worktree, when git alone creates it."
+        }
+      }
+    },
+    "review_workspace": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "create": {
+          "type": "string",
+          "description": "Command that creates the reviewer's workspace. Without it the reviewer creates a worktree detached from the remote branch."
+        },
+        "remove": {
+          "type": "string",
+          "description": "Command that removes the reviewer's workspace."
+        },
+        "leftovers": {
+          "type": "string",
+          "description": "What else to look for after removing the reviewer's workspace."
+        },
+        "worktree_dir": {
+          "type": "string",
+          "description": "Folder of the reviewer's worktree, when git alone creates it."
+        }
+      }
+    },
+    "human_test": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "prepare": {
+          "type": "string",
+          "description": "Command with which the coordinator prepares the human's test workspace, with {key}."
+        },
+        "start": {
+          "type": "string",
+          "description": "Command with which the human starts the test workspace, with {key}."
+        },
+        "remove": {
+          "type": "string",
+          "description": "Command with which the coordinator removes the human's test workspace, with {key}."
+        }
+      }
+    },
+    "risk": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "Label of the risk level, with {level}, for example \"risk:{level}\"."
+        },
+        "raise": {
+          "type": "string",
+          "description": "Command that raises the risk of an issue to high, with {key}."
+        }
+      },
+      "required": [
+        "label"
+      ]
+    },
+    "merge": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "low_risk": {
+          "type": "string",
+          "enum": [
+            "automatic",
+            "ask"
+          ],
+          "default": "ask",
+          "description": "Whether the coordinator merges low-risk pull requests by itself after the automated checks."
+        }
+      }
+    },
+    "coordination": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_parallel_developers": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 3,
+          "description": "Developers working at the same time."
+        },
+        "max_review_rounds": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 2,
+          "description": "Rounds of fixes after which the coordinator asks the human."
+        }
+      }
+    },
+    "workflow": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ready": {
+              "type": "string",
+              "description": "Tracker status of the state ready. Each state has a status of its own."
+            },
+            "in_progress": {
+              "type": "string",
+              "description": "Tracker status of the state in_progress. Each state has a status of its own."
+            },
+            "in_review": {
+              "type": "string",
+              "description": "Tracker status of the state in_review. Each state has a status of its own."
+            },
+            "changes_requested": {
+              "type": "string",
+              "description": "Tracker status of the state changes_requested. Each state has a status of its own."
+            },
+            "human_review": {
+              "type": "string",
+              "description": "Tracker status of the state human_review. Each state has a status of its own."
+            },
+            "ready_to_merge": {
+              "type": "string",
+              "description": "Tracker status of the state ready_to_merge. Each state has a status of its own."
+            },
+            "done": {
+              "type": "string",
+              "description": "Tracker status of the state done. Each state has a status of its own."
+            }
+          },
+          "required": [
+            "ready",
+            "in_progress",
+            "in_review",
+            "changes_requested",
+            "human_review",
+            "ready_to_merge",
+            "done"
+          ],
+          "description": "Tracker status of each abstract state of protocol/states.md."
+        }
+      },
+      "required": [
+        "status"
+      ]
+    },
+    "models": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "developer": {
+          "type": "string",
+          "description": "Model of the developer agent, in place of its default."
+        },
+        "reviewer": {
+          "type": "string",
+          "description": "Model of the reviewer agent, in place of its default."
+        }
+      }
+    },
+    "docs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "definition_of_done": {
+          "type": "string",
+          "description": "Path of the project's definition of done, read by the developer and the reviewer."
+        },
+        "domain_language": {
+          "type": "string",
+          "description": "Path of the document with the names to use in the code."
+        }
+      }
+    }
+  }
+}

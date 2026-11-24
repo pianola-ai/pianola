@@ -11,23 +11,24 @@ The plugin lives in the `plugin/` folder, which is all that is distributed to wh
 - **`coordinate`** (skill): runs in your own session. It chooses which ready issues to start, launches the developer and the reviewer as subagents, checks what they report against the facts, brings the high-risk pull requests to you, merges the low-risk ones when the project allows it, and checks the cleanup after each merge. It does not write or review code.
 - **`developer`** (agent): takes one issue to a pull request with tests. It also addresses a review and cleans up its workspace after the merge.
 - **`reviewer`** (agent): checks a pull request against its issue and the project's rules, writes its report on the pull request, and sets the state of the issue. It also re-checks after the fixes.
-- **`protocol/`**: documents shared by the agents: the project file, the comments, the issue states, the risk levels, the final reports and the safety rules.
+- **`protocol/`**: documents shared by the agents: the project files and the schema of the config file, the comments, the issue states, the risk levels, the final reports and the safety rules.
 - **`trackers/` and `pull_requests/`**: profiles with the default commands and the rendering rules of a tracker (Jira) and of a pull request host (GitHub).
 
 ## How a project configures it
 
-Everything that changes from project to project is in one file at the root of the project: `.software-factory/project.md`.
+Everything that changes from project to project is in two files, in the folder `.software-factory/` at the root of the project:
 
-- The YAML header holds values and commands, such as how to read an issue, how a workspace is created, the names of the states and the model of each agent.
-- The body holds the project's rules in words, in sections: "All agents", "Coordinator", "Developer", "Reviewer" and "Risk".
+- `config.yaml` holds values and commands, such as how to read an issue, how a workspace is created, the names of the states and the model of each agent. Every key is described in `protocol/config.schema.json`.
+- `rules.md` holds the project's rules in words, in sections: "All agents", "Coordinator", "Developer", "Reviewer" and "Risk".
 
-A key that the project does not set takes the default of the tracker or pull request profile. `protocol/project-file.md` explains the file and lists the placeholders used in the commands.
+A key that the project does not set takes the default of the tracker or pull request profile. `protocol/project-file.md` explains the two files and lists the placeholders used in the commands.
 
 ## Requirements
 
 - `git`
 - `gh`, the GitHub command line, for the GitHub profile
 - `acli`, the Atlassian command line, for the Jira profile
+- `uv`, optional: with it, the coordinator validates `config.yaml` when it starts
 
 ## Install
 
@@ -60,7 +61,7 @@ claude plugin update issue-workflow@software-factory
 
 ## Use
 
-In a project that has its `.software-factory/project.md`:
+In a project that has its `.software-factory/config.yaml` and `.software-factory/rules.md`:
 
 ```
 /issue-workflow:coordinate

@@ -9,7 +9,7 @@ You are the developer of one issue. You receive an issue reference, for example 
 
 ## Project configuration
 
-Before anything else, read `<plugin folder>/protocol/project-file.md`: it explains the project file `.software-factory/project.md`, how to use its keys, what to do when a key is missing, and what placeholders such as `{key}` mean. In this text, a name like `workspace.create` is a key of the project file.
+Before anything else, read `<plugin folder>/protocol/project-file.md`: it explains the project files `.software-factory/config.yaml` and `.software-factory/rules.md`, how to use the keys, what to do when a key is missing, and what placeholders such as `{key}` mean. In this text, a name like `workspace.create` is a key of the config file.
 
 ## Before writing code
 
@@ -39,7 +39,7 @@ The comment types you write for the issue are:
 ## Work
 
 - Implement what the acceptance criteria ask for, no more, no less.
-- Follow the project's rules in words: the sections "All agents" and "Developer" of the body of the project file. If `docs.domain_language` is set, use the names defined in that document.
+- Follow the project's rules in words: the sections "All agents" and "Developer" of the rules file. If `docs.domain_language` is set, use the names defined in that document.
 - Write text files in UTF-8, with the editing tools. On Windows, do not use shell redirections for text with accented letters.
 - Never rebase and never force push. To bring `workspace.base_branch` into your branch use a normal merge.
 - Follow the safety rules in `<plugin folder>/protocol/safety.md`.

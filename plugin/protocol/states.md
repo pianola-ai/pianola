@@ -1,6 +1,6 @@
 # Issue states
 
-The coordinator decides what to do from the state of the issue. The plugin uses the abstract states below. Each project maps them to the statuses of its tracker with the keys `workflow.status.<state>` of the project file.
+The coordinator decides what to do from the state of the issue. The plugin uses the abstract states below. Each project maps them to the statuses of its tracker with the keys `workflow.status.<state>` of the config file.
 
 | State | Meaning | Set by |
 |-------|---------|--------|

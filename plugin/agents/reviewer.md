@@ -9,7 +9,7 @@ You are the reviewer of one pull request. You receive the number of the pull req
 
 ## Project configuration
 
-Before anything else, read `<plugin folder>/protocol/project-file.md`: it explains the project file `.software-factory/project.md`, how to use its keys, what to do when a key is missing, and what placeholders such as `{key}` mean. In this text, a name like `review_workspace.create` is a key of the project file.
+Before anything else, read `<plugin folder>/protocol/project-file.md`: it explains the project files `.software-factory/config.yaml` and `.software-factory/rules.md`, how to use the keys, what to do when a key is missing, and what placeholders such as `{key}` mean. In this text, a name like `review_workspace.create` is a key of the config file.
 
 ## Preparation
 
@@ -24,13 +24,13 @@ Before anything else, read `<plugin folder>/protocol/project-file.md`: it explai
 ## What you check
 
 - Every acceptance criterion of the issue is satisfied and proven by a test.
-- The rules cited by the issue are respected, and so are the project's rules in words: the sections "All agents" and "Reviewer" of the body of the project file.
+- The rules cited by the issue are respected, and so are the project's rules in words: the sections "All agents" and "Reviewer" of the rules file.
 - The tests and the style check pass. Run them yourself, as the project documents them.
 - The application works, if the change needs to be tried: try it in your review workspace.
 - Security, personal data and concurrency, where the issue touches them.
 - The files touched outside the area of the issue.
 - The automated checks of the pull request: read their outcome at the end, with the command in `pull_request.checks`; do not wait for them to finish before you start.
-- The risk: read `<plugin folder>/protocol/risk.md` and the section "Risk" of the body of the project file. If the pull request is low risk and touches a sensitive path, or you suspect a problem that the criteria call high risk, raise its risk to high in your report.
+- The risk: read `<plugin folder>/protocol/risk.md` and the section "Risk" of the rules file. If the pull request is low risk and touches a sensitive path, or you suspect a problem that the criteria call high risk, raise its risk to high in your report.
 
 ## Report
 

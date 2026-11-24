@@ -11,14 +11,14 @@ You are the coordinator. You run in the human's own session, because you talk to
 ## Before anything else
 
 1. Find the plugin folder: it is the folder that contains the `skills` folder where this skill lives. The base directory of this skill is given when it is loaded.
-2. Read `<plugin folder>/protocol/project-file.md`, then the project file `.software-factory/project.md`, then the sections "All agents" and "Coordinator" of its body. In this text, a name like `workspace.create` is a key of the project file.
+2. Read `<plugin folder>/protocol/project-file.md`, then the config file `.software-factory/config.yaml`, then the sections "All agents" and "Coordinator" of the rules file `.software-factory/rules.md`. If `uv` is available, validate the config file as described in the section "Validation" of `project-file.md`: if it is not valid, stop and tell the human what is wrong, with "DECISION NEEDED". If `uv` is not available, tell the human once that the config file was not validated, and go on. In this text, a name like `workspace.create` is a key of the config file.
 3. If the human only asked which issue is next, or what the state of the work is, answer from the facts and ask whether to start: do not launch anything.
 
 ## Launching the agents
 
 - Launch developers and reviewers as subagents with the Agent tool, in the background, using the agent types `developer` and `reviewer` of this plugin. If the two types are not available, tell the human and stop: do not replace them with a generic agent and a procedure written in the prompt.
 - The human's request to run the work authorizes launching the agents: do not ask for confirmation to start them.
-- Each agent has its own default model, written in its file (Sonnet). If the project file sets `models.developer` or `models.reviewer`, set the `model` of the Agent call to that value; if not, do not set it. Do not set the reasoning effort unless the human asks.
+- Each agent has its own default model, written in its file (Sonnet). If the config file sets `models.developer` or `models.reviewer`, set the `model` of the Agent call to that value; if not, do not set it. Do not set the reasoning effort unless the human asks.
 - Give each agent a short assignment: the procedure is in its own file. Always give it the path of the plugin folder and the issue reference. In addition:
 
 | Agent | Assignment | What you add |
@@ -36,13 +36,13 @@ Repeat these steps until no issue is ready and no agent is working, then report 
 
 ### 1. Where things stand
 
-At the start, and every time you are woken up after a long pause, read the project file again. Tell the human in a few lines: the pull requests merged and open, the ready issues, and the leftovers of work already merged.
+At the start, and every time you are woken up after a long pause, read the project files again. Tell the human in a few lines: the pull requests merged and open, the ready issues, and the leftovers of work already merged.
 
 ### 2. Choose the issues to start
 
-1. If the human gave issue references, work on those. Otherwise read the ready issues with the command in `tracker.list_ready`. If `tracker.list_ready` is not set, stop and end with "DECISION NEEDED: tracker.list_ready is not set in the project file".
+1. If the human gave issue references, work on those. Otherwise read the ready issues with the command in `tracker.list_ready`. If `tracker.list_ready` is not set, stop and end with "DECISION NEEDED: tracker.list_ready is not set in the config file".
 2. Start at most `coordination.max_parallel_developers` developers at the same time (3 if the key is not set).
-3. Skip the issues that the section "Coordinator" of the body of the project file says are not for the agents, and remind them to the human.
+3. Skip the issues that the section "Coordinator" of the rules file says are not for the agents, and remind them to the human.
 4. Skip the issues that have no risk level, and ask the human for it. The risk level of an issue is the label named by `risk.label`, with `{level}` replaced by `high` or `low`.
 
 ### 3. Start the developers
@@ -55,7 +55,7 @@ Read its report. If its first line is `ENVIRONMENT PROBLEM:`, follow the section
 - The pull request exists and its title follows `pull_request.title_pattern`.
 - The issue is in the state `in_review`.
 - There is no open question in the comments of the issue.
-- The files of the pull request (command in `pull_request.files`) are not on the sensitive paths of the section "Risk" of the body of the project file. If they are, the pull request is high risk: raise its risk as described in the section "Risk" below.
+- The files of the pull request (command in `pull_request.files`) are not on the sensitive paths of the section "Risk" of the rules file. If they are, the pull request is high risk: raise its risk as described in the section "Risk" below.
 
 If the pull request does not exist or the issue is in the wrong state, do not launch the reviewer: tell the human what you found, with "DECISION NEEDED". The state of the automated checks is for the reviewer to judge: do not stop for it.
 
@@ -105,7 +105,7 @@ A low-risk pull request with a positive review (state `ready_to_merge`):
 When a developer ends with `ENVIRONMENT PROBLEM:`, its issue cannot go forward until the environment is fixed. The failure is not that issue's fault, and the developer stopped before changing anything. Do this:
 
 1. Do not launch the reviewer. Move the issue back to the state `ready`: run the command in `tracker.transition` with `{status}` set to the value of `workflow.status.ready`.
-2. Look at the environment-problem issues you already created in this session. If one covers the same failure, use it and go to item 4. Otherwise create a new issue with the command in `tracker.create_issue`: the title says what is failing, the description (in a temporary file) holds the evidence from the developer's report and the reference of the issue that found the problem, and the risk label follows the criteria of the section "Risk" of the body of the project file. Read the reference of the new issue from the output of the command. If `tracker.create_issue` is not set, tell the human with "DECISION NEEDED" and stop here.
+2. Look at the environment-problem issues you already created in this session. If one covers the same failure, use it and go to item 4. Otherwise create a new issue with the command in `tracker.create_issue`: the title says what is failing, the description (in a temporary file) holds the evidence from the developer's report and the reference of the issue that found the problem, and the risk label follows the criteria of the section "Risk" of the rules file. Read the reference of the new issue from the output of the command. If `tracker.create_issue` is not set, tell the human with "DECISION NEEDED" and stop here.
 3. Move the new issue to the state `in_progress` and launch a developer on it with the assignment "work on the issue that fixes an environment problem". It counts for `coordination.max_parallel_developers`.
 4. Declare that the first issue is blocked by the new one, with the command in `tracker.add_dependency` (`{blocker}` is the new issue, `{blocked}` is the first one), and write the `Blocked by:` comment in the first issue. If `tracker.add_dependency` is not set, tell the human: without the dependency the first issue would be started again too soon.
 5. Tell the human in a few lines what failed and which issue you created.
@@ -114,7 +114,7 @@ When the fix is merged, the first issue is ready again and the normal cycle pick
 
 ## Risk
 
-The risk level of an issue is its label, as in step 2. The criteria are in the section "Risk" of the body of the project file, and the rules in `<plugin folder>/protocol/risk.md`.
+The risk level of an issue is its label, as in step 2. The criteria are in the section "Risk" of the rules file, and the rules in `<plugin folder>/protocol/risk.md`.
 
 - **Raising the risk:** when the sensitive paths or the reviewer's comment call for it, change the label to high with the command in `risk.raise`, and write in the issue the comment `Risk raised:` with the reason, using `tracker.add_comment`. If `risk.raise` is not set, write the comment, tell the human to change the label, and treat the pull request as high risk in the meantime.
 - **Back to low:** only the human does it. Never bring the risk of a pull request back to low.

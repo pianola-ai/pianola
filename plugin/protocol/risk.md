@@ -5,7 +5,7 @@ Every issue has a risk level, `high` or `low`, assigned when the issue is writte
 - **high:** a mistake here is costly or hard to undo. The human looks at the pull request personally.
 - **low:** everything else.
 
-The criteria that decide the level of an issue, and the paths that count as sensitive, are in the body of the project file, section "Risk".
+The criteria that decide the level of an issue, and the paths that count as sensitive, are in the rules file, section "Risk".
 
 ## Raising the risk
 

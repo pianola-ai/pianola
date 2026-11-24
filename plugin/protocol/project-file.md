@@ -1,23 +1,29 @@
-# The project file
+# The project files
 
-Every agent starts by reading the project file: `.software-factory/project.md`, at the project root. It holds what changes from project to project.
+Every agent starts by reading the two project files, in the folder `.software-factory/` at the project root. They hold what changes from project to project.
 
 ## Content
 
-- **The YAML header** holds values and commands. They are referred to by key, in the form `section.key`, for example `workspace.create`.
-- **The body** holds the project's rules in words, in sections: "All agents" and one for each role. An agent reads "All agents" and the section of its role.
+- **The config file**, `.software-factory/config.yaml`, holds values and commands. They are referred to by key, in the form `section.key`, for example `workspace.create`: in the file, `workspace` is a mapping and `create` one of its keys. Every key, with its meaning, is described in `<plugin folder>/protocol/config.schema.json`.
+- **The rules file**, `.software-factory/rules.md`, holds the project's rules in words, in sections: "All agents", one for each role ("Coordinator", "Developer", "Reviewer") and "Risk". An agent reads "All agents" and the section of its role.
+
+A value of the config file is a value or a command, never a rule in words. A command that checks something, such as `workspace.check`, passes when it exits with 0 and fails otherwise.
 
 ## Missing keys
 
-If a key is not in the project file, its value is the default of its profile:
+If a key is not in the config file, its value is the default of its profile:
 - `<plugin folder>/trackers/<tracker.kind>.md` for the keys `tracker.*`
 - `<plugin folder>/pull_requests/<pull_request.kind>.md` for the keys `pull_request.*`
 
-Read both profiles. If the project file is missing, or a key you need has no value in either place, stop and end your report with "DECISION NEEDED: <what is missing>".
+Read both profiles. If one of the two project files is missing, or a key you need has no value in either place, stop and end your report with "DECISION NEEDED: <what is missing>".
+
+## Validation
+
+The config file can be validated against the schema with `uv run <plugin folder>/scripts/validate-config.py .software-factory/config.yaml`. It needs `uv`; without it, the config file is not validated. The coordinator runs it when it starts.
 
 ## Placeholders
 
-In the commands and patterns of the project file:
+In the commands and patterns of the config file:
 
 | Placeholder | Meaning |
 |-------------|---------|
