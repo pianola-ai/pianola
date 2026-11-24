@@ -1,5 +1,5 @@
 # ADR-SF-004 - One project file holds everything that changes between projects
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-SF-016](ADR-SF-016%20-%20The%20project%20configuration%20is%20a%20config%20file%20and%20a%20rules%20file.md)
 - **Date:** 2026-11-24
 - **Relations:** none
 - **See:** [README](../../../README.md)

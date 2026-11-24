@@ -8,7 +8,7 @@ The current rationale of the project's design: the rules in force and why. The h
 | Who does what in the factory? | [A-1](#a-1-the-roles-of-the-factory) |
 | Why is the coordinator a skill and not an agent? | [A-2](#a-2-the-coordinator-runs-in-the-humans-session) |
 | What is the protocol? | [A-4](#a-4-the-protocol-holds-the-rules-shared-by-all-roles) |
-| How is a project configured? | [B-1](#b-1-one-project-file-holds-everything-that-changes-between-projects) |
+| How is a project configured? | [B-1](#b-1-the-project-configuration-is-a-config-file-and-a-rules-file) |
 | Where does a missing key of the project file come from? | [B-2](#b-2-profiles-give-the-defaults-of-each-tracker-and-pull-request-host) |
 | Which states can an issue be in, and who sets them? | [C-1](#c-1-abstract-issue-states-mapped-to-the-tracker) |
 | Where does the state of the work live? | [C-2](#c-2-the-tracker-and-the-pull-requests-hold-the-state-of-the-work) |
@@ -17,7 +17,7 @@ The current rationale of the project's design: the rules in force and why. The h
 | What may the agents not do alone? | [E-2](#e-2-agents-act-only-within-what-the-human-has-approved) |
 | What is a workspace? | [F-1](#f-1-a-workspace-is-an-isolated-place-where-one-role-works-on-one-issue) |
 | When are workspaces created and removed? | [F-2](#f-2-how-each-role-uses-its-workspace) |
-| When is an environment healthy? | [F-3](#f-3-the-project-defines-when-an-environment-is-healthy) |
+| When is an environment healthy? | [F-3](#f-3-a-command-defines-when-an-environment-is-healthy) |
 | What happens when the work cannot start? | [F-4](#f-4-a-problem-that-prevents-the-work-from-starting-goes-to-whoever-can-fix-it) |
 
 ## A. Roles and orchestration
@@ -36,8 +36,8 @@ A rule that more than one role must apply in the same way belongs to the protoco
 
 ## B. Project configuration
 
-### B-1. One project file holds everything that changes between projects
-The role definitions do not depend on any project: what changes from project to project is in `.software-factory/project.md`, values and commands in its YAML header and rules in words in its body, by role. → [ADR-SF-004](ADR/ADR-SF-004%20-%20One%20project%20file%20holds%20everything%20that%20changes%20between%20projects.md)
+### B-1. The project configuration is a config file and a rules file
+The role definitions do not depend on any project: what changes from project to project is in `.software-factory/config.yaml`, values and commands described by a schema, and `.software-factory/rules.md`, rules in words by role. → [ADR-SF-004](ADR/ADR-SF-004%20-%20One%20project%20file%20holds%20everything%20that%20changes%20between%20projects.md), [ADR-SF-016](ADR/ADR-SF-016%20-%20The%20project%20configuration%20is%20a%20config%20file%20and%20a%20rules%20file.md)
 
 ### B-2. Profiles give the defaults of each tracker and pull request host
 Each supported tracker and pull request host has a profile with its default commands and writing rules; a key missing from the project file takes the default of its profile. → [ADR-SF-005](ADR/ADR-SF-005%20-%20Profiles%20give%20the%20defaults%20of%20each%20tracker%20and%20pull%20request%20host.md)
@@ -71,8 +71,8 @@ A workspace is a git worktree plus what the project needs, created, checked, sto
 ### F-2. How each role uses its workspace
 The developer keeps its workspace from the start to the merge, the reviewer rebuilds its own from the pushed branch for each review, and the coordinator creates and removes the human's test workspace and checks after the merge that nothing remains. → [ADR-SF-012](ADR/ADR-SF-012%20-%20How%20each%20role%20uses%20its%20workspace.md)
 
-### F-3. The project defines when an environment is healthy
-An environment is healthy when the project's single check passes on its workspace, a command or a criterion in words; without a check, it is taken as healthy. → [ADR-SF-013](ADR/ADR-SF-013%20-%20The%20project%20defines%20when%20an%20environment%20is%20healthy.md)
+### F-3. A command defines when an environment is healthy
+An environment is healthy when the project's single check command exits with 0 on its workspace; without a check, it is taken as healthy. → [ADR-SF-013](ADR/ADR-SF-013%20-%20The%20project%20defines%20when%20an%20environment%20is%20healthy.md), [ADR-SF-017](ADR/ADR-SF-017%20-%20A%20command%20defines%20when%20an%20environment%20is%20healthy.md)
 
 ### F-4. A problem that prevents the work from starting goes to whoever can fix it
 A developer that cannot start stops: if a change to the repository can fix the problem, such as an unhealthy environment, it becomes an issue that blocks the first one; otherwise it goes to the human with `DECISION NEEDED`. → [ADR-SF-014](ADR/ADR-SF-014%20-%20A%20problem%20that%20prevents%20the%20work%20from%20starting%20goes%20to%20whoever%20can%20fix%20it.md)

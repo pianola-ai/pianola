@@ -1,5 +1,5 @@
 # ADR-SF-013 - The project defines when an environment is healthy
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-SF-017](ADR-SF-017%20-%20A%20command%20defines%20when%20an%20environment%20is%20healthy.md)
 - **Date:** 2026-11-24
 - **Relations:** none
 - **See:** [README](../../../README.md)
