@@ -44,7 +44,6 @@ At the start, and every time you are woken up after a long pause, read the proje
 2. Start at most `coordination.max_parallel_developers` developers at the same time (3 if the key is not set).
 3. Skip the issues that the section "Coordinator" of the body of the project file says are not for the agents, and remind them to the human.
 4. Skip the issues that have no risk level, and ask the human for it. The risk level of an issue is the label named by `risk.label`, with `{level}` replaced by `high` or `low`.
-5. Do not start together two issues that touch the same files. Conflicts are declared as dependencies between the issues (`tracker.blocked_by` says how they are recognized). If you find a conflict that is not declared, do not start both: add the dependency with the command in `tracker.add_dependency`, or tell the human if that key is not set.
 
 ### 3. Start the developers
 
