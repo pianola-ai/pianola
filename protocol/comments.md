@@ -46,7 +46,7 @@ The comment starts with `[Reviewer] Review:` followed by the issue reference, th
 
 ## Review done
 
-`[Reviewer] Review done: <outcome>, details in PR #<n>: <link to the review comment>`. The outcome is `No issues` or `Needs fixes`, always in English. If the reviewer prepared an environment for the user to test the change by hand, the line ends with `To test it: <command to start it>`.
+`[Reviewer] Review done: <outcome>, details in PR #<n>: <link to the review comment>`. The outcome is `No issues` or `Needs fixes`, always in English.
 
 ## Re-check
 
@@ -59,7 +59,7 @@ The comment starts with `[Reviewer] Re-check:` followed by the issue reference a
 
 ## Re-check done
 
-`[Reviewer] Re-check done: <outcome>, details: <link to the re-check comment>`. It ends like a `Review done:` line, with `To test it: <command to start it>`, when an environment for the user was prepared.
+`[Reviewer] Re-check done: <outcome>, details: <link to the re-check comment>`.
 
 ## Coordinator comments
 

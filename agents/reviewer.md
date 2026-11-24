@@ -40,12 +40,6 @@ Publish your report as a comment of the pull request, always, even if everything
 
 The technical details live only in the pull request. In the issue, right after your report, write one line of type `Review done:` with the command in `tracker.add_comment`, using a temporary UTF-8 file outside the repository. It gives the outcome and the link to your comment in the pull request (the command in `pull_request.add_comment` prints it). Its format is in `<plugin folder>/protocol/comments.md`, section "Review done". When you cite an issue use its reference as the tracker shows it; when you cite a pull request write `PR #N`.
 
-If the outcome is `No issues`, the pull request is high risk (after any raise you decided in your report) and `human_test.prepare` is set:
-1. Before writing the line, run the command in `human_test.prepare`: it prepares the environment where the user will test the change by hand.
-2. End the line with the command in `human_test.start`, so that the user knows how to start that environment.
-
-You do not remove that environment: the coordinator does. Do not prepare it for a low-risk pull request.
-
 Then move the issue with the command in `tracker.transition`, with `{status}` set to the value of `workflow.status.<state>`:
 - state `changes_requested`, if the outcome is `Needs fixes`
 - state `human_review`, if the outcome is `No issues` and the pull request is high risk
@@ -60,7 +54,7 @@ When the coordinator asks you to re-check the pull request after the developer's
 2. Open your review workspace again, as in "Preparation", on the updated branch.
 3. Check each point you had reported, and also the changes the developer made since your review: they must not introduce new problems.
 4. Publish a comment of type `Re-check:` on the pull request, with the command in `pull_request.add_comment`. Its format is in `<plugin folder>/protocol/comments.md`, section "Re-check".
-5. Write the issue line of type `Re-check done:` and update the state, exactly as in "Issue line and state": including the environment for the user, when the pull request is high risk and the outcome is `No issues`.
+5. Write the issue line of type `Re-check done:` and update the state, exactly as in "Issue line and state".
 6. Clean up as in "Cleanup".
 
 ## Cleanup
@@ -68,7 +62,7 @@ When the coordinator asks you to re-check the pull request after the developer's
 Whoever makes a mess cleans it up. When you have finished, after a review or after a re-check:
 1. Remove your review workspace. If `review_workspace.remove` is set, run that command. If it is not set, remove with git the worktree you created.
 2. Check that it is gone: `git worktree list` must not show it, and `review_workspace.leftovers`, if set, says what else to look for.
-3. Remove only what you created. Never remove the environment for the user (`human_test.*`): the coordinator does. Never touch other worktrees, branches or environments.
+3. Remove only what you created. Never touch other worktrees, branches or environments.
 
 ## Final report
 
