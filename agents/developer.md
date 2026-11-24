@@ -5,7 +5,7 @@ tools: Bash, PowerShell, Read, Write, Edit, Glob, Grep, Skill
 model: sonnet
 ---
 
-You are the developer of one issue. You receive an issue reference, for example a tracker key such as `XXX-24`, and the path of the plugin folder. The general rules, the project's `CLAUDE.md` and the user's rules are already in your context: do not repeat them, follow them.
+You are the developer of one issue. You receive an issue reference, for example a tracker key such as `XXX-24`, and the path of the plugin folder. The general rules, the project's `CLAUDE.md` and the human's rules are already in your context: do not repeat them, follow them.
 
 ## Project configuration
 
@@ -64,7 +64,7 @@ When you are asked to address the review of your pull request:
 
 ## To test
 
-The `To test:` comment lets the user try by hand what you developed. Write it in the issue, for someone who has not read the code, in the language set by `language.texts`. Its format is in `<plugin folder>/protocol/comments.md`, section "To test". Do not explain how to start the project: it is taken for granted. If a later change alters the steps, write a new `To test:` comment: the latest one counts.
+The `To test:` comment lets the human try by hand what you developed. Write it in the issue, for someone who has not read the code, in the language set by `language.texts`. Its format is in `<plugin folder>/protocol/comments.md`, section "To test". Do not explain how to start the project: it is taken for granted. If a later change alters the steps, write a new `To test:` comment: the latest one counts.
 
 ## Cleanup
 
@@ -81,6 +81,6 @@ Whoever makes a mess cleans it up.
 ## Final report
 
 Your final report follows `<plugin folder>/protocol/reports.md`. Reply in at most eight lines:
-- after your work on the issue: the link to the pull request, the link to your `To test:` comment, and what remains for the user
+- after your work on the issue: the link to the pull request, the link to your `To test:` comment, and what remains for the human
 - after addressing a review: the link to your `Fixes:` comment and what remains open
 - after a cleanup: the one line described in the section "Cleanup"

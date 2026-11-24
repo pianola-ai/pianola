@@ -2,7 +2,7 @@
 
 Every issue has a risk level, `high` or `low`, assigned when the issue is written. The coordinator passes it to the reviewer.
 
-- **high:** a mistake here is costly or hard to undo. The user looks at the pull request personally.
+- **high:** a mistake here is costly or hard to undo. The human looks at the pull request personally.
 - **low:** everything else.
 
 The criteria that decide the level of an issue, and the paths that count as sensitive, are in the body of the project file, section "Risk".
@@ -19,12 +19,12 @@ The reviewer says in its report whether the risk of the pull request must be rai
 
 - The level of an issue is its label. It is assigned when the issue is written.
 - A raise changes the label to high, and the coordinator writes a `Risk raised:` comment in the issue with the reason.
-- Only the user changes a label from high back to low.
+- Only the human changes a label from high back to low.
 
 ## What the level changes
 
 After a positive review:
-- a high-risk pull request waits for the user (state `human_review`), who tests it by hand and merges it
-- a low-risk pull request does not go through the user's review (state `ready_to_merge`): the coordinator can merge it once the automated checks pass, if the project allows it
+- a high-risk pull request waits for the human (state `human_review`), who tests it by hand and merges it
+- a low-risk pull request does not go through the human's review (state `ready_to_merge`): the coordinator can merge it once the automated checks pass, if the project allows it
 
 The level that counts is the one after any raise.

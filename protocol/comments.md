@@ -11,7 +11,7 @@ The free text after the colon follows `language.texts` from the project file, li
 | PR in review | Developer | issue | one line with the link to the pull request |
 | Fixes | Developer | pull request | point by point answer to the reviewer's findings: what was fixed and where |
 | Review response | Developer | issue | one line summary and the link to the developer's comment in the pull request |
-| To test | Developer | issue | what the user can try by hand, in the format below |
+| To test | Developer | issue | what the human can try by hand, in the format below |
 | Review | Reviewer | pull request | the report of the review, in the format below |
 | Review done | Reviewer | issue | one line: the outcome and the link to the review comment in the pull request |
 | Re-check | Reviewer | pull request | for each point reported before, whether it is resolved, in the format below |
