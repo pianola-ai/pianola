@@ -29,7 +29,7 @@ In the commands and patterns of the project file:
 | `{branch}` | the name of the branch of the pull request |
 | `{status}` | a tracker status name |
 | `{issue_url}` | the value of `tracker.issue_url` with `{key}` filled in |
-| `{level}` | a risk level, `hot` or `cold` |
+| `{level}` | a risk level, `high` or `low` |
 | `{summary}` | the title of an issue to create |
 | `{label}` | the risk label of an issue to create: `risk.label` with `{level}` filled in |
 | `{blocker}` | the reference of the issue that blocks another one |

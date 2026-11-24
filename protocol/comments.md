@@ -17,7 +17,7 @@ The free text after the colon follows `language.texts` from the project file, li
 | Re-check | Reviewer | pull request | for each point reported before, whether it is resolved, in the format below |
 | Re-check done | Reviewer | issue | one line: the outcome and the link to the re-check comment in the pull request |
 | Blocked by | Coordinator | issue | one line: the issue that blocks this one and why |
-| Promoted to hot | Coordinator | issue | one line: why the pull request is hot |
+| Risk raised | Coordinator | issue | one line: why the risk of the pull request is high |
 | Merged | Coordinator | issue | one line with the pull request that was merged |
 | Cleanup done | Coordinator | issue | one line, written after checking that nothing remains |
 
@@ -35,13 +35,13 @@ When a later change alters the steps, a new `To test:` comment is written. The l
 
 ## Review
 
-The comment starts with `[Reviewer] Review:` followed by the issue reference, the pull request and the risk level, for example `[Reviewer] Review: XXX-24, PR #109, risk hot`. It is published even when everything is fine. Then, in this order:
+The comment starts with `[Reviewer] Review:` followed by the issue reference, the pull request and the risk level, for example `[Reviewer] Review: XXX-24, PR #109, risk high`. It is published even when everything is fine. Then, in this order:
 
 - **Outcome:** one line, `No issues` (for example "LGTM") or `Needs fixes`. These two phrases are always in English: the coordinator reads them.
 - **Blocking:** each problem with the file and the reason, or `None`.
 - **Should fix:** each problem with the file and the reason.
 - **Notes:** anything else worth saying.
-- **Promote to hot:** yes or no, with the reason.
+- **Raise to high risk:** yes or no, with the reason.
 - **Verified** and **Not verified:** what you checked and what you did not.
 
 ## Review done
@@ -55,7 +55,7 @@ The comment starts with `[Reviewer] Re-check:` followed by the issue reference a
 - **Outcome:** one line, `No issues` or `Needs fixes`, always in English.
 - **Points reported:** each point of the previous review, with `resolved` or `not resolved` and the reason.
 - **New problems:** problems introduced by the fixes, or `None`.
-- **Promote to hot:** yes or no, with the reason.
+- **Raise to high risk:** yes or no, with the reason.
 
 ## Re-check done
 
@@ -64,6 +64,6 @@ The comment starts with `[Reviewer] Re-check:` followed by the issue reference a
 ## Coordinator comments
 
 - `[Coordinator] Blocked by: <issue reference>, <reason>`, written in an issue that cannot go forward until another issue is done, for example an environment problem.
-- `[Coordinator] Promoted to hot: <reason>`, written in the issue, together with the change of the label, when a pull request becomes hot because of its files or the reviewer's judgment.
+- `[Coordinator] Risk raised: <reason>`, written in the issue, together with the change of the label, when a pull request becomes high risk because of its files or the reviewer's judgment.
 - `[Coordinator] Merged: PR #<n>`, written in the issue when the pull request is merged.
 - `[Coordinator] Cleanup done:`, written in the issue after checking that no worktree, branch or environment of the issue remains.

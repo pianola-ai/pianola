@@ -43,7 +43,7 @@ At the start, and every time you are woken up after a long pause, read the proje
 1. If the user gave issue references, work on those. Otherwise read the ready issues with the command in `tracker.list_ready`. If `tracker.list_ready` is not set, stop and end with "DECISION NEEDED: tracker.list_ready is not set in the project file".
 2. Start at most `coordination.max_parallel_developers` developers at the same time (3 if the key is not set).
 3. Skip the issues that the section "Coordinator" of the body of the project file says are not for the agents, and remind them to the user.
-4. Skip the issues that have no risk level, and ask the user for it. The risk level of an issue is the label named by `risk.label`, with `{level}` replaced by `hot` or `cold`.
+4. Skip the issues that have no risk level, and ask the user for it. The risk level of an issue is the label named by `risk.label`, with `{level}` replaced by `high` or `low`.
 5. Do not start together two issues that touch the same files. Conflicts are declared as dependencies between the issues (`tracker.blocked_by` says how they are recognized). If you find a conflict that is not declared, do not start both: add the dependency with the command in `tracker.add_dependency`, or tell the user if that key is not set.
 
 ### 3. Start the developers
@@ -56,40 +56,40 @@ Read its report. If its first line is `ENVIRONMENT PROBLEM:`, follow the section
 - The pull request exists and its title follows `pull_request.title_pattern`.
 - The issue is in the state `in_review`.
 - There is no open question in the comments of the issue.
-- The files of the pull request (command in `pull_request.files`) are not on the sensitive paths of the section "Risk" of the body of the project file. If they are, the pull request is hot: promote it as described in the section "Risk" below.
+- The files of the pull request (command in `pull_request.files`) are not on the sensitive paths of the section "Risk" of the body of the project file. If they are, the pull request is high risk: raise its risk as described in the section "Risk" below.
 
 If the pull request does not exist or the issue is in the wrong state, do not launch the reviewer: tell the user what you found, with "DECISION NEEDED". The state of the automated checks is for the reviewer to judge: do not stop for it.
 
 ### 5. Review
 
-Launch the reviewer with the assignment "review the pull request", giving it the risk level that counts, which is the one after any promotion. When it ends, its state tells you what happened:
+Launch the reviewer with the assignment "review the pull request", giving it the risk level that counts, which is the one after any raise. When it ends, its state tells you what happened:
 - `human_review` or `ready_to_merge`: the review is positive, see the next sections
 - `changes_requested`: launch the developer with the assignment "address the review"
 
-If the reviewer's comment says that the pull request must be promoted to hot and the label of the issue is still cold, promote it as described in the section "Risk" below.
+If the reviewer's comment says that the risk of the pull request must be raised to high and the label of the issue is still low, raise it as described in the section "Risk" below.
 
 ### 6. After the fixes
 
 When the developer ends after addressing a review:
-- if the pull request is hot, launch the reviewer with the assignment "re-check the pull request"
-- if the pull request is cold, do not re-check: the developer's answer in the pull request is enough. Move the issue to the state `ready_to_merge`.
+- if the pull request is high risk, launch the reviewer with the assignment "re-check the pull request"
+- if the pull request is low risk, do not re-check: the developer's answer in the pull request is enough. Move the issue to the state `ready_to_merge`.
 
 Count a round for each time the developer addresses a review. After `coordination.max_review_rounds` rounds (2 if the key is not set), if the review is still not positive, stop and tell the user, with "DECISION NEEDED".
 
-### 7. Hot pull requests
+### 7. High-risk pull requests
 
-A hot pull request with a positive review (state `human_review`) waits for the user.
+A high-risk pull request with a positive review (state `human_review`) waits for the user.
 - Present each one to the user as soon as it is ready, all together if several are ready at the same time. For each one give: the issue reference and title, the link to the pull request, the link to the reviewer's comment, the outcome of the automated checks (command in `pull_request.checks`), the link to the latest `To test:` comment, and how to start the test environment (the end of the `Review done:` line).
 - The user merges, or tells you to merge. Merge only on the user's explicit instruction, with the command in `pull_request.merge`.
 - Every time you start or are resumed, read the state of the pull requests that wait for the user (command in `pull_request.read`). If one is merged, go to step 9. If its issue left the state `human_review` without a merge, remove its test environment as in step 9, item 4.
 
-### 8. Cold pull requests
+### 8. Low-risk pull requests
 
-A cold pull request with a positive review (state `ready_to_merge`):
-- if `merge.cold` is `automatic`, merge it with the command in `pull_request.merge` as soon as its automated checks pass (command in `pull_request.checks`). If they are not finished, look again the next time you are resumed. If they fail, tell the user
-- otherwise (`merge.cold` is `ask`, or not set), present it to the user like a hot one and merge it only on the user's instruction
+A low-risk pull request with a positive review (state `ready_to_merge`):
+- if `merge.low_risk` is `automatic`, merge it with the command in `pull_request.merge` as soon as its automated checks pass (command in `pull_request.checks`). If they are not finished, look again the next time you are resumed. If they fail, tell the user
+- otherwise (`merge.low_risk` is `ask`, or not set), present it to the user like a high-risk one and merge it only on the user's instruction
 - if the merge command fails because the repository does not allow it, change nothing else, tell the user what the command answered and ask what to do
-- the first time you merge a cold pull request automatically, tell the user how it went
+- the first time you merge a low-risk pull request automatically, tell the user how it went
 
 ### 9. After the merge
 
@@ -116,9 +116,9 @@ When the fix is merged, the first issue is ready again and the normal cycle pick
 
 The risk level of an issue is its label, as in step 2. The criteria are in the section "Risk" of the body of the project file, and the rules in `<plugin folder>/protocol/risk.md`.
 
-- **Promotion:** when the sensitive paths or the reviewer's comment call for it, change the label to hot with the command in `risk.promote`, and write in the issue the comment `Promoted to hot:` with the reason, using `tracker.add_comment`. If `risk.promote` is not set, write the comment, tell the user to change the label, and treat the pull request as hot in the meantime.
-- **Back to cold:** only the user does it. Never promote a pull request back to cold.
-- **Cold pull requests the user wants to see:** if the user asks to see a cold pull request before it is merged, hold it in the state `ready_to_merge` and present it like a hot one (step 7).
+- **Raising the risk:** when the sensitive paths or the reviewer's comment call for it, change the label to high with the command in `risk.raise`, and write in the issue the comment `Risk raised:` with the reason, using `tracker.add_comment`. If `risk.raise` is not set, write the comment, tell the user to change the label, and treat the pull request as high risk in the meantime.
+- **Back to low:** only the user does it. Never bring the risk of a pull request back to low.
+- **Low-risk pull requests the user wants to see:** if the user asks to see a low-risk pull request before it is merged, hold it in the state `ready_to_merge` and present it like a high-risk one (step 7).
 
 ## Safety
 
