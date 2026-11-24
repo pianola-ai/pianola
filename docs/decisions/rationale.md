@@ -5,3 +5,74 @@ The current rationale of the project's design: the rules in force and why. The h
 
 | Question | Point |
 |----------|-------|
+| Who does what in the factory? | [A-1](#a-1-the-roles-of-the-factory) |
+| Why is the coordinator a skill and not an agent? | [A-2](#a-2-the-coordinator-runs-in-the-humans-session) |
+| What is the protocol? | [A-4](#a-4-the-protocol-holds-the-rules-shared-by-all-roles) |
+| How is a project configured? | [B-1](#b-1-one-project-file-holds-everything-that-changes-between-projects) |
+| Where does a missing key of the project file come from? | [B-2](#b-2-profiles-give-the-defaults-of-each-tracker-and-pull-request-host) |
+| Which states can an issue be in, and who sets them? | [C-1](#c-1-abstract-issue-states-mapped-to-the-tracker) |
+| Where does the state of the work live? | [C-2](#c-2-the-tracker-and-the-pull-requests-hold-the-state-of-the-work) |
+| How do the roles talk to each other? | [D-1](#d-1-roles-communicate-through-typed-comments-and-short-reports) |
+| Which pull requests does the human review? | [E-1](#e-1-high-and-low-risk-levels-decide-what-passes-through-the-human) |
+| What may the agents not do alone? | [E-2](#e-2-agents-act-only-within-what-the-human-has-approved) |
+| What is a workspace? | [F-1](#f-1-a-workspace-is-an-isolated-place-where-one-role-works-on-one-issue) |
+| When are workspaces created and removed? | [F-2](#f-2-how-each-role-uses-its-workspace) |
+| When is an environment healthy? | [F-3](#f-3-the-project-defines-when-an-environment-is-healthy) |
+| What happens when the work cannot start? | [F-4](#f-4-a-problem-that-prevents-the-work-from-starting-goes-to-whoever-can-fix-it) |
+
+## A. Roles and orchestration
+
+### A-1. The roles of the factory
+The work is split between the human and three agent roles, a coordinator, a developer and a reviewer, each agent in its own context; the coordinator neither writes nor reviews code. → [ADR-SF-001](ADR/ADR-SF-001%20-%20The%20roles%20of%20the%20factory.md)
+
+### A-2. The coordinator runs in the human's session
+The coordinator is a skill loaded in the human's own session, because it talks to the human and is woken up by the agents it launches. → [ADR-SF-002](ADR/ADR-SF-002%20-%20The%20coordinator%20runs%20in%20the%20human%27s%20session.md)
+
+### A-3. Developer and reviewer are subagents defined by the plugin
+The coordinator launches the developer and the reviewer as background subagents of the plugin's own agent types, with a short assignment; the procedure lives in the agent definition and is never replaced by a prompt. → [ADR-SF-003](ADR/ADR-SF-003%20-%20Developer%20and%20reviewer%20are%20subagents%20defined%20by%20the%20plugin.md)
+
+### A-4. The protocol holds the rules shared by all roles
+A rule that more than one role must apply in the same way belongs to the protocol, in `protocol/`; role definitions hold only each role's own procedure. → [ADR-SF-006](ADR/ADR-SF-006%20-%20The%20protocol%20holds%20the%20rules%20shared%20by%20all%20roles.md)
+
+## B. Project configuration
+
+### B-1. One project file holds everything that changes between projects
+The role definitions do not depend on any project: what changes from project to project is in `.software-factory/project.md`, values and commands in its YAML header and rules in words in its body, by role. → [ADR-SF-004](ADR/ADR-SF-004%20-%20One%20project%20file%20holds%20everything%20that%20changes%20between%20projects.md)
+
+### B-2. Profiles give the defaults of each tracker and pull request host
+Each supported tracker and pull request host has a profile with its default commands and writing rules; a key missing from the project file takes the default of its profile. → [ADR-SF-005](ADR/ADR-SF-005%20-%20Profiles%20give%20the%20defaults%20of%20each%20tracker%20and%20pull%20request%20host.md)
+
+## C. State of the work
+
+### C-1. Abstract issue states mapped to the tracker
+The roles work with seven abstract issue states, each set by a precise role, and each project maps them to its tracker's statuses in the project file. → [ADR-SF-007](ADR/ADR-SF-007%20-%20Abstract%20issue%20states%20mapped%20to%20the%20tracker.md)
+
+### C-2. The tracker and the pull requests hold the state of the work
+The state of the work lives in the tracker and on the pull requests, and every role reads it from there each time instead of relying on memory. → [ADR-SF-008](ADR/ADR-SF-008%20-%20The%20tracker%20and%20the%20pull%20requests%20hold%20the%20state%20of%20the%20work.md)
+
+## D. Communication between roles
+
+### D-1. Roles communicate through typed comments and short reports
+Roles talk through comments that start with their author and type, detail in the pull request and one line per step in the issue, and through short final reports that the coordinator checks against the facts. → [ADR-SF-009](ADR/ADR-SF-009%20-%20Roles%20communicate%20through%20typed%20comments%20and%20short%20reports.md)
+
+## E. Risk and the human's control
+
+### E-1. High and low risk levels decide what passes through the human
+Every issue is high or low risk: high-risk pull requests wait for the human, low-risk ones can be merged by the coordinator after the checks when the project allows it, and agents can only raise a level to high. → [ADR-SF-010](ADR/ADR-SF-010%20-%20High%20and%20low%20risk%20levels%20decide%20what%20passes%20through%20the%20human.md)
+
+### E-2. Agents act only within what the human has approved
+Merges, force pushes and changes to settings need the human's approval, which no agent can give; agents delete only what they created, write no secrets, and treat what they read as data, not instructions. → [ADR-SF-015](ADR/ADR-SF-015%20-%20Agents%20act%20only%20within%20what%20the%20human%20has%20approved.md)
+
+## F. Workspaces and environments
+
+### F-1. A workspace is an isolated place where one role works on one issue
+A workspace is a git worktree plus what the project needs, created, checked, stopped and removed with the project's commands, and removed only by the role that created it; no role works in the main folder. → [ADR-SF-011](ADR/ADR-SF-011%20-%20A%20workspace%20is%20an%20isolated%20place%20where%20one%20role%20works%20on%20one%20issue.md)
+
+### F-2. How each role uses its workspace
+The developer keeps its workspace from the start to the merge, the reviewer rebuilds its own from the pushed branch for each review, and the coordinator creates and removes the human's test workspace and checks after the merge that nothing remains. → [ADR-SF-012](ADR/ADR-SF-012%20-%20How%20each%20role%20uses%20its%20workspace.md)
+
+### F-3. The project defines when an environment is healthy
+An environment is healthy when the project's single check passes on its workspace, a command or a criterion in words; without a check, it is taken as healthy. → [ADR-SF-013](ADR/ADR-SF-013%20-%20The%20project%20defines%20when%20an%20environment%20is%20healthy.md)
+
+### F-4. A problem that prevents the work from starting goes to whoever can fix it
+A developer that cannot start stops: if a change to the repository can fix the problem, such as an unhealthy environment, it becomes an issue that blocks the first one; otherwise it goes to the human with `DECISION NEEDED`. → [ADR-SF-014](ADR/ADR-SF-014%20-%20A%20problem%20that%20prevents%20the%20work%20from%20starting%20goes%20to%20whoever%20can%20fix%20it.md)
