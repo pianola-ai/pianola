@@ -6,6 +6,8 @@ Status: draft. The parts have been written and reviewed on paper, and the flow h
 
 ## What it contains
 
+The plugin lives in the `plugin/` folder, which is all that is distributed to whoever installs it. The rest of the repository (`docs/`, `AGENTS.md`, `.claude/`) is for whoever develops the plugin.
+
 - **`coordinate`** (skill): runs in your own session. It chooses which ready issues to start, launches the developer and the reviewer as subagents, checks what they report against the facts, brings the high-risk pull requests to you, merges the low-risk ones when the project allows it, and checks the cleanup after each merge. It does not write or review code.
 - **`developer`** (agent): takes one issue to a pull request with tests. It also addresses a review and cleans up its workspace after the merge.
 - **`reviewer`** (agent): checks a pull request against its issue and the project's rules, writes its report on the pull request, and sets the state of the issue. It also re-checks after the fixes.
