@@ -23,7 +23,8 @@ In the commands and patterns of the project file:
 |-------------|---------|
 | `{key}` | the issue reference received by the agent, for example a tracker key |
 | `{number}` | the numeric part of the issue reference |
-| `{slug}` | a short name built from the issue title, following the rule in `workspace.slug` |
+| `{slug}` | a short name for the issue. Only the developer builds it, once, from the issue title and following the rule in `workspace.slug`, and it becomes part of the branch name. Every other role reads it from the branch, following `workspace.branch_pattern`: a role never builds it again from the title |
+| `{workspace}` | the folder of the workspace the command is about: the value of its `worktree_dir` key if the project sets it, otherwise the folder where the command that created the workspace put it |
 | `{title}` | the title of the pull request |
 | `{pr}` | the number of the pull request |
 | `{branch}` | the name of the branch of the pull request |

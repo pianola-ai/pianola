@@ -19,7 +19,7 @@ Before anything else, read `<plugin folder>/protocol/project-file.md`: it explai
    - if it is not set, create with git a worktree detached from the remote branch of the pull request, at `review_workspace.worktree_dir`
 
    Review the code there. Do not touch the main folder or any other worktree.
-3. If `review_workspace.check` is set, run it. If it fails, the environment of the pull request is not healthy: the developer's own check passed when it started, so the pull request most likely broke it. Report it as a blocking problem in your review.
+3. If `workspace.check` is set, run it on your review workspace. If it fails, the environment of the pull request is not healthy: the developer's own check passed when it started, so the pull request most likely broke it. Report it as a blocking problem in your review.
 
 ## What you check
 

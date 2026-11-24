@@ -79,7 +79,7 @@ Count a round for each time the developer addresses a review. After `coordinatio
 ### 7. High-risk pull requests
 
 A high-risk pull request with a positive review (state `human_review`) waits for the human.
-- Prepare the environment where the human will test the change by hand: if `human_test.prepare` is set, run it as soon as the issue reaches `human_review`. You own that environment, and you remove it as in step 9.
+- Prepare the environment where the human will test the change by hand: if `human_test.prepare` is set, run it as soon as the issue reaches `human_review`. You own that environment, and you remove it as in step 9. Then, if `workspace.check` is set, run it on that workspace: if it fails, tell the human what failed when you present the pull request.
 - Present each one to the human as soon as it is ready, all together if several are ready at the same time. For each one give: the issue reference and title, the link to the pull request, the link to the reviewer's comment, the outcome of the automated checks (command in `pull_request.checks`), the link to the latest `To test:` comment, and how to start the test environment (the command in `human_test.start`, if the environment was prepared).
 - The human merges, or tells you to merge. Merge only on the human's explicit instruction, with the command in `pull_request.merge`.
 - Every time you start or are resumed, read the state of the pull requests that wait for the human (command in `pull_request.read`). If one is merged, go to step 9. If its issue left the state `human_review` without a merge, remove its test environment as in step 9, item 4.
