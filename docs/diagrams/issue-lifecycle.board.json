@@ -1,0 +1,353 @@
+{
+  "whiteboard": "https://claude.ai/artifact/41q5yf1Y1aaLTmVeVSxt1Y",
+  "board": {
+    "meta": {
+      "order": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "e7",
+        "e8",
+        "e9",
+        "e10",
+        "e11",
+        "e12",
+        "e13",
+        "e14",
+        "e15",
+        "e16",
+        "e17",
+        "e18",
+        "e19",
+        "e20",
+        "e21",
+        "e22",
+        "e24",
+        "e25",
+        "e26",
+        "e27",
+        "e28",
+        "e29",
+        "e30",
+        "e31"
+      ],
+      "title": "Issue lifecycle",
+      "v": 1
+    }
+  },
+  "elements": {
+    "e1": {
+      "size": "title",
+      "text": "Issue lifecycle",
+      "type": "text",
+      "x": -80,
+      "y": -300
+    },
+    "e2": {
+      "size": "large",
+      "text": "States of an issue, allowed transitions and the role that makes each one",
+      "type": "text",
+      "x": -80,
+      "y": -220
+    },
+    "e3": {
+      "color": "white",
+      "h": 80,
+      "kind": "rounded",
+      "size": "body",
+      "text": "ready",
+      "type": "shape",
+      "w": 220,
+      "x": 340,
+      "y": 0
+    },
+    "e4": {
+      "color": "white",
+      "h": 80,
+      "kind": "rounded",
+      "size": "body",
+      "text": "in_progress",
+      "type": "shape",
+      "w": 220,
+      "x": 340,
+      "y": 220
+    },
+    "e5": {
+      "color": "white",
+      "h": 80,
+      "kind": "rounded",
+      "size": "body",
+      "text": "in_review",
+      "type": "shape",
+      "w": 220,
+      "x": 340,
+      "y": 440
+    },
+    "e6": {
+      "color": "white",
+      "h": 80,
+      "kind": "rounded",
+      "size": "body",
+      "text": "ready_to_merge",
+      "type": "shape",
+      "w": 220,
+      "x": 860,
+      "y": 780
+    },
+    "e7": {
+      "color": "white",
+      "h": 80,
+      "kind": "rounded",
+      "size": "body",
+      "text": "changes_requested",
+      "type": "shape",
+      "w": 220,
+      "x": -80,
+      "y": 640
+    },
+    "e8": {
+      "color": "white",
+      "h": 80,
+      "kind": "rounded",
+      "size": "body",
+      "text": "human_review",
+      "type": "shape",
+      "w": 220,
+      "x": 340,
+      "y": 720
+    },
+    "e9": {
+      "color": "white",
+      "h": 80,
+      "kind": "rounded",
+      "size": "body",
+      "text": "done",
+      "type": "shape",
+      "w": 220,
+      "x": 340,
+      "y": 960
+    },
+    "e10": {
+      "color": "white",
+      "h": 28,
+      "kind": "ellipse",
+      "type": "shape",
+      "w": 28,
+      "x": 90,
+      "y": 26
+    },
+    "e11": {
+      "color": "purple",
+      "h": 28,
+      "kind": "ellipse",
+      "type": "shape",
+      "w": 28,
+      "x": 436,
+      "y": -130
+    },
+    "e12": {
+      "color": "ink",
+      "from": "e10",
+      "fromSide": "right",
+      "label": "creates the issue",
+      "size": "body",
+      "to": "e3",
+      "toSide": "left",
+      "type": "arrow",
+      "width": 4
+    },
+    "e13": {
+      "color": "purple",
+      "from": "e11",
+      "fromSide": "bottom",
+      "label": "creates an environment issue",
+      "size": "body",
+      "to": "e3",
+      "toSide": "top",
+      "type": "arrow",
+      "width": 4
+    },
+    "e14": {
+      "color": "blue",
+      "from": "e3",
+      "fromSide": "bottom",
+      "label": "starts the work",
+      "size": "body",
+      "to": "e4",
+      "toSide": "top",
+      "type": "arrow",
+      "width": 4
+    },
+    "e15": {
+      "color": "blue",
+      "from": "e4",
+      "fromSide": "bottom",
+      "label": "opens/updates the PR",
+      "size": "body",
+      "to": "e5",
+      "toSide": "top",
+      "type": "arrow",
+      "width": 4
+    },
+    "e16": {
+      "color": "terracotta",
+      "from": "e5",
+      "fromSide": "right",
+      "label": "approves, no human needed",
+      "size": "body",
+      "to": "e6",
+      "toSide": "top",
+      "type": "arrow",
+      "width": 4
+    },
+    "e17": {
+      "color": "terracotta",
+      "from": "e5",
+      "fromSide": "bottom",
+      "label": "approves, human needed",
+      "size": "body",
+      "to": "e8",
+      "toSide": "top",
+      "type": "arrow",
+      "width": 4
+    },
+    "e18": {
+      "color": "terracotta",
+      "from": "e5",
+      "fromSide": "left",
+      "label": "requests changes",
+      "size": "body",
+      "to": "e7",
+      "toSide": "top",
+      "type": "arrow",
+      "width": 4
+    },
+    "e19": {
+      "color": "blue",
+      "from": "e7",
+      "fromSide": "left",
+      "label": "restarts the work",
+      "size": "body",
+      "to": "e4",
+      "toSide": "left",
+      "type": "arrow",
+      "width": 4
+    },
+    "e20": {
+      "color": "ink",
+      "from": "e8",
+      "fromSide": "bottom",
+      "label": "requests changes",
+      "size": "body",
+      "to": "e7",
+      "toSide": "bottom",
+      "type": "arrow",
+      "width": 4
+    },
+    "e21": {
+      "color": "ink",
+      "from": "e8",
+      "fromSide": "right",
+      "label": "approves",
+      "size": "body",
+      "to": "e6",
+      "toSide": "left",
+      "type": "arrow",
+      "width": 4
+    },
+    "e22": {
+      "color": "purple",
+      "from": "e6",
+      "fromSide": "bottom",
+      "label": "merges",
+      "size": "body",
+      "to": "e9",
+      "toSide": "right",
+      "type": "arrow",
+      "width": 4
+    },
+    "e24": {
+      "color": "ink",
+      "points": [
+        0,
+        0,
+        80,
+        0
+      ],
+      "type": "stroke",
+      "width": 8,
+      "x": -80,
+      "y": 1132
+    },
+    "e25": {
+      "size": "large",
+      "text": "human",
+      "type": "text",
+      "x": 12,
+      "y": 1112
+    },
+    "e26": {
+      "color": "purple",
+      "points": [
+        0,
+        0,
+        80,
+        0
+      ],
+      "type": "stroke",
+      "width": 8,
+      "x": 200,
+      "y": 1132
+    },
+    "e27": {
+      "size": "large",
+      "text": "coordinator",
+      "type": "text",
+      "x": 292,
+      "y": 1112
+    },
+    "e28": {
+      "color": "blue",
+      "points": [
+        0,
+        0,
+        80,
+        0
+      ],
+      "type": "stroke",
+      "width": 8,
+      "x": 560,
+      "y": 1132
+    },
+    "e29": {
+      "size": "large",
+      "text": "developer",
+      "type": "text",
+      "x": 652,
+      "y": 1112
+    },
+    "e30": {
+      "color": "terracotta",
+      "points": [
+        0,
+        0,
+        80,
+        0
+      ],
+      "type": "stroke",
+      "width": 8,
+      "x": 880,
+      "y": 1132
+    },
+    "e31": {
+      "size": "large",
+      "text": "reviewer",
+      "type": "text",
+      "x": 972,
+      "y": 1112
+    }
+  }
+}

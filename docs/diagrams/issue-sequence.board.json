@@ -1,0 +1,1142 @@
+{
+  "whiteboard": "https://claude.ai/artifact/97DeeFxvFLtL6CZcm7uV5o",
+  "board": {
+    "meta": {
+      "order": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "e7",
+        "e8",
+        "e9",
+        "e10",
+        "e11",
+        "e12",
+        "e13",
+        "e14",
+        "e15",
+        "e16",
+        "e17",
+        "e18",
+        "e19",
+        "e20",
+        "e21",
+        "e22",
+        "e23",
+        "e24",
+        "e25",
+        "e26",
+        "e27",
+        "e28",
+        "e29",
+        "e30",
+        "e31",
+        "e32",
+        "e33",
+        "e34",
+        "e35",
+        "e36",
+        "e37",
+        "e38",
+        "e39",
+        "e40",
+        "e41",
+        "e43",
+        "e44",
+        "e45",
+        "e46",
+        "e47",
+        "e48",
+        "e49",
+        "e50",
+        "e51",
+        "e52"
+      ],
+      "title": "Issue sequence",
+      "v": 1
+    }
+  },
+  "elements": {
+    "e1": {
+      "size": "title",
+      "text": "Issue sequence",
+      "type": "text",
+      "x": 0,
+      "y": -190
+    },
+    "e2": {
+      "size": "large",
+      "text": "Messages between roles and systems for one issue, with two alternative scenarios",
+      "type": "text",
+      "x": 0,
+      "y": -110
+    },
+    "e3": {
+      "color": "white",
+      "h": 100,
+      "kind": "person",
+      "text": "Human",
+      "type": "shape",
+      "w": 220,
+      "x": -10,
+      "y": 0
+    },
+    "e4": {
+      "color": "purple",
+      "h": 90,
+      "kind": "rounded",
+      "text": "**Coordinator**",
+      "type": "shape",
+      "w": 220,
+      "x": 250,
+      "y": 0
+    },
+    "e5": {
+      "color": "blue",
+      "h": 90,
+      "kind": "hexagon",
+      "text": "**Developer**",
+      "type": "shape",
+      "w": 220,
+      "x": 510,
+      "y": 0
+    },
+    "e6": {
+      "color": "peach",
+      "h": 90,
+      "kind": "hexagon",
+      "text": "**Reviewer**",
+      "type": "shape",
+      "w": 220,
+      "x": 770,
+      "y": 0
+    },
+    "e7": {
+      "color": "white",
+      "h": 90,
+      "kind": "database",
+      "text": "**Tracker**",
+      "type": "shape",
+      "w": 220,
+      "x": 1030,
+      "y": 0
+    },
+    "e8": {
+      "color": "white",
+      "h": 100,
+      "kind": "cloud",
+      "text": "**Pull request host**",
+      "type": "shape",
+      "w": 220,
+      "x": 1290,
+      "y": 0
+    },
+    "e9": {
+      "color": "#b3b9c4",
+      "points": [
+        0,
+        0,
+        0,
+        1516
+      ],
+      "type": "stroke",
+      "width": 2,
+      "x": 100,
+      "y": 110
+    },
+    "e10": {
+      "color": "#b3b9c4",
+      "points": [
+        0,
+        0,
+        0,
+        1516
+      ],
+      "type": "stroke",
+      "width": 2,
+      "x": 360,
+      "y": 110
+    },
+    "e11": {
+      "color": "#b3b9c4",
+      "points": [
+        0,
+        0,
+        0,
+        1516
+      ],
+      "type": "stroke",
+      "width": 2,
+      "x": 620,
+      "y": 110
+    },
+    "e12": {
+      "color": "#b3b9c4",
+      "points": [
+        0,
+        0,
+        0,
+        1516
+      ],
+      "type": "stroke",
+      "width": 2,
+      "x": 880,
+      "y": 110
+    },
+    "e13": {
+      "color": "#b3b9c4",
+      "points": [
+        0,
+        0,
+        0,
+        1516
+      ],
+      "type": "stroke",
+      "width": 2,
+      "x": 1140,
+      "y": 110
+    },
+    "e14": {
+      "color": "#b3b9c4",
+      "points": [
+        0,
+        0,
+        0,
+        1516
+      ],
+      "type": "stroke",
+      "width": 2,
+      "x": 1400,
+      "y": 110
+    },
+    "e15": {
+      "color": "ink",
+      "from": [
+        100,
+        150
+      ],
+      "label": "creates the issue · ready",
+      "to": [
+        1140,
+        150
+      ],
+      "type": "arrow"
+    },
+    "e16": {
+      "color": "purple",
+      "from": [
+        360,
+        206
+      ],
+      "label": "reads the ready issues",
+      "to": [
+        1140,
+        206
+      ],
+      "type": "arrow"
+    },
+    "e17": {
+      "color": "purple",
+      "from": [
+        360,
+        262
+      ],
+      "label": "launches: work on the issue",
+      "to": [
+        620,
+        262
+      ],
+      "type": "arrow"
+    },
+    "e18": {
+      "color": "blue",
+      "from": [
+        620,
+        318
+      ],
+      "label": "→ in_progress",
+      "to": [
+        1140,
+        318
+      ],
+      "type": "arrow"
+    },
+    "e19": {
+      "color": "blue",
+      "from": [
+        620,
+        374
+      ],
+      "label": "opens the PR · Report",
+      "to": [
+        1400,
+        374
+      ],
+      "type": "arrow"
+    },
+    "e20": {
+      "color": "blue",
+      "from": [
+        620,
+        430
+      ],
+      "label": "PR in review · → in_review · To test",
+      "to": [
+        1140,
+        430
+      ],
+      "type": "arrow"
+    },
+    "e21": {
+      "color": "blue",
+      "dash": true,
+      "from": [
+        620,
+        486
+      ],
+      "label": "final report",
+      "to": [
+        360,
+        486
+      ],
+      "type": "arrow"
+    },
+    "e22": {
+      "color": "purple",
+      "from": [
+        360,
+        542
+      ],
+      "label": "launches: review the pull request",
+      "to": [
+        880,
+        542
+      ],
+      "type": "arrow"
+    },
+    "e23": {
+      "color": "terracotta",
+      "from": [
+        880,
+        598
+      ],
+      "label": "Review: needs fixes",
+      "to": [
+        1400,
+        598
+      ],
+      "type": "arrow"
+    },
+    "e24": {
+      "color": "terracotta",
+      "from": [
+        880,
+        654
+      ],
+      "label": "Review done · → changes_requested",
+      "to": [
+        1140,
+        654
+      ],
+      "type": "arrow"
+    },
+    "e25": {
+      "color": "terracotta",
+      "dash": true,
+      "from": [
+        880,
+        710
+      ],
+      "label": "final report",
+      "to": [
+        360,
+        710
+      ],
+      "type": "arrow"
+    },
+    "e26": {
+      "color": "purple",
+      "from": [
+        360,
+        766
+      ],
+      "label": "launches: address the review",
+      "to": [
+        620,
+        766
+      ],
+      "type": "arrow"
+    },
+    "e27": {
+      "color": "blue",
+      "from": [
+        620,
+        822
+      ],
+      "label": "→ in_progress",
+      "to": [
+        1140,
+        822
+      ],
+      "type": "arrow"
+    },
+    "e28": {
+      "color": "blue",
+      "from": [
+        620,
+        878
+      ],
+      "label": "pushes the fixes · Fixes",
+      "to": [
+        1400,
+        878
+      ],
+      "type": "arrow"
+    },
+    "e29": {
+      "color": "blue",
+      "from": [
+        620,
+        934
+      ],
+      "label": "Review response · → in_review",
+      "to": [
+        1140,
+        934
+      ],
+      "type": "arrow"
+    },
+    "e30": {
+      "color": "blue",
+      "dash": true,
+      "from": [
+        620,
+        990
+      ],
+      "label": "final report",
+      "to": [
+        360,
+        990
+      ],
+      "type": "arrow"
+    },
+    "e31": {
+      "color": "purple",
+      "from": [
+        360,
+        1046
+      ],
+      "label": "launches: re-check the pull request",
+      "to": [
+        880,
+        1046
+      ],
+      "type": "arrow"
+    },
+    "e32": {
+      "color": "terracotta",
+      "from": [
+        880,
+        1102
+      ],
+      "label": "Re-check: no issues",
+      "to": [
+        1400,
+        1102
+      ],
+      "type": "arrow"
+    },
+    "e33": {
+      "color": "terracotta",
+      "from": [
+        880,
+        1158
+      ],
+      "label": "Re-check done · → human_review",
+      "to": [
+        1140,
+        1158
+      ],
+      "type": "arrow"
+    },
+    "e34": {
+      "color": "terracotta",
+      "dash": true,
+      "from": [
+        880,
+        1214
+      ],
+      "label": "final report",
+      "to": [
+        360,
+        1214
+      ],
+      "type": "arrow"
+    },
+    "e35": {
+      "color": "purple",
+      "from": [
+        360,
+        1270
+      ],
+      "label": "prepares the test environment · presents the PR",
+      "to": [
+        100,
+        1270
+      ],
+      "type": "arrow"
+    },
+    "e36": {
+      "color": "ink",
+      "from": [
+        100,
+        1326
+      ],
+      "label": "test passes · → ready_to_merge",
+      "to": [
+        1140,
+        1326
+      ],
+      "type": "arrow"
+    },
+    "e37": {
+      "color": "purple",
+      "from": [
+        360,
+        1382
+      ],
+      "label": "merges once the checks pass",
+      "to": [
+        1400,
+        1382
+      ],
+      "type": "arrow"
+    },
+    "e38": {
+      "color": "purple",
+      "from": [
+        360,
+        1438
+      ],
+      "label": "→ done · Merged",
+      "to": [
+        1140,
+        1438
+      ],
+      "type": "arrow"
+    },
+    "e39": {
+      "color": "purple",
+      "from": [
+        360,
+        1494
+      ],
+      "label": "launches: clean up",
+      "to": [
+        620,
+        1494
+      ],
+      "type": "arrow"
+    },
+    "e40": {
+      "color": "blue",
+      "dash": true,
+      "from": [
+        620,
+        1550
+      ],
+      "label": "final report",
+      "to": [
+        360,
+        1550
+      ],
+      "type": "arrow"
+    },
+    "e41": {
+      "color": "purple",
+      "from": [
+        360,
+        1606
+      ],
+      "label": "Cleanup done",
+      "to": [
+        1140,
+        1606
+      ],
+      "type": "arrow"
+    },
+    "e43": {
+      "color": "ink",
+      "from": [
+        0,
+        1690
+      ],
+      "to": [
+        70,
+        1690
+      ],
+      "type": "arrow"
+    },
+    "e44": {
+      "size": "large",
+      "text": "human",
+      "type": "text",
+      "x": 84,
+      "y": 1672
+    },
+    "e45": {
+      "color": "purple",
+      "from": [
+        260,
+        1690
+      ],
+      "to": [
+        330,
+        1690
+      ],
+      "type": "arrow"
+    },
+    "e46": {
+      "size": "large",
+      "text": "coordinator",
+      "type": "text",
+      "x": 344,
+      "y": 1672
+    },
+    "e47": {
+      "color": "blue",
+      "from": [
+        600,
+        1690
+      ],
+      "to": [
+        670,
+        1690
+      ],
+      "type": "arrow"
+    },
+    "e48": {
+      "size": "large",
+      "text": "developer",
+      "type": "text",
+      "x": 684,
+      "y": 1672
+    },
+    "e49": {
+      "color": "terracotta",
+      "from": [
+        900,
+        1690
+      ],
+      "to": [
+        970,
+        1690
+      ],
+      "type": "arrow"
+    },
+    "e50": {
+      "size": "large",
+      "text": "reviewer",
+      "type": "text",
+      "x": 984,
+      "y": 1672
+    },
+    "e51": {
+      "color": "ink",
+      "dash": true,
+      "from": [
+        1180,
+        1690
+      ],
+      "to": [
+        1250,
+        1690
+      ],
+      "type": "arrow"
+    },
+    "e52": {
+      "size": "large",
+      "text": "final report",
+      "type": "text",
+      "x": 1264,
+      "y": 1672
+    },
+    "e53": {
+      "size": "large",
+      "text": "Scenario: low risk, no human test",
+      "type": "text",
+      "x": 0,
+      "y": 1840
+    },
+    "e54": {
+      "color": "white",
+      "h": 100,
+      "kind": "person",
+      "text": "Human",
+      "type": "shape",
+      "w": 220,
+      "x": -10,
+      "y": 1910
+    },
+    "e55": {
+      "color": "purple",
+      "h": 90,
+      "kind": "rounded",
+      "text": "**Coordinator**",
+      "type": "shape",
+      "w": 220,
+      "x": 250,
+      "y": 1910
+    },
+    "e56": {
+      "color": "blue",
+      "h": 90,
+      "kind": "hexagon",
+      "text": "**Developer**",
+      "type": "shape",
+      "w": 220,
+      "x": 510,
+      "y": 1910
+    },
+    "e57": {
+      "color": "peach",
+      "h": 90,
+      "kind": "hexagon",
+      "text": "**Reviewer**",
+      "type": "shape",
+      "w": 220,
+      "x": 770,
+      "y": 1910
+    },
+    "e58": {
+      "color": "white",
+      "h": 90,
+      "kind": "database",
+      "text": "**Tracker**",
+      "type": "shape",
+      "w": 220,
+      "x": 1030,
+      "y": 1910
+    },
+    "e59": {
+      "color": "white",
+      "h": 100,
+      "kind": "cloud",
+      "text": "**Pull request host**",
+      "type": "shape",
+      "w": 220,
+      "x": 1290,
+      "y": 1910
+    },
+    "e60": {
+      "color": "#b3b9c4",
+      "points": [
+        0,
+        0,
+        0,
+        350
+      ],
+      "type": "stroke",
+      "width": 2,
+      "x": 100,
+      "y": 2020
+    },
+    "e61": {
+      "color": "#b3b9c4",
+      "points": [
+        0,
+        0,
+        0,
+        350
+      ],
+      "type": "stroke",
+      "width": 2,
+      "x": 360,
+      "y": 2020
+    },
+    "e62": {
+      "color": "#b3b9c4",
+      "points": [
+        0,
+        0,
+        0,
+        350
+      ],
+      "type": "stroke",
+      "width": 2,
+      "x": 620,
+      "y": 2020
+    },
+    "e63": {
+      "color": "#b3b9c4",
+      "points": [
+        0,
+        0,
+        0,
+        350
+      ],
+      "type": "stroke",
+      "width": 2,
+      "x": 880,
+      "y": 2020
+    },
+    "e64": {
+      "color": "#b3b9c4",
+      "points": [
+        0,
+        0,
+        0,
+        350
+      ],
+      "type": "stroke",
+      "width": 2,
+      "x": 1140,
+      "y": 2020
+    },
+    "e65": {
+      "color": "#b3b9c4",
+      "points": [
+        0,
+        0,
+        0,
+        350
+      ],
+      "type": "stroke",
+      "width": 2,
+      "x": 1400,
+      "y": 2020
+    },
+    "e66": {
+      "color": "purple",
+      "from": [
+        360,
+        2060
+      ],
+      "label": "launches: review the pull request",
+      "to": [
+        880,
+        2060
+      ],
+      "type": "arrow"
+    },
+    "e67": {
+      "color": "terracotta",
+      "from": [
+        880,
+        2116
+      ],
+      "label": "Review: no issues",
+      "to": [
+        1400,
+        2116
+      ],
+      "type": "arrow"
+    },
+    "e68": {
+      "color": "terracotta",
+      "from": [
+        880,
+        2172
+      ],
+      "label": "Review done · → ready_to_merge",
+      "to": [
+        1140,
+        2172
+      ],
+      "type": "arrow"
+    },
+    "e69": {
+      "color": "terracotta",
+      "dash": true,
+      "from": [
+        880,
+        2228
+      ],
+      "label": "final report",
+      "to": [
+        360,
+        2228
+      ],
+      "type": "arrow"
+    },
+    "e70": {
+      "color": "purple",
+      "from": [
+        360,
+        2284
+      ],
+      "label": "merges once the checks pass",
+      "to": [
+        1400,
+        2284
+      ],
+      "type": "arrow"
+    },
+    "e71": {
+      "color": "purple",
+      "from": [
+        360,
+        2340
+      ],
+      "label": "→ done · Merged",
+      "to": [
+        1140,
+        2340
+      ],
+      "type": "arrow"
+    },
+    "e72": {
+      "size": "large",
+      "text": "Scenario: the human test fails",
+      "type": "text",
+      "x": 0,
+      "y": 2500
+    },
+    "e73": {
+      "color": "white",
+      "h": 100,
+      "kind": "person",
+      "text": "Human",
+      "type": "shape",
+      "w": 220,
+      "x": -10,
+      "y": 2570
+    },
+    "e74": {
+      "color": "purple",
+      "h": 90,
+      "kind": "rounded",
+      "text": "**Coordinator**",
+      "type": "shape",
+      "w": 220,
+      "x": 250,
+      "y": 2570
+    },
+    "e75": {
+      "color": "blue",
+      "h": 90,
+      "kind": "hexagon",
+      "text": "**Developer**",
+      "type": "shape",
+      "w": 220,
+      "x": 510,
+      "y": 2570
+    },
+    "e76": {
+      "color": "peach",
+      "h": 90,
+      "kind": "hexagon",
+      "text": "**Reviewer**",
+      "type": "shape",
+      "w": 220,
+      "x": 770,
+      "y": 2570
+    },
+    "e77": {
+      "color": "white",
+      "h": 90,
+      "kind": "database",
+      "text": "**Tracker**",
+      "type": "shape",
+      "w": 220,
+      "x": 1030,
+      "y": 2570
+    },
+    "e78": {
+      "color": "white",
+      "h": 100,
+      "kind": "cloud",
+      "text": "**Pull request host**",
+      "type": "shape",
+      "w": 220,
+      "x": 1290,
+      "y": 2570
+    },
+    "e79": {
+      "color": "#b3b9c4",
+      "points": [
+        0,
+        0,
+        0,
+        462
+      ],
+      "type": "stroke",
+      "width": 2,
+      "x": 100,
+      "y": 2680
+    },
+    "e80": {
+      "color": "#b3b9c4",
+      "points": [
+        0,
+        0,
+        0,
+        462
+      ],
+      "type": "stroke",
+      "width": 2,
+      "x": 360,
+      "y": 2680
+    },
+    "e81": {
+      "color": "#b3b9c4",
+      "points": [
+        0,
+        0,
+        0,
+        462
+      ],
+      "type": "stroke",
+      "width": 2,
+      "x": 620,
+      "y": 2680
+    },
+    "e82": {
+      "color": "#b3b9c4",
+      "points": [
+        0,
+        0,
+        0,
+        462
+      ],
+      "type": "stroke",
+      "width": 2,
+      "x": 880,
+      "y": 2680
+    },
+    "e83": {
+      "color": "#b3b9c4",
+      "points": [
+        0,
+        0,
+        0,
+        462
+      ],
+      "type": "stroke",
+      "width": 2,
+      "x": 1140,
+      "y": 2680
+    },
+    "e84": {
+      "color": "#b3b9c4",
+      "points": [
+        0,
+        0,
+        0,
+        462
+      ],
+      "type": "stroke",
+      "width": 2,
+      "x": 1400,
+      "y": 2680
+    },
+    "e85": {
+      "color": "purple",
+      "from": [
+        360,
+        2720
+      ],
+      "label": "prepares the test environment · presents the PR",
+      "to": [
+        100,
+        2720
+      ],
+      "type": "arrow"
+    },
+    "e86": {
+      "color": "ink",
+      "from": [
+        100,
+        2776
+      ],
+      "label": "test fails · problems in the issue · → changes_requested",
+      "to": [
+        1140,
+        2776
+      ],
+      "type": "arrow"
+    },
+    "e87": {
+      "color": "purple",
+      "from": [
+        360,
+        2832
+      ],
+      "label": "removes the test environment · launches: address the review",
+      "to": [
+        620,
+        2832
+      ],
+      "type": "arrow"
+    },
+    "e88": {
+      "color": "blue",
+      "from": [
+        620,
+        2888
+      ],
+      "label": "→ in_progress",
+      "to": [
+        1140,
+        2888
+      ],
+      "type": "arrow"
+    },
+    "e89": {
+      "color": "blue",
+      "from": [
+        620,
+        2944
+      ],
+      "label": "pushes the fixes · Fixes",
+      "to": [
+        1400,
+        2944
+      ],
+      "type": "arrow"
+    },
+    "e90": {
+      "color": "blue",
+      "from": [
+        620,
+        3000
+      ],
+      "label": "Review response · → in_review",
+      "to": [
+        1140,
+        3000
+      ],
+      "type": "arrow"
+    },
+    "e91": {
+      "color": "blue",
+      "dash": true,
+      "from": [
+        620,
+        3056
+      ],
+      "label": "final report",
+      "to": [
+        360,
+        3056
+      ],
+      "type": "arrow"
+    },
+    "e92": {
+      "color": "purple",
+      "from": [
+        360,
+        3112
+      ],
+      "label": "launches: re-check the pull request",
+      "to": [
+        880,
+        3112
+      ],
+      "type": "arrow"
+    }
+  }
+}

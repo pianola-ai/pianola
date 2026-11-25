@@ -1,0 +1,161 @@
+{
+  "whiteboard": "https://claude.ai/artifact/9R7ASu4aGJ89tVXVFun5hj",
+  "board": {
+    "meta": {
+      "order": [
+        "e1",
+        "e2",
+        "e3",
+        "e4"
+      ],
+      "title": "Document dependencies",
+      "v": 1
+    }
+  },
+  "elements": {
+    "e1": {
+      "size": "title",
+      "text": "Document dependencies",
+      "type": "text",
+      "x": 0,
+      "y": -170
+    },
+    "e2": {
+      "size": "large",
+      "text": "Which documents each role reads while it works",
+      "type": "text",
+      "x": 0,
+      "y": -90
+    },
+    "e3": {
+      "cols": {
+        "c1": {
+          "at": 1,
+          "w": 330
+        },
+        "c2": {
+          "at": 2,
+          "w": 260
+        },
+        "c3": {
+          "at": 3,
+          "w": 280
+        },
+        "c4": {
+          "at": 4,
+          "w": 300
+        }
+      },
+      "fills": {
+        "r1": {
+          "c2": "blue",
+          "c3": "peach",
+          "c4": "purple"
+        },
+        "r4": {
+          "c4": "yellow"
+        },
+        "r5": {
+          "c4": "yellow"
+        }
+      },
+      "rows": {
+        "r1": {
+          "at": 1,
+          "c1": "Document",
+          "c2": "Developer",
+          "c3": "Reviewer",
+          "c4": "Coordinator"
+        },
+        "r10": {
+          "at": 10,
+          "c1": "rules.md, sections",
+          "c2": "All agents, Developer",
+          "c3": "All agents, Reviewer, Risk",
+          "c4": "All agents, Coordinator, Risk"
+        },
+        "r11": {
+          "at": 11,
+          "c1": "docs.definition_of_done",
+          "c2": "✓",
+          "c3": "✓",
+          "c4": ""
+        },
+        "r12": {
+          "at": 12,
+          "c1": "docs.domain_language",
+          "c2": "✓",
+          "c3": "",
+          "c4": ""
+        },
+        "r2": {
+          "at": 2,
+          "c1": "protocol/project-file.md",
+          "c2": "✓",
+          "c3": "✓",
+          "c4": "✓"
+        },
+        "r3": {
+          "at": 3,
+          "c1": "protocol/states.md",
+          "c2": "✓",
+          "c3": "✓",
+          "c4": "✓"
+        },
+        "r4": {
+          "at": 4,
+          "c1": "protocol/comments.md",
+          "c2": "✓",
+          "c3": "✓",
+          "c4": "not cited"
+        },
+        "r5": {
+          "at": 5,
+          "c1": "protocol/reports.md",
+          "c2": "✓",
+          "c3": "✓",
+          "c4": "not cited"
+        },
+        "r6": {
+          "at": 6,
+          "c1": "protocol/risk.md",
+          "c2": "",
+          "c3": "✓",
+          "c4": "✓"
+        },
+        "r7": {
+          "at": 7,
+          "c1": "protocol/safety.md",
+          "c2": "✓",
+          "c3": "✓",
+          "c4": "✓"
+        },
+        "r8": {
+          "at": 8,
+          "c1": "profiles: trackers/, pull_requests/",
+          "c2": "via project-file.md",
+          "c3": "via project-file.md",
+          "c4": "via project-file.md"
+        },
+        "r9": {
+          "at": 9,
+          "c1": "config.yaml",
+          "c2": "✓",
+          "c3": "✓",
+          "c4": "✓"
+        }
+      },
+      "type": "table",
+      "x": 0,
+      "y": 0
+    },
+    "e4": {
+      "size": "small",
+      "text": "A tick means the role's definition cites the document. Yellow: the coordinator writes typed comments and checks the agents' reports, but its skill never cites the protocol files that define them.",
+      "type": "text",
+      "wrap": 1100,
+      "x": 0,
+      "y": 620
+    }
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "whiteboard": "https://claude.ai/artifact/72FM1nxGQ4JhBQEgdvsqcC",
+  "board": {
+    "meta": {
+      "order": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "e7",
+        "e8",
+        "e9",
+        "e10",
+        "e11",
+        "e12",
+        "e13",
+        "e14",
+        "e15",
+        "e16",
+        "e17",
+        "e18",
+        "e19"
+      ],
+      "title": "Workspace lifecycle",
+      "v": 1
+    }
+  },
+  "elements": {
+    "e1": {
+      "size": "title",
+      "text": "Workspace lifecycle",
+      "type": "text",
+      "x": 0,
+      "y": -170
+    },
+    "e2": {
+      "size": "large",
+      "text": "Who creates, keeps and removes each workspace along the states of one issue",
+      "type": "text",
+      "x": 0,
+      "y": -90
+    },
+    "e3": {
+      "color": "white",
+      "h": 44,
+      "kind": "rect",
+      "size": "small",
+      "text": "ready",
+      "type": "shape",
+      "w": 140,
+      "x": 200,
+      "y": 0
+    },
+    "e4": {
+      "color": "white",
+      "h": 44,
+      "kind": "rect",
+      "size": "small",
+      "text": "in_progress",
+      "type": "shape",
+      "w": 140,
+      "x": 350,
+      "y": 0
+    },
+    "e5": {
+      "color": "white",
+      "h": 44,
+      "kind": "rect",
+      "size": "small",
+      "text": "in_review",
+      "type": "shape",
+      "w": 140,
+      "x": 500,
+      "y": 0
+    },
+    "e6": {
+      "color": "white",
+      "h": 44,
+      "kind": "rect",
+      "size": "small",
+      "text": "changes_requested",
+      "type": "shape",
+      "w": 140,
+      "x": 650,
+      "y": 0
+    },
+    "e7": {
+      "color": "white",
+      "h": 44,
+      "kind": "rect",
+      "size": "small",
+      "text": "in_progress",
+      "type": "shape",
+      "w": 140,
+      "x": 800,
+      "y": 0
+    },
+    "e8": {
+      "color": "white",
+      "h": 44,
+      "kind": "rect",
+      "size": "small",
+      "text": "in_review",
+      "type": "shape",
+      "w": 140,
+      "x": 950,
+      "y": 0
+    },
+    "e9": {
+      "color": "white",
+      "h": 44,
+      "kind": "rect",
+      "size": "small",
+      "text": "human_review",
+      "type": "shape",
+      "w": 140,
+      "x": 1100,
+      "y": 0
+    },
+    "e10": {
+      "color": "white",
+      "h": 44,
+      "kind": "rect",
+      "size": "small",
+      "text": "ready_to_merge",
+      "type": "shape",
+      "w": 140,
+      "x": 1250,
+      "y": 0
+    },
+    "e11": {
+      "color": "white",
+      "h": 44,
+      "kind": "rect",
+      "size": "small",
+      "text": "done",
+      "type": "shape",
+      "w": 140,
+      "x": 1400,
+      "y": 0
+    },
+    "e12": {
+      "color": "blue",
+      "h": 80,
+      "kind": "hexagon",
+      "text": "**Developer**",
+      "type": "shape",
+      "w": 180,
+      "x": 0,
+      "y": 90
+    },
+    "e13": {
+      "color": "blue",
+      "h": 60,
+      "kind": "rect",
+      "size": "small",
+      "text": "Workspace: created and checked before in_progress, stopped when each round ends, removed after the merge on the coordinator's assignment",
+      "textAlign": "left",
+      "type": "shape",
+      "w": 1190,
+      "x": 350,
+      "y": 100
+    },
+    "e14": {
+      "color": "peach",
+      "h": 80,
+      "kind": "hexagon",
+      "text": "**Reviewer**",
+      "type": "shape",
+      "w": 180,
+      "x": 0,
+      "y": 210
+    },
+    "e15": {
+      "color": "peach",
+      "h": 60,
+      "kind": "rect",
+      "size": "small",
+      "text": "review workspace",
+      "type": "shape",
+      "w": 140,
+      "x": 500,
+      "y": 220
+    },
+    "e16": {
+      "color": "peach",
+      "h": 60,
+      "kind": "rect",
+      "size": "small",
+      "text": "re-check workspace",
+      "type": "shape",
+      "w": 140,
+      "x": 950,
+      "y": 220
+    },
+    "e17": {
+      "color": "purple",
+      "h": 80,
+      "kind": "rounded",
+      "text": "**Coordinator**",
+      "type": "shape",
+      "w": 180,
+      "x": 0,
+      "y": 330
+    },
+    "e18": {
+      "color": "purple",
+      "h": 60,
+      "kind": "rect",
+      "size": "small",
+      "text": "Human test environment: prepared and checked in human_review, removed after the merge or when the test fails",
+      "textAlign": "left",
+      "type": "shape",
+      "w": 440,
+      "x": 1100,
+      "y": 340
+    },
+    "e19": {
+      "size": "small",
+      "text": "Reviewer: each workspace is created detached from the pushed branch and removed when the review or the re-check ends. Developer: if the environment is unhealthy before in_progress, it removes what it created and the issue stays in ready. The coordinator checks after the merge that nothing of the issue remains. Sources: ADR-SF-011, ADR-SF-012, agents/developer.md, agents/reviewer.md, skills/coordinate/SKILL.md.",
+      "type": "text",
+      "wrap": 1540,
+      "x": 0,
+      "y": 460
+    }
+  }
+}

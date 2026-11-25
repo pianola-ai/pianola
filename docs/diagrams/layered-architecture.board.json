@@ -1,0 +1,245 @@
+{
+  "whiteboard": "https://claude.ai/artifact/DPMsLf54CYKLMHJZ9yo9Wt",
+  "board": {
+    "meta": {
+      "order": [
+        "e3",
+        "e9",
+        "e10",
+        "e17",
+        "e1",
+        "e2",
+        "e4",
+        "e5",
+        "e6",
+        "e7",
+        "e8",
+        "e11",
+        "e12",
+        "e13",
+        "e14",
+        "e15",
+        "e16",
+        "e18",
+        "e19",
+        "e20",
+        "e21",
+        "e22",
+        "e23"
+      ],
+      "title": "Layered architecture",
+      "v": 1
+    }
+  },
+  "elements": {
+    "e1": {
+      "size": "title",
+      "text": "Layered architecture",
+      "type": "text",
+      "x": 0,
+      "y": -200
+    },
+    "e2": {
+      "size": "large",
+      "text": "Where each part lives: plugin, host project, external systems",
+      "type": "text",
+      "x": 0,
+      "y": -120
+    },
+    "e3": {
+      "h": 200,
+      "text": "Plugin · plugin/",
+      "type": "container",
+      "w": 1400,
+      "x": 0,
+      "y": 0
+    },
+    "e4": {
+      "color": "white",
+      "h": 110,
+      "kind": "hexagon",
+      "text": "**agents/**\ndeveloper, reviewer",
+      "type": "shape",
+      "w": 260,
+      "x": 30,
+      "y": 50
+    },
+    "e5": {
+      "color": "white",
+      "h": 110,
+      "kind": "rounded",
+      "text": "**skills/**\ncoordinate",
+      "type": "shape",
+      "w": 240,
+      "x": 310,
+      "y": 50
+    },
+    "e6": {
+      "color": "white",
+      "h": 130,
+      "kind": "document",
+      "text": "**protocol/**\nstates, comments, reports, risk, safety, config schema",
+      "type": "shape",
+      "w": 260,
+      "x": 580,
+      "y": 40
+    },
+    "e7": {
+      "color": "white",
+      "h": 130,
+      "kind": "document",
+      "text": "**trackers/ · pull_requests/**\nprofiles: jira, github",
+      "type": "shape",
+      "w": 260,
+      "x": 870,
+      "y": 40
+    },
+    "e8": {
+      "color": "white",
+      "h": 90,
+      "kind": "pill",
+      "text": "**scripts/**\nvalidate-config.py",
+      "type": "shape",
+      "w": 210,
+      "x": 1160,
+      "y": 60
+    },
+    "e9": {
+      "h": 380,
+      "text": "Host project · .software-factory/",
+      "type": "container",
+      "w": 1400,
+      "x": 0,
+      "y": 340
+    },
+    "e10": {
+      "h": 290,
+      "text": "config.yaml",
+      "type": "container",
+      "w": 1000,
+      "x": 40,
+      "y": 400
+    },
+    "e11": {
+      "color": "white",
+      "h": 100,
+      "kind": "rect",
+      "text": "**Values**\nstate names, models, limits",
+      "type": "shape",
+      "w": 240,
+      "x": 70,
+      "y": 450
+    },
+    "e12": {
+      "color": "white",
+      "h": 90,
+      "kind": "pill",
+      "text": "**workspace** commands\ncreate, check, stop, remove",
+      "type": "shape",
+      "w": 300,
+      "x": 360,
+      "y": 440
+    },
+    "e13": {
+      "color": "white",
+      "h": 90,
+      "kind": "pill",
+      "text": "**human test** commands\nprepare, start, remove",
+      "type": "shape",
+      "w": 300,
+      "x": 700,
+      "y": 440
+    },
+    "e14": {
+      "color": "white",
+      "h": 90,
+      "kind": "pill",
+      "text": "**tracker** commands\nread, comment, transition",
+      "type": "shape",
+      "w": 300,
+      "x": 360,
+      "y": 570
+    },
+    "e15": {
+      "color": "white",
+      "h": 90,
+      "kind": "pill",
+      "text": "**pull request** commands\ncreate, read, checks, merge",
+      "type": "shape",
+      "w": 300,
+      "x": 700,
+      "y": 570
+    },
+    "e16": {
+      "color": "white",
+      "h": 130,
+      "kind": "document",
+      "text": "**rules.md**\nrules in words, by role",
+      "type": "shape",
+      "w": 280,
+      "x": 1080,
+      "y": 430
+    },
+    "e17": {
+      "h": 180,
+      "text": "External systems",
+      "type": "container",
+      "w": 1400,
+      "x": 0,
+      "y": 860
+    },
+    "e18": {
+      "color": "white",
+      "h": 100,
+      "kind": "database",
+      "text": "**Tracker**\ne.g. Jira",
+      "type": "shape",
+      "w": 280,
+      "x": 370,
+      "y": 910
+    },
+    "e19": {
+      "color": "white",
+      "h": 120,
+      "kind": "cloud",
+      "text": "**Pull request host**\ne.g. GitHub",
+      "type": "shape",
+      "w": 280,
+      "x": 710,
+      "y": 900
+    },
+    "e20": {
+      "from": "e3",
+      "fromSide": "bottom",
+      "label": "roles read config and rules",
+      "to": "e9",
+      "toSide": "top",
+      "type": "arrow"
+    },
+    "e21": {
+      "dash": true,
+      "from": "e7",
+      "fromSide": "bottom",
+      "label": "default for a missing key",
+      "to": "e10",
+      "toSide": "top",
+      "type": "arrow"
+    },
+    "e22": {
+      "from": "e14",
+      "fromSide": "bottom",
+      "label": "e.g. acli",
+      "to": "e18",
+      "toSide": "top",
+      "type": "arrow"
+    },
+    "e23": {
+      "from": "e15",
+      "fromSide": "bottom",
+      "label": "e.g. gh",
+      "to": "e19",
+      "toSide": "top",
+      "type": "arrow"
+    }
+  }
+}

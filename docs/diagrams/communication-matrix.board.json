@@ -1,0 +1,228 @@
+{
+  "whiteboard": "https://claude.ai/artifact/Ha7nH9zgThpZxXZ78sxNMP",
+  "board": {
+    "meta": {
+      "order": [
+        "e1",
+        "e2",
+        "e3",
+        "e4"
+      ],
+      "title": "Communication matrix",
+      "v": 1
+    }
+  },
+  "elements": {
+    "e1": {
+      "size": "title",
+      "text": "Communication matrix",
+      "type": "text",
+      "x": 0,
+      "y": -170
+    },
+    "e2": {
+      "size": "large",
+      "text": "Typed comments: author, where each one is written, content",
+      "type": "text",
+      "x": 0,
+      "y": -90
+    },
+    "e3": {
+      "cols": {
+        "c1": {
+          "at": 1,
+          "w": 230
+        },
+        "c2": {
+          "at": 2,
+          "w": 170
+        },
+        "c3": {
+          "at": 3,
+          "w": 170
+        },
+        "c4": {
+          "at": 4,
+          "w": 620
+        }
+      },
+      "fills": {
+        "r1": {
+          "c2": "white"
+        },
+        "r10": {
+          "c2": "peach"
+        },
+        "r11": {
+          "c2": "peach"
+        },
+        "r12": {
+          "c2": "purple"
+        },
+        "r13": {
+          "c2": "purple"
+        },
+        "r14": {
+          "c2": "purple"
+        },
+        "r15": {
+          "c2": "purple"
+        },
+        "r16": {
+          "c1": "yellow",
+          "c2": "white",
+          "c4": "yellow"
+        },
+        "r2": {
+          "c2": "blue"
+        },
+        "r3": {
+          "c2": "blue"
+        },
+        "r4": {
+          "c2": "blue"
+        },
+        "r5": {
+          "c2": "blue"
+        },
+        "r6": {
+          "c2": "blue"
+        },
+        "r7": {
+          "c2": "blue"
+        },
+        "r8": {
+          "c2": "peach"
+        },
+        "r9": {
+          "c2": "peach"
+        }
+      },
+      "rows": {
+        "r1": {
+          "at": 1,
+          "c1": "Type",
+          "c2": "Author",
+          "c3": "Where",
+          "c4": "Content"
+        },
+        "r10": {
+          "at": 10,
+          "c1": "Re-check",
+          "c2": "Reviewer",
+          "c3": "pull request",
+          "c4": "for each point reported before, whether it is resolved"
+        },
+        "r11": {
+          "at": 11,
+          "c1": "Re-check done",
+          "c2": "Reviewer",
+          "c3": "issue",
+          "c4": "one line: outcome and link to the Re-check"
+        },
+        "r12": {
+          "at": 12,
+          "c1": "Blocked by",
+          "c2": "Coordinator",
+          "c3": "issue",
+          "c4": "one line: the blocking issue and why"
+        },
+        "r13": {
+          "at": 13,
+          "c1": "Risk raised",
+          "c2": "Coordinator",
+          "c3": "issue",
+          "c4": "one line: why the risk is high"
+        },
+        "r14": {
+          "at": 14,
+          "c1": "Merged",
+          "c2": "Coordinator",
+          "c3": "issue",
+          "c4": "one line with the merged pull request"
+        },
+        "r15": {
+          "at": 15,
+          "c1": "Cleanup done",
+          "c2": "Coordinator",
+          "c3": "issue",
+          "c4": "one line, after checking that nothing remains"
+        },
+        "r16": {
+          "at": 16,
+          "c1": "no type",
+          "c2": "Human",
+          "c3": "issue",
+          "c4": "the problems found in the test: not defined by the protocol"
+        },
+        "r2": {
+          "at": 2,
+          "c1": "Functional variation",
+          "c2": "Developer",
+          "c3": "issue",
+          "c4": "what changed with respect to the issue, why, which acceptance criteria"
+        },
+        "r3": {
+          "at": 3,
+          "c1": "Report",
+          "c2": "Developer",
+          "c3": "pull request",
+          "c4": "what was done, files, tests, what was not verified, open questions"
+        },
+        "r4": {
+          "at": 4,
+          "c1": "PR in review",
+          "c2": "Developer",
+          "c3": "issue",
+          "c4": "one line with the link to the pull request"
+        },
+        "r5": {
+          "at": 5,
+          "c1": "Fixes",
+          "c2": "Developer",
+          "c3": "pull request",
+          "c4": "point by point answer to the findings"
+        },
+        "r6": {
+          "at": 6,
+          "c1": "Review response",
+          "c2": "Developer",
+          "c3": "issue",
+          "c4": "one line and the link to the Fixes comment"
+        },
+        "r7": {
+          "at": 7,
+          "c1": "To test",
+          "c2": "Developer",
+          "c3": "issue",
+          "c4": "what the human can try by hand"
+        },
+        "r8": {
+          "at": 8,
+          "c1": "Review",
+          "c2": "Reviewer",
+          "c3": "pull request",
+          "c4": "the report of the review"
+        },
+        "r9": {
+          "at": 9,
+          "c1": "Review done",
+          "c2": "Reviewer",
+          "c3": "issue",
+          "c4": "one line: outcome and link to the Review"
+        }
+      },
+      "type": "table",
+      "x": 0,
+      "y": 0
+    },
+    "e4": {
+      "size": "small",
+      "text": "Source: plugin/protocol/comments.md. Every comment starts with its author and type, for example [Reviewer] Review done:. Yellow: the human's comment after a failed test has no type yet.",
+      "type": "text",
+      "wrap": 1190,
+      "x": 0,
+      "y": 780
+    }
+  }
+}

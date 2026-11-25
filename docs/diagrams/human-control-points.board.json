@@ -1,0 +1,213 @@
+{
+  "whiteboard": "https://claude.ai/artifact/7B7QeRoPhSk5m4DE47kLAd",
+  "board": {
+    "meta": {
+      "order": [
+        "e1",
+        "e2",
+        "e3",
+        "e4"
+      ],
+      "title": "Human control points",
+      "v": 1
+    }
+  },
+  "elements": {
+    "e1": {
+      "size": "title",
+      "text": "Human control points",
+      "type": "text",
+      "x": 0,
+      "y": -170
+    },
+    "e2": {
+      "size": "large",
+      "text": "Points where the work waits for the human, by kind",
+      "type": "text",
+      "x": 0,
+      "y": -90
+    },
+    "e3": {
+      "cols": {
+        "c1": {
+          "at": 1,
+          "w": 200
+        },
+        "c2": {
+          "at": 2,
+          "w": 480
+        },
+        "c3": {
+          "at": 3,
+          "w": 170
+        },
+        "c4": {
+          "at": 4,
+          "w": 400
+        }
+      },
+      "fills": {
+        "r10": {
+          "c1": "peach"
+        },
+        "r11": {
+          "c1": "peach"
+        },
+        "r12": {
+          "c1": "peach"
+        },
+        "r13": {
+          "c1": "peach"
+        },
+        "r14": {
+          "c1": "white"
+        },
+        "r15": {
+          "c1": "white"
+        },
+        "r2": {
+          "c1": "green"
+        },
+        "r3": {
+          "c1": "green"
+        },
+        "r4": {
+          "c1": "green"
+        },
+        "r5": {
+          "c1": "green"
+        },
+        "r6": {
+          "c1": "yellow"
+        },
+        "r7": {
+          "c1": "yellow"
+        },
+        "r8": {
+          "c1": "yellow"
+        },
+        "r9": {
+          "c1": "yellow"
+        }
+      },
+      "rows": {
+        "r1": {
+          "at": 1,
+          "c1": "Kind",
+          "c2": "When",
+          "c3": "Raised by",
+          "c4": "What the human does"
+        },
+        "r10": {
+          "at": 10,
+          "c1": "Stuck work",
+          "c2": "review still not positive after max_review_rounds",
+          "c3": "Coordinator",
+          "c4": "decides how to go on"
+        },
+        "r11": {
+          "at": 11,
+          "c1": "Stuck work",
+          "c2": "workspace cannot be created, or the changes break the environment",
+          "c3": "Developer",
+          "c4": "decides how to go on"
+        },
+        "r12": {
+          "at": 12,
+          "c1": "Stuck work",
+          "c2": "pull request missing, or issue in the wrong state",
+          "c3": "Coordinator",
+          "c4": "decides how to go on"
+        },
+        "r13": {
+          "at": 13,
+          "c1": "Stuck work",
+          "c2": "repository refuses the merge, or the checks fail",
+          "c3": "Coordinator",
+          "c4": "decides how to go on"
+        },
+        "r14": {
+          "at": 14,
+          "c1": "Notice",
+          "c2": "environment problem: a fix issue was created",
+          "c3": "Coordinator",
+          "c4": "is informed, nothing to do"
+        },
+        "r15": {
+          "at": 15,
+          "c1": "Notice",
+          "c2": "first merge without the human",
+          "c3": "Coordinator",
+          "c4": "is informed, nothing to do"
+        },
+        "r2": {
+          "at": 2,
+          "c1": "Approval",
+          "c2": "pull request in human_review",
+          "c3": "Reviewer",
+          "c4": "tests it, moves the issue to ready_to_merge or changes_requested"
+        },
+        "r3": {
+          "at": 3,
+          "c1": "Approval",
+          "c2": "merge, force push, change to settings",
+          "c3": "any agent",
+          "c4": "approves; only the coordinator merges, from ready_to_merge"
+        },
+        "r4": {
+          "at": 4,
+          "c1": "Approval",
+          "c2": "low-risk merge without a test",
+          "c3": "project config",
+          "c4": "approved in advance with risk.low_needs_human_review: false"
+        },
+        "r5": {
+          "at": 5,
+          "c1": "Approval",
+          "c2": "risk back from high to low",
+          "c3": "Coordinator",
+          "c4": "only the human changes the label"
+        },
+        "r6": {
+          "at": 6,
+          "c1": "Missing input",
+          "c2": "issue without a risk level",
+          "c3": "Coordinator",
+          "c4": "assigns the level"
+        },
+        "r7": {
+          "at": 7,
+          "c1": "Missing input",
+          "c2": "issue blocked, or a decision is missing",
+          "c3": "Developer",
+          "c4": "answers the question in the issue"
+        },
+        "r8": {
+          "at": 8,
+          "c1": "Missing input",
+          "c2": "config invalid, or a key the work needs is missing",
+          "c3": "Coordinator, Developer",
+          "c4": "fixes the project files"
+        },
+        "r9": {
+          "at": 9,
+          "c1": "Missing input",
+          "c2": "instructions found in an issue, comment or report",
+          "c3": "any agent",
+          "c4": "decides whether to carry them out"
+        }
+      },
+      "type": "table",
+      "x": 0,
+      "y": 0
+    },
+    "e4": {
+      "size": "small",
+      "text": "Sources: protocol/safety.md, protocol/risk.md, agents/developer.md, skills/coordinate/SKILL.md. Missing input and stuck work reach the human through DECISION NEEDED.",
+      "type": "text",
+      "wrap": 1250,
+      "x": 0,
+      "y": 720
+    }
+  }
+}

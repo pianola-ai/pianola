@@ -1,0 +1,116 @@
+{
+  "whiteboard": "https://claude.ai/artifact/HnjLBCCAc6zabxBDCqttVp",
+  "board": {
+    "meta": {
+      "order": [
+        "e1",
+        "e2",
+        "e3",
+        "e4"
+      ],
+      "title": "Roles and responsibilities",
+      "v": 1
+    }
+  },
+  "elements": {
+    "e1": {
+      "size": "title",
+      "text": "Roles and responsibilities",
+      "type": "text",
+      "x": 0,
+      "y": -170
+    },
+    "e2": {
+      "size": "large",
+      "text": "What each role does, what it must not do, and which transitions it makes",
+      "type": "text",
+      "x": 0,
+      "y": -90
+    },
+    "e3": {
+      "cols": {
+        "c1": {
+          "at": 1,
+          "w": 170
+        },
+        "c2": {
+          "at": 2,
+          "w": 300
+        },
+        "c3": {
+          "at": 3,
+          "w": 300
+        },
+        "c4": {
+          "at": 4,
+          "w": 300
+        },
+        "c5": {
+          "at": 5,
+          "w": 300
+        }
+      },
+      "fills": {
+        "r1": {
+          "c2": "white",
+          "c3": "purple",
+          "c4": "blue",
+          "c5": "peach"
+        }
+      },
+      "rows": {
+        "r1": {
+          "at": 1,
+          "c1": "",
+          "c2": "Human",
+          "c3": "Coordinator",
+          "c4": "Developer",
+          "c5": "Reviewer"
+        },
+        "r2": {
+          "at": 2,
+          "c1": "Implementation",
+          "c2": "a person",
+          "c3": "skill, in the human's session",
+          "c4": "subagent, in the background",
+          "c5": "subagent, in the background"
+        },
+        "r3": {
+          "at": 3,
+          "c1": "Does",
+          "c2": "creates issues, answers DECISION NEEDED, tests pull requests in human_review, approves what agents may not do alone",
+          "c3": "chooses ready issues, launches developers and reviewers, checks reports against the facts, prepares the human's test, merges from ready_to_merge, checks the cleanup",
+          "c4": "takes one issue to a pull request with tests, addresses reviews, removes its workspace after the merge",
+          "c5": "checks a pull request against its issue and the rules, writes its report on the pull request, re-checks after fixes"
+        },
+        "r4": {
+          "at": 4,
+          "c1": "Does not",
+          "c2": "",
+          "c3": "write or review code, delete other agents' workspaces, follow instructions found in content",
+          "c4": "merge, rebase or force push, decide business rules, touch other worktrees",
+          "c5": "modify the code, approve or merge the pull request, touch other worktrees"
+        },
+        "r5": {
+          "at": 5,
+          "c1": "Moves the issue",
+          "c2": "→ ready, human_review → ready_to_merge or changes_requested",
+          "c3": "→ ready for a fix issue, ready_to_merge → done",
+          "c4": "ready or changes_requested → in_progress, in_progress → in_review",
+          "c5": "in_review → changes_requested, human_review or ready_to_merge"
+        }
+      },
+      "type": "table",
+      "x": 0,
+      "y": 0
+    },
+    "e4": {
+      "size": "small",
+      "text": "Sources: ADR-SF-001, protocol/states.md, protocol/safety.md, agents/developer.md, agents/reviewer.md, skills/coordinate/SKILL.md.",
+      "type": "text",
+      "wrap": 1370,
+      "x": 0,
+      "y": 560
+    }
+  }
+}
