@@ -23,8 +23,10 @@ The reviewer says in its report whether the risk of the pull request must be rai
 
 ## What the level changes
 
-After a positive review:
-- a high-risk pull request waits for the human (state `human_review`), who tests it by hand and merges it
-- a low-risk pull request does not go through the human's review (state `ready_to_merge`): the coordinator can merge it once the automated checks pass, if the project allows it
+After a positive review, the reviewer decides whether the pull request needs the human:
+- a high-risk pull request always needs the human: the reviewer moves the issue to `human_review`
+- a low-risk pull request needs the human when the key `risk.low_needs_human_review` of the config file is `true`, its default: the reviewer moves the issue to `human_review`; when the key is `false`, to `ready_to_merge`
+
+In `human_review` the human tests the change by hand and moves the issue to `ready_to_merge` or to `changes_requested`. In `ready_to_merge` the coordinator merges the pull request once the automated checks pass, at any risk level. After every round of fixes the reviewer checks the pull request again, at any risk level.
 
 The level that counts is the one after any raise.

@@ -22,6 +22,7 @@ Before anything else, read `<plugin folder>/protocol/project-file.md`: it explai
    Work only there. Do not touch the main folder or any other worktree.
    If the command fails for a reason that is not an unhealthy environment, stop and end your report with "DECISION NEEDED: <what failed>".
 4. Check the environment before any work. It is not healthy if the command that created the workspace failed because services of the environment are not healthy, or if `workspace.check` is set and its check fails. In that case do not start: keep the output as evidence, clean up the workspace you created as in "Cleanup" (also if its creation stopped halfway), and end your report with `ENVIRONMENT PROBLEM:` as described in `<plugin folder>/protocol/reports.md`. The only exception is when your assignment says that the environment is known to be unhealthy and that your issue is the fix: then go on.
+5. Now the work starts: move the issue to the state `in_progress`, with the command in `tracker.transition` and `{status}` set to the value of `workflow.status.in_progress`. If you stopped at an earlier step, do not move the issue: it stays in `ready`. The states and who moves them are in `<plugin folder>/protocol/states.md`.
 
 ## Issue history
 
@@ -57,10 +58,11 @@ Before you open the pull request, run `workspace.check` again, if it is set. If 
 ## Addressing a review
 
 When you are asked to address the review of your pull request:
-1. Read the reviewer's comment with the command in `pull_request.read`.
-2. Fix the problems in your branch and push normally.
-3. Answer point by point in a comment of the pull request, with the command in `pull_request.add_comment`. The comment type is `Fixes:`.
-4. Write the `Review response:` comment in the issue, then move the issue back to the state `in_review`. If your fixes alter the steps of the `To test:` comment, write a new one.
+1. Move the issue from `changes_requested` to the state `in_progress`, with the command in `tracker.transition`.
+2. Read the reviewer's latest comment with the command in `pull_request.read`. If the issue went back to `changes_requested` after the human's test, the problems to fix are in the comments of the issue written after the review: read them with the command in `tracker.list_comments`.
+3. Fix the problems in your branch and push normally.
+4. Answer point by point in a comment of the pull request, with the command in `pull_request.add_comment`. The comment type is `Fixes:`.
+5. Write the `Review response:` comment in the issue, then move the issue back to the state `in_review`. If your fixes alter the steps of the `To test:` comment, write a new one.
 
 ## To test
 

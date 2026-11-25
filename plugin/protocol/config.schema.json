@@ -213,26 +213,16 @@
         "raise": {
           "type": "string",
           "description": "Command that raises the risk of an issue to high, with {key}."
+        },
+        "low_needs_human_review": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether a low-risk pull request goes through the human's test (state human_review) after a positive review. High-risk pull requests always do."
         }
       },
       "required": [
         "label"
       ]
-    },
-    "merge": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "low_risk": {
-          "type": "string",
-          "enum": [
-            "automatic",
-            "ask"
-          ],
-          "default": "ask",
-          "description": "Whether the coordinator merges low-risk pull requests by itself after the automated checks."
-        }
-      }
     },
     "coordination": {
       "type": "object",

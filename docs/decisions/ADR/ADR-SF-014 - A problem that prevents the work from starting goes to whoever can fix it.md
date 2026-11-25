@@ -1,5 +1,5 @@
 # ADR-SF-014 - A problem that prevents the work from starting goes to whoever can fix it
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-SF-020](ADR-SF-020%20-%20An%20environment%20problem%20leaves%20the%20issue%20ready%20and%20opens%20a%20new%20issue%20in%20ready.md)
 - **Date:** 2026-11-24
 - **Relations:** none
 - **See:** [README](../../../README.md)

@@ -1,5 +1,5 @@
 # ADR-SF-010 - High and low risk levels decide what passes through the human
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-SF-019](ADR-SF-019%20-%20The%20reviewer%20decides%20whether%20a%20pull%20request%20passes%20through%20the%20human.md)
 - **Date:** 2026-11-24
 - **Relations:** none
 - **See:** [README](../../../README.md)

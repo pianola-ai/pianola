@@ -2,14 +2,34 @@
 
 The coordinator decides what to do from the state of the issue. The plugin uses the abstract states below. Each project maps them to the statuses of its tracker with the keys `workflow.status.<state>` of the config file.
 
-| State | Meaning | Set by |
-|-------|---------|--------|
-| ready | the issue can be started | the project, before the plugin |
-| in_progress | a developer is working on the issue | the coordinator, when it starts the developer |
-| in_review | the pull request waits for the reviewer | the developer, as the last step |
-| changes_requested | the reviewer found problems to fix | the reviewer |
-| human_review | the review is positive and the pull request is high risk: it waits for the human | the reviewer |
-| ready_to_merge | the review is positive and the pull request is low risk: it can be merged after the automated checks | the reviewer |
-| done | the pull request is merged | the coordinator, after the merge |
+| State             | Meaning                                                                                 |
+| ----------------- | --------------------------------------------------------------------------------------- |
+| ready             | the issue can be started                                                                |
+| in_progress       | a developer is working on the issue                                                     |
+| in_review         | the pull request waits for the reviewer                                                 |
+| changes_requested | the reviewer or the human found problems to fix                                         |
+| human_review      | the review is positive and the pull request waits for the human's test                  |
+| ready_to_merge    | the pull request is approved: it can be merged once the automated checks pass           |
+| done              | the pull request is merged                                                              |
 
 Each state is mapped to a tracker status of its own: two states mapped to the same status could not be told apart, because the roles read where an issue stands from the tracker.
+
+## Transitions
+
+An issue is moved by the role that finishes a step of the work, at the moment it finishes it. No other transition is allowed.
+
+| Transition                           | Set by          | When                                                                    |
+| ------------------------------------ | --------------- | ----------------------------------------------------------------------- |
+| → ready                              | the human       | when it creates the issue                                               |
+| → ready                              | the coordinator | when it creates the issue that fixes an environment problem             |
+| ready → in_progress                  | the developer   | when it has checked that its workspace is ready and healthy             |
+| changes_requested → in_progress      | the developer   | when it starts the fixes                                                |
+| in_progress → in_review              | the developer   | when it has opened or updated the pull request                          |
+| in_review → changes_requested        | the reviewer    | when it finds problems to fix                                           |
+| in_review → human_review             | the reviewer    | when the review is positive and the pull request needs the human        |
+| in_review → ready_to_merge           | the reviewer    | when the review is positive and the pull request does not need the human |
+| human_review → changes_requested     | the human       | when its test finds a problem                                           |
+| human_review → ready_to_merge        | the human       | when its test passes                                                    |
+| ready_to_merge → done                | the coordinator | after it has merged the pull request                                    |
+
+When the human asks the coordinator to make a transition, the transition is still the human's: the coordinator runs it on the human's explicit instruction.

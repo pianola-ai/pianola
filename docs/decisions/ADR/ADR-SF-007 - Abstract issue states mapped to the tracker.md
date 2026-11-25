@@ -1,5 +1,5 @@
 # ADR-SF-007 - Abstract issue states mapped to the tracker
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-SF-018](ADR-SF-018%20-%20The%20role%20that%20finishes%20a%20step%20of%20the%20work%20moves%20the%20issue.md)
 - **Date:** 2026-11-24
 - **Relations:** none
 - **See:** [README](../../../README.md)

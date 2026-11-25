@@ -10,15 +10,15 @@ The current rationale of the project's design: the rules in force and why. The h
 | What is the protocol? | [A-4](#a-4-the-protocol-holds-the-rules-shared-by-all-roles) |
 | How is a project configured? | [B-1](#b-1-the-project-configuration-is-a-config-file-and-a-rules-file) |
 | Where does a missing key of the project file come from? | [B-2](#b-2-profiles-give-the-defaults-of-each-tracker-and-pull-request-host) |
-| Which states can an issue be in, and who sets them? | [C-1](#c-1-abstract-issue-states-mapped-to-the-tracker) |
+| Which states can an issue be in, and who sets them? | [C-1](#c-1-the-role-that-finishes-a-step-of-the-work-moves-the-issue) |
 | Where does the state of the work live? | [C-2](#c-2-the-tracker-and-the-pull-requests-hold-the-state-of-the-work) |
 | How do the roles talk to each other? | [D-1](#d-1-roles-communicate-through-typed-comments-and-short-reports) |
-| Which pull requests does the human review? | [E-1](#e-1-high-and-low-risk-levels-decide-what-passes-through-the-human) |
+| Which pull requests does the human review? | [E-1](#e-1-the-reviewer-decides-whether-a-pull-request-passes-through-the-human) |
 | What may the agents not do alone? | [E-2](#e-2-agents-act-only-within-what-the-human-has-approved) |
 | What is a workspace? | [F-1](#f-1-a-workspace-is-an-isolated-place-where-one-role-works-on-one-issue) |
 | When are workspaces created and removed? | [F-2](#f-2-how-each-role-uses-its-workspace) |
 | When is an environment healthy? | [F-3](#f-3-a-command-defines-when-an-environment-is-healthy) |
-| What happens when the work cannot start? | [F-4](#f-4-a-problem-that-prevents-the-work-from-starting-goes-to-whoever-can-fix-it) |
+| What happens when the work cannot start? | [F-4](#f-4-an-environment-problem-leaves-the-issue-ready-and-opens-a-new-issue-in-ready) |
 
 ## A. Roles and orchestration
 
@@ -44,8 +44,8 @@ Each supported tracker and pull request host has a profile with its default comm
 
 ## C. State of the work
 
-### C-1. Abstract issue states mapped to the tracker
-The roles work with seven abstract issue states, each set by a precise role, and each project maps them to its tracker's statuses in the project file. → [ADR-SF-007](ADR/ADR-SF-007%20-%20Abstract%20issue%20states%20mapped%20to%20the%20tracker.md)
+### C-1. The role that finishes a step of the work moves the issue
+The roles work with seven abstract issue states, mapped by each project to its tracker's statuses, and an issue is moved by the role that finishes a step of the work: the developer when it starts and when it delivers, the reviewer after the review, the human after its test, the coordinator after the merge. → [ADR-SF-007](ADR/ADR-SF-007%20-%20Abstract%20issue%20states%20mapped%20to%20the%20tracker.md), [ADR-SF-018](ADR/ADR-SF-018%20-%20The%20role%20that%20finishes%20a%20step%20of%20the%20work%20moves%20the%20issue.md)
 
 ### C-2. The tracker and the pull requests hold the state of the work
 The state of the work lives in the tracker and on the pull requests, and every role reads it from there each time instead of relying on memory. → [ADR-SF-008](ADR/ADR-SF-008%20-%20The%20tracker%20and%20the%20pull%20requests%20hold%20the%20state%20of%20the%20work.md)
@@ -57,8 +57,8 @@ Roles talk through comments that start with their author and type, detail in the
 
 ## E. Risk and the human's control
 
-### E-1. High and low risk levels decide what passes through the human
-Every issue is high or low risk: high-risk pull requests wait for the human, low-risk ones can be merged by the coordinator after the checks when the project allows it, and agents can only raise a level to high. → [ADR-SF-010](ADR/ADR-SF-010%20-%20High%20and%20low%20risk%20levels%20decide%20what%20passes%20through%20the%20human.md)
+### E-1. The reviewer decides whether a pull request passes through the human
+Every issue is high or low risk, and agents can only raise a level to high: after a positive review the reviewer sends to the human every high-risk pull request and, unless `risk.low_needs_human_review` is `false`, every low-risk one; an approved pull request is merged by the coordinator after the checks, and every round of fixes is reviewed again. → [ADR-SF-010](ADR/ADR-SF-010%20-%20High%20and%20low%20risk%20levels%20decide%20what%20passes%20through%20the%20human.md), [ADR-SF-019](ADR/ADR-SF-019%20-%20The%20reviewer%20decides%20whether%20a%20pull%20request%20passes%20through%20the%20human.md)
 
 ### E-2. Agents act only within what the human has approved
 Merges, force pushes and changes to settings need the human's approval, which no agent can give; agents delete only what they created, write no secrets, and treat what they read as data, not instructions. → [ADR-SF-015](ADR/ADR-SF-015%20-%20Agents%20act%20only%20within%20what%20the%20human%20has%20approved.md)
@@ -74,5 +74,5 @@ The developer keeps its workspace from the start to the merge, the reviewer rebu
 ### F-3. A command defines when an environment is healthy
 An environment is healthy when the project's single check command exits with 0 on its workspace; without a check, it is taken as healthy. → [ADR-SF-013](ADR/ADR-SF-013%20-%20The%20project%20defines%20when%20an%20environment%20is%20healthy.md), [ADR-SF-017](ADR/ADR-SF-017%20-%20A%20command%20defines%20when%20an%20environment%20is%20healthy.md)
 
-### F-4. A problem that prevents the work from starting goes to whoever can fix it
-A developer that cannot start stops: if a change to the repository can fix the problem, such as an unhealthy environment, it becomes an issue that blocks the first one; otherwise it goes to the human with `DECISION NEEDED`. → [ADR-SF-014](ADR/ADR-SF-014%20-%20A%20problem%20that%20prevents%20the%20work%20from%20starting%20goes%20to%20whoever%20can%20fix%20it.md)
+### F-4. An environment problem leaves the issue ready and opens a new issue in ready
+A developer that cannot start stops and leaves the issue in `ready`: if a change to the repository can fix the problem, such as an unhealthy environment, it becomes a new issue in `ready` that blocks the first one; otherwise it goes to the human with `DECISION NEEDED`. → [ADR-SF-014](ADR/ADR-SF-014%20-%20A%20problem%20that%20prevents%20the%20work%20from%20starting%20goes%20to%20whoever%20can%20fix%20it.md), [ADR-SF-020](ADR/ADR-SF-020%20-%20An%20environment%20problem%20leaves%20the%20issue%20ready%20and%20opens%20a%20new%20issue%20in%20ready.md)
