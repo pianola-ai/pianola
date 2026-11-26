@@ -132,7 +132,7 @@
         },
         "r8": {
           "at": 8,
-          "c1": "profiles: trackers/, pull_requests/",
+          "c1": "profiles: trackers/, git_hosts/",
           "c2": "via project-file.md",
           "c3": "via project-file.md",
           "c4": "via project-file.md"

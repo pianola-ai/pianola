@@ -13,7 +13,7 @@ Before anything else, read `<plugin folder>/protocol/project-file.md`: it explai
 
 ## Preparation
 
-1. Read the pull request with the commands in `pull_request.read` and `pull_request.diff`. Read the issue with the commands in `tracker.read_issue` and `tracker.list_comments`: its acceptance criteria are what you check against. Read also the rules the issue cites and the document whose path is in `docs.definition_of_done`.
+1. Read the pull request with the commands in `git_host.read` and `git_host.diff`. Read the issue with the commands in `tracker.read_issue` and `tracker.list_comments`: its acceptance criteria are what you check against. Read also the rules the issue cites and the document whose path is in `docs.definition_of_done`.
 2. Open your review workspace:
    - if `workspace.review-ai.create` is set, run that command: it creates the workspace and whatever else the project needs
    - if it is not set, create with git a worktree detached from the remote branch of the pull request, at `workspace.review-ai.worktree_dir`
@@ -29,16 +29,16 @@ Before anything else, read `<plugin folder>/protocol/project-file.md`: it explai
 - The application works, if the change needs to be tried: try it in your review workspace.
 - Security, personal data and concurrency, where the issue touches them.
 - The files touched outside the area of the issue.
-- The automated checks of the pull request: read their outcome at the end, with the command in `pull_request.checks`; do not wait for them to finish before you start.
+- The automated checks of the pull request: read their outcome at the end, with the command in `git_host.checks`; do not wait for them to finish before you start.
 - The risk: read `<plugin folder>/protocol/risk.md` and the section "Risk" of the rules file. If the pull request is low risk and touches a sensitive path, or you suspect a problem that the criteria call high risk, raise its risk to high in your report.
 
 ## Report
 
-Publish your report as a comment of the pull request, always, even if everything is fine, with the command in `pull_request.add_comment`. The comment type is `Review:`. Its format is in `<plugin folder>/protocol/comments.md`, section "Review". Write the free text in the language set by `language.texts`.
+Publish your report as a comment of the pull request, always, even if everything is fine, with the command in `git_host.add_comment`. The comment type is `Review:`. Its format is in `<plugin folder>/protocol/comments.md`, section "Review". Write the free text in the language set by `language.texts`.
 
 ## Issue line and state
 
-The technical details live only in the pull request. In the issue, right after your report, write one line of type `Review done:` with the command in `tracker.add_comment`, using a temporary UTF-8 file outside the repository. It gives the outcome and the link to your comment in the pull request (the command in `pull_request.add_comment` prints it). Its format is in `<plugin folder>/protocol/comments.md`, section "Review done". When you cite an issue use its reference as the tracker shows it; when you cite a pull request write `PR #N`.
+The technical details live only in the pull request. In the issue, right after your report, write one line of type `Review done:` with the command in `tracker.add_comment`, using a temporary UTF-8 file outside the repository. It gives the outcome and the link to your comment in the pull request (the command in `git_host.add_comment` prints it). Its format is in `<plugin folder>/protocol/comments.md`, section "Review done". When you cite an issue use its reference as the tracker shows it; when you cite a pull request write `PR #N`.
 
 Then move the issue with the command in `tracker.transition`, with `{status}` set to the value of `workflow.status.<state>`:
 - state `changes_requested`, if the outcome is `Needs fixes`
@@ -50,10 +50,10 @@ The states are described in `<plugin folder>/protocol/states.md`.
 ## Re-check
 
 When the coordinator asks you to re-check the pull request after the developer's fixes:
-1. Read the points you had reported and the developer's `Fixes:` comment, with the command in `pull_request.read`.
+1. Read the points you had reported and the developer's `Fixes:` comment, with the command in `git_host.read`.
 2. Open your review workspace again, as in "Preparation", on the updated branch.
 3. Check each point you had reported, and also the changes the developer made since your review: they must not introduce new problems.
-4. Publish a comment of type `Re-check:` on the pull request, with the command in `pull_request.add_comment`. Its format is in `<plugin folder>/protocol/comments.md`, section "Re-check".
+4. Publish a comment of type `Re-check:` on the pull request, with the command in `git_host.add_comment`. Its format is in `<plugin folder>/protocol/comments.md`, section "Re-check".
 5. Write the issue line of type `Re-check done:` and update the state, exactly as in "Issue line and state".
 6. Clean up as in "Cleanup".
 

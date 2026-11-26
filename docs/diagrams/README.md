@@ -5,7 +5,7 @@ The diagrams of the factory, used to design it. Each one is a whiteboard on clau
 Every diagram uses the same two channels.
 
 - **Colour = role:** grey or ink for the human, purple for the coordinator, blue for the developer, peach or terracotta for the reviewer. An arrow takes the colour of the role that acts.
-- **Shape = implementation:** a person for the human, a rounded box for a skill, a hexagon for a subagent, a pill for a script or a project command, a section for the human's session, a document for a text the agents read, a database for the tracker, a cloud for the pull request host.
+- **Shape = implementation:** a person for the human, a rounded box for a skill, a hexagon for a subagent, a pill for a script or a project command, a section for the human's session, a document for a text the agents read, a database for the tracker, a cloud for the git host.
 
 A dashed arrow is a final report that wakes the coordinator up. A legend is made of the marks it explains: a coloured arrow or line next to its name, never a sentence that describes the colour.
 
@@ -55,7 +55,7 @@ Titles and subtitles follow the register of technical documentation. The title n
 - **Sources:** `protocol/states.md`, ADR-SF-018.
 
 ### Issue sequence
-- **Shows:** the messages between human, coordinator, developer, reviewer, tracker and pull request host for one issue: assignments, final reports, writes on the systems. The main path has one review round and one human test; each alternative path is a short scenario below it.
+- **Shows:** the messages between human, coordinator, developer, reviewer, tracker and git host for one issue: assignments, final reports, writes on the systems. The main path has one review round and one human test; each alternative path is a short scenario below it.
 - **Leaves out:** the creation and removal of workspaces, the obstacle tree, which document each role reads.
 - **Sources:** `skills/coordinate/SKILL.md`, the agent definitions, `protocol/comments.md`, `protocol/states.md`.
 

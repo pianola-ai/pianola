@@ -12,7 +12,7 @@ The plugin lives in the `plugin/` folder, which is all that is distributed to wh
 - **`developer`** (agent): takes one issue to a pull request with tests. It also addresses a review and cleans up its workspace after the merge.
 - **`reviewer`** (agent): checks a pull request against its issue and the project's rules, writes its report on the pull request, and sets the state of the issue. It also re-checks after the fixes.
 - **`protocol/`**: documents shared by the agents: the project files and the schema of the config file, the comments, the issue states, the risk levels, the final reports and the safety rules.
-- **`trackers/` and `pull_requests/`**: profiles with the default commands and the rendering rules of a tracker (Jira) and of a pull request host (GitHub).
+- **`trackers/` and `git_hosts/`**: profiles with the default commands and the rendering rules of a tracker (Jira) and of a git host (GitHub).
 
 ## How a project configures it
 

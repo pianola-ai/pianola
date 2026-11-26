@@ -49,8 +49,8 @@ The comment types you write for the issue are:
 
 Before you open the pull request, run `workspace.common.check` again, if it is set. If it fails now, your changes broke the environment: fix it before going on. If you cannot, end your report with "DECISION NEEDED: <what is failing>".
 
-1. Open the pull request with the command in `pull_request.create`. Its title follows `pull_request.title_pattern`. If `pull_request.description_header` is set, the description starts with that line. Write the rest of the description in the language set by `language.texts`.
-2. Publish your report as a comment of the pull request, with the command in `pull_request.add_comment`. The comment type is `Report:`: what you did, files touched, tests run, what you did not verify, open questions.
+1. Open the pull request with the command in `git_host.create`. Its title follows `git_host.title_pattern`. If `git_host.description_header` is set, the description starts with that line. Write the rest of the description in the language set by `language.texts`.
+2. Publish your report as a comment of the pull request, with the command in `git_host.add_comment`. The comment type is `Report:`: what you did, files touched, tests run, what you did not verify, open questions.
 3. Write the `PR in review:` comment in the issue, then move the issue to the state `in_review`: run the command in `tracker.transition` with `{status}` set to the value of `workflow.status.in_review`. The states are described in `<plugin folder>/protocol/states.md`.
 4. Write the `To test:` comment in the issue, as described in the section "To test" below.
 5. Do not merge the pull request. End your work with the final report: the coordinator launches the reviewer.
@@ -59,9 +59,9 @@ Before you open the pull request, run `workspace.common.check` again, if it is s
 
 When you are asked to address the review of your pull request:
 1. Move the issue from `changes_requested` to the state `in_progress`, with the command in `tracker.transition`.
-2. Read the reviewer's latest comment with the command in `pull_request.read`. If the issue went back to `changes_requested` after the human's test, the problems to fix are in the comments of the issue written after the review: read them with the command in `tracker.list_comments`.
+2. Read the reviewer's latest comment with the command in `git_host.read`. If the issue went back to `changes_requested` after the human's test, the problems to fix are in the comments of the issue written after the review: read them with the command in `tracker.list_comments`.
 3. Fix the problems in your branch and push normally.
-4. Answer point by point in a comment of the pull request, with the command in `pull_request.add_comment`. The comment type is `Fixes:`.
+4. Answer point by point in a comment of the pull request, with the command in `git_host.add_comment`. The comment type is `Fixes:`.
 5. Write the `Review response:` comment in the issue, then move the issue back to the state `in_review`. If your fixes alter the steps of the `To test:` comment, write a new one.
 
 ## To test
@@ -74,7 +74,7 @@ Whoever makes a mess cleans it up.
 
 - **When you finish your work:** if `workspace.build.stop` is set, run that command: it stops what consumes resources, for example containers, without deleting anything. The workspace stays, because you may be asked to address a review.
 - **When the coordinator tells you that the pull request is merged and asks you to clean up:**
-  1. Check that the pull request is merged: the output of the command in `pull_request.read` shows its state. If it is not merged, do not clean up: end your report with "DECISION NEEDED: the pull request is not merged".
+  1. Check that the pull request is merged: the output of the command in `git_host.read` shows its state. If it is not merged, do not clean up: end your report with "DECISION NEEDED: the pull request is not merged".
   2. Remove your workspace for this issue. If `workspace.build.remove` is set, run that command. If it is not set, remove with git the worktree at `workspace.build.worktree_dir` and the local branch named after `workspace.common.branch.pattern`. Also remove anything else you started by hand for this issue.
   3. Check that nothing remains: `git worktree list` and `git branch` must not show your worktree or branch, and `workspace.build.leftovers`, if set, says what else to look for.
   4. Remove only what you created for this issue: never touch other worktrees, branches or environments.
