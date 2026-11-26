@@ -15,7 +15,7 @@ A value of the config file is a value or a command, never a rule in words. A com
 
 If a key is not in the config file, its value is the default of its profile:
 - `<plugin folder>/trackers/<tracker.kind>.md` for the keys `tracker.*`
-- `<plugin folder>/pull_requests/<pull_request.kind>.md` for the keys `pull_request.*`
+- `<plugin folder>/git_hosts/<git_host.kind>.md` for the keys `git_host.*`
 
 Read both profiles. If one of the two project files is missing, or a key you need has no value in either place, stop and end your report with "DECISION NEEDED: <what is missing>".
 

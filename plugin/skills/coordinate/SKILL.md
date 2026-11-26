@@ -52,10 +52,10 @@ For each chosen issue, launch the developer with the assignment "work on the iss
 ### 4. When a developer ends
 
 Read its report. If its first line is `ENVIRONMENT PROBLEM:`, follow the section "Environment problem" below. Otherwise check the facts: the report alone is not enough. Do not redo the content review: it belongs to the reviewer.
-- The pull request exists and its title follows `pull_request.title_pattern`.
+- The pull request exists and its title follows `git_host.title_pattern`.
 - The issue is in the state `in_review`.
 - There is no open question in the comments of the issue.
-- The files of the pull request (command in `pull_request.files`) are not on the sensitive paths of the section "Risk" of the rules file. If they are, the pull request is high risk: raise its risk as described in the section "Risk" below.
+- The files of the pull request (command in `git_host.files`) are not on the sensitive paths of the section "Risk" of the rules file. If they are, the pull request is high risk: raise its risk as described in the section "Risk" below.
 
 If the pull request does not exist or the issue is in the wrong state, do not launch the reviewer: tell the human what you found, with "DECISION NEEDED". The state of the automated checks is for the reviewer to judge: do not stop for it.
 
@@ -78,14 +78,14 @@ Count a round for each time the developer addresses a review. After `coordinatio
 
 A pull request in the state `human_review` waits for the human's test, at any risk level.
 - Create the workspace where the human will test the change by hand, as soon as the issue reaches `human_review`: if `workspace.review-human.create` is set, run that command; if it is not set, create with git a worktree detached from the remote branch of the pull request, at `workspace.review-human.worktree_dir`. You own that workspace, and you remove it as in step 9. Then, if `workspace.common.check` is set, run it on that workspace: if it fails, tell the human what failed when you present the pull request.
-- Present each one to the human as soon as it is ready, all together if several are ready at the same time. For each one give: the issue reference and title, the link to the pull request, the link to the reviewer's comment, the outcome of the automated checks (command in `pull_request.checks`), the link to the latest `To test:` comment, and how to start the test workspace (the command in `workspace.review-human.start`, if it is set).
+- Present each one to the human as soon as it is ready, all together if several are ready at the same time. For each one give: the issue reference and title, the link to the pull request, the link to the reviewer's comment, the outcome of the automated checks (command in `git_host.checks`), the link to the latest `To test:` comment, and how to start the test workspace (the command in `workspace.review-human.start`, if it is set).
 - The human tests the change and moves the issue: to `ready_to_merge` if the test passes, to `changes_requested` if it finds a problem. The human can do it in the tracker or ask you to do it: then run the command in `tracker.transition` on the human's explicit instruction, and nothing else. If the human tells you the problems found, write them in the issue as the human's words, with `tracker.add_comment`.
 - Every time you start or are resumed, read the state of the issues that wait for the human. If one is in `ready_to_merge`, go to step 8. If one is in `changes_requested`, remove its test workspace as in step 9, item 4, and launch the developer with the assignment "address the review"; this counts as a round of review.
 
 ### 8. Approved pull requests
 
 A pull request in the state `ready_to_merge` is approved, at any risk level:
-- merge it with the command in `pull_request.merge` as soon as its automated checks pass (command in `pull_request.checks`). If they are not finished, look again the next time you are resumed. If they fail, tell the human
+- merge it with the command in `git_host.merge` as soon as its automated checks pass (command in `git_host.checks`). If they are not finished, look again the next time you are resumed. If they fail, tell the human
 - if the merge command fails because the repository does not allow it, change nothing else, tell the human what the command answered and ask what to do
 - the first time you merge a pull request that did not pass through the human, tell the human how it went
 

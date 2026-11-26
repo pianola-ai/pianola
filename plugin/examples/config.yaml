@@ -1,7 +1,7 @@
 # Example of .software-factory/config.yaml with every key of protocol/config.schema.json.
 # The values come from a real project that uses Jira and GitHub, with its names replaced by
 # the project key XXX. A project copies the keys it needs: only tracker.kind,
-# pull_request.kind, risk.low.label, risk.high.label and workflow.status are required. The meaning of each key
+# git_host.kind, risk.low.label, risk.high.label and workflow.status are required. The meaning of each key
 # is in the schema; the placeholders are listed in protocol/project-file.md.
 
 language:
@@ -27,19 +27,19 @@ tracker:
   blocked_by: issue links of type "is blocked by" that point to an issue not in the Done status
   create_issue: acli jira workitem create --project XXX --type Task --summary "{summary}" --description-file {file} --label "{label}" --json
 
-pull_request:
+git_host:
   kind: github
-  # Default of pull_requests/github.md, written here only to show the key.
+  # Default of git_hosts/github.md, written here only to show the key.
   create: gh pr create --title "{title}" --body-file {file}
-  # Default of pull_requests/github.md.
+  # Default of git_hosts/github.md.
   add_comment: gh pr comment {pr} --body-file {file}
-  # Default of pull_requests/github.md.
+  # Default of git_hosts/github.md.
   read: gh pr view {pr} --comments
-  # Default of pull_requests/github.md.
+  # Default of git_hosts/github.md.
   diff: gh pr diff {pr}
-  # Default of pull_requests/github.md.
+  # Default of git_hosts/github.md.
   checks: gh pr checks {pr}
-  # Default of pull_requests/github.md.
+  # Default of git_hosts/github.md.
   files: gh pr diff {pr} --name-only
   merge: gh pr merge {pr} --merge
   title_pattern: "{title} ({key})"
