@@ -44,26 +44,33 @@ pull_request:
   description_header: "Jira: [{key}]({issue_url})"
 
 workspace:
-  create: python tools/issue_env.py prepare --role build {key} --name {slug}
-  check: python tools/issue_env.py check --role "$(basename {workspace})" {key}
-  stop: python tools/issue_env.py stop --role build {key}
-  remove: python tools/issue_env.py remove --role build {key}
-  leftovers: docker ps -a, then look for names that start with xxx-{number}-
-  slug: two or three words from the title, lowercase, no accents, joined by hyphens, max 30 characters
-  base_branch: main
-  branch_pattern: feature/xxx-{number}-{slug}
-  worktree_dir: ../project-wt/xxx-{number}-{slug}/build
-
-review_workspace:
-  create: python tools/issue_env.py prepare --role review-ai {key}
-  remove: python tools/issue_env.py remove --role review-ai {key}
-  leftovers: docker ps -a, then look for names that start with xxx-{number}- and end with -review-ai
-  worktree_dir: ../project-wt/xxx-{number}-{slug}/review-ai
-
-human_test:
-  prepare: python tools/issue_env.py prepare --role review-human {key}
-  start: python tools/issue_env.py start --role review-human {key}
-  remove: python tools/issue_env.py remove --role review-human {key}
+  common:
+    check: python tools/issue_env.py check --role "$(basename {workspace})" {key}
+    branch:
+      base: main
+      pattern: feature/xxx-{number}-{slug}
+      slug: two or three words from the title, lowercase, no accents, joined by hyphens, max 30 characters
+  build:
+    create: python tools/issue_env.py prepare --role build {key} --name {slug}
+    start: python tools/issue_env.py start --role build {key}
+    stop: python tools/issue_env.py stop --role build {key}
+    remove: python tools/issue_env.py remove --role build {key}
+    leftovers: docker ps -a, then look for names that start with xxx-{number}-
+    worktree_dir: ../project-wt/xxx-{number}-{slug}/build
+  review-ai:
+    create: python tools/issue_env.py prepare --role review-ai {key}
+    start: python tools/issue_env.py start --role review-ai {key}
+    stop: python tools/issue_env.py stop --role review-ai {key}
+    remove: python tools/issue_env.py remove --role review-ai {key}
+    leftovers: docker ps -a, then look for names that start with xxx-{number}- and end with -review-ai
+    worktree_dir: ../project-wt/xxx-{number}-{slug}/review-ai
+  review-human:
+    create: python tools/issue_env.py prepare --role review-human {key}
+    start: python tools/issue_env.py start --role review-human {key}
+    stop: python tools/issue_env.py stop --role review-human {key}
+    remove: python tools/issue_env.py remove --role review-human {key}
+    leftovers: docker ps -a, then look for names that start with xxx-{number}- and end with -review-human
+    worktree_dir: ../project-wt/xxx-{number}-{slug}/review-human
 
 risk:
   label: "risk:{level}"

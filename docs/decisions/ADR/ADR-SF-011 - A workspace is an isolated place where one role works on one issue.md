@@ -1,5 +1,5 @@
 # ADR-SF-011 - A workspace is an isolated place where one role works on one issue
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-SF-021](ADR-SF-021%20-%20A%20workspace%20is%20created%2C%20checked%2C%20started%2C%20stopped%20and%20removed.md)
 - **Date:** 2026-11-24
 - **Relations:** none
 - **See:** [README](../../../README.md)

@@ -66,7 +66,7 @@ Merges, force pushes and changes to settings need the human's approval, which no
 ## F. Workspaces and environments
 
 ### F-1. A workspace is an isolated place where one role works on one issue
-A workspace is a git worktree plus what the project needs, created, checked, stopped and removed with the project's commands, and removed only by the role that created it; no role works in the main folder. → [ADR-SF-011](ADR/ADR-SF-011%20-%20A%20workspace%20is%20an%20isolated%20place%20where%20one%20role%20works%20on%20one%20issue.md)
+A workspace is a git worktree plus what the project needs, created, checked, started, stopped and removed with the project's commands, the same for every role, and removed only by the role that created it; no role works in the main folder. → [ADR-SF-011](ADR/ADR-SF-011%20-%20A%20workspace%20is%20an%20isolated%20place%20where%20one%20role%20works%20on%20one%20issue.md), [ADR-SF-021](ADR/ADR-SF-021%20-%20A%20workspace%20is%20created%2C%20checked%2C%20started%2C%20stopped%20and%20removed.md)
 
 ### F-2. How each role uses its workspace
 The developer keeps its workspace from the start to the merge, the reviewer rebuilds its own from the pushed branch for each review, and the coordinator creates and removes the human's test workspace and checks after the merge that nothing remains. → [ADR-SF-012](ADR/ADR-SF-012%20-%20How%20each%20role%20uses%20its%20workspace.md)

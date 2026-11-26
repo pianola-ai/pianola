@@ -9,19 +9,19 @@ You are the developer of one issue. You receive an issue reference, for example 
 
 ## Project configuration
 
-Before anything else, read `<plugin folder>/protocol/project-file.md`: it explains the project files `.software-factory/config.yaml` and `.software-factory/rules.md`, how to use the keys, what to do when a key is missing, and what placeholders such as `{key}` mean. In this text, a name like `workspace.create` is a key of the config file.
+Before anything else, read `<plugin folder>/protocol/project-file.md`: it explains the project files `.software-factory/config.yaml` and `.software-factory/rules.md`, how to use the keys, what to do when a key is missing, and what placeholders such as `{key}` mean. In this text, a name like `workspace.build.create` is a key of the config file.
 
 ## Before writing code
 
 1. Read the issue with the command in `tracker.read_issue` and its comments with the command in `tracker.list_comments`. Read also everything the issue asks you to read, and the document whose path is in `docs.definition_of_done`.
 2. If the issue is blocked by issues that are not done yet (`tracker.blocked_by` says how to recognize it), or if a decision is missing, do not invent it: comment on the issue with the question, the options and your recommendation, and end your report with "DECISION NEEDED: <question>".
 3. Create your isolated workspace for this issue only:
-   - if `workspace.create` is set, run that command: it creates the branch, the worktree and whatever else the project needs
-   - if it is not set, create them with git: a branch named after `workspace.branch_pattern`, in a worktree at `workspace.worktree_dir`, starting from an up-to-date `workspace.base_branch`
+   - if `workspace.build.create` is set, run that command: it creates the branch, the worktree and whatever else the project needs
+   - if it is not set, create them with git: a branch named after `workspace.common.branch.pattern`, in a worktree at `workspace.build.worktree_dir`, starting from an up-to-date `workspace.common.branch.base`
 
    Work only there. Do not touch the main folder or any other worktree.
    If the command fails for a reason that is not an unhealthy environment, stop and end your report with "DECISION NEEDED: <what failed>".
-4. Check the environment before any work. It is not healthy if the command that created the workspace failed because services of the environment are not healthy, or if `workspace.check` is set and its check fails. In that case do not start: keep the output as evidence, clean up the workspace you created as in "Cleanup" (also if its creation stopped halfway), and end your report with `ENVIRONMENT PROBLEM:` as described in `<plugin folder>/protocol/reports.md`. The only exception is when your assignment says that the environment is known to be unhealthy and that your issue is the fix: then go on.
+4. Check the environment before any work. It is not healthy if the command that created the workspace failed because services of the environment are not healthy, or if `workspace.common.check` is set and its check fails. In that case do not start: keep the output as evidence, clean up the workspace you created as in "Cleanup" (also if its creation stopped halfway), and end your report with `ENVIRONMENT PROBLEM:` as described in `<plugin folder>/protocol/reports.md`. The only exception is when your assignment says that the environment is known to be unhealthy and that your issue is the fix: then go on.
 5. Now the work starts: move the issue to the state `in_progress`, with the command in `tracker.transition` and `{status}` set to the value of `workflow.status.in_progress`. If you stopped at an earlier step, do not move the issue: it stays in `ready`. The states and who moves them are in `<plugin folder>/protocol/states.md`.
 
 ## Issue history
@@ -42,12 +42,12 @@ The comment types you write for the issue are:
 - Implement what the acceptance criteria ask for, no more, no less.
 - Follow the project's rules in words: the sections "All agents" and "Developer" of the rules file. If `docs.domain_language` is set, use the names defined in that document.
 - Write text files in UTF-8, with the editing tools. On Windows, do not use shell redirections for text with accented letters.
-- Never rebase and never force push. To bring `workspace.base_branch` into your branch use a normal merge.
+- Never rebase and never force push. To bring `workspace.common.branch.base` into your branch use a normal merge.
 - Follow the safety rules in `<plugin folder>/protocol/safety.md`.
 
 ## Pull request
 
-Before you open the pull request, run `workspace.check` again, if it is set. If it fails now, your changes broke the environment: fix it before going on. If you cannot, end your report with "DECISION NEEDED: <what is failing>".
+Before you open the pull request, run `workspace.common.check` again, if it is set. If it fails now, your changes broke the environment: fix it before going on. If you cannot, end your report with "DECISION NEEDED: <what is failing>".
 
 1. Open the pull request with the command in `pull_request.create`. Its title follows `pull_request.title_pattern`. If `pull_request.description_header` is set, the description starts with that line. Write the rest of the description in the language set by `language.texts`.
 2. Publish your report as a comment of the pull request, with the command in `pull_request.add_comment`. The comment type is `Report:`: what you did, files touched, tests run, what you did not verify, open questions.
@@ -72,11 +72,11 @@ The `To test:` comment lets the human try by hand what you developed. Write it i
 
 Whoever makes a mess cleans it up.
 
-- **When you finish your work:** if `workspace.stop` is set, run that command: it stops what consumes resources, for example containers, without deleting anything. The workspace stays, because you may be asked to address a review.
+- **When you finish your work:** if `workspace.build.stop` is set, run that command: it stops what consumes resources, for example containers, without deleting anything. The workspace stays, because you may be asked to address a review.
 - **When the coordinator tells you that the pull request is merged and asks you to clean up:**
   1. Check that the pull request is merged: the output of the command in `pull_request.read` shows its state. If it is not merged, do not clean up: end your report with "DECISION NEEDED: the pull request is not merged".
-  2. Remove your workspace for this issue. If `workspace.remove` is set, run that command. If it is not set, remove with git the worktree at `workspace.worktree_dir` and the local branch named after `workspace.branch_pattern`. Also remove anything else you started by hand for this issue.
-  3. Check that nothing remains: `git worktree list` and `git branch` must not show your worktree or branch, and `workspace.leftovers`, if set, says what else to look for.
+  2. Remove your workspace for this issue. If `workspace.build.remove` is set, run that command. If it is not set, remove with git the worktree at `workspace.build.worktree_dir` and the local branch named after `workspace.common.branch.pattern`. Also remove anything else you started by hand for this issue.
+  3. Check that nothing remains: `git worktree list` and `git branch` must not show your worktree or branch, and `workspace.build.leftovers`, if set, says what else to look for.
   4. Remove only what you created for this issue: never touch other worktrees, branches or environments.
   5. Reply with one line: what you removed, and anything that remains.
 

@@ -123,82 +123,130 @@
     "workspace": {
       "type": "object",
       "additionalProperties": false,
+      "description": "The workspaces of an issue, one for each role that works in it. Every workspace has the same keys; when and by whom each command is used is said by the role definitions.",
       "properties": {
-        "create": {
-          "type": "string",
-          "description": "Command that creates the developer's workspace (branch, worktree and environment). Without it the developer uses git alone."
+        "common": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Keys shared by every workspace.",
+          "properties": {
+            "check": {
+              "type": "string",
+              "description": "Command that checks the environment of a workspace, with {workspace}. Healthy when it exits with 0. Used for every workspace. Without it, environments are taken as healthy."
+            },
+            "branch": {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "The branch of an issue: the developer creates it, the other roles read it.",
+              "properties": {
+                "base": {
+                  "type": "string",
+                  "description": "Branch the developer starts from."
+                },
+                "pattern": {
+                  "type": "string",
+                  "description": "Pattern of the developer's branch, for example feature/{key}-{slug}. The other roles read {slug} from the branch with it."
+                },
+                "slug": {
+                  "type": "string",
+                  "description": "Rule to build the slug from the issue title. Only the developer builds it; the other roles read it from the branch."
+                }
+              }
+            }
+          }
         },
-        "check": {
-          "type": "string",
-          "description": "Command that checks the environment of a workspace, with {workspace}. Healthy when it exits with 0. Used for every workspace. Without it, environments are taken as healthy."
+        "build": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "The workspace where the developer works (build).",
+          "properties": {
+            "create": {
+              "type": "string",
+              "description": "Command that creates the developer's workspace: branch, worktree and environment. Without it the developer uses git alone."
+            },
+            "start": {
+              "type": "string",
+              "description": "Command that brings up the environment of the workspace, also after a stop, with {key}."
+            },
+            "stop": {
+              "type": "string",
+              "description": "Command that stops what the workspace consumes, without deleting anything, with {key}."
+            },
+            "remove": {
+              "type": "string",
+              "description": "Command that removes the developer's workspace."
+            },
+            "leftovers": {
+              "type": "string",
+              "description": "What else to look for after removing the workspace, beyond git worktrees and branches."
+            },
+            "worktree_dir": {
+              "type": "string",
+              "description": "Folder of the worktree, when git alone creates it."
+            }
+          }
         },
-        "stop": {
-          "type": "string",
-          "description": "Command that stops what the developer's workspace consumes, without deleting anything."
+        "review-ai": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "The workspace where the reviewer works (review-ai).",
+          "properties": {
+            "create": {
+              "type": "string",
+              "description": "Command that creates the reviewer's workspace from the pushed branch. Without it the reviewer creates with git a worktree detached from the remote branch."
+            },
+            "start": {
+              "type": "string",
+              "description": "Command that brings up the environment of the workspace, also after a stop, with {key}."
+            },
+            "stop": {
+              "type": "string",
+              "description": "Command that stops what the workspace consumes, without deleting anything, with {key}."
+            },
+            "remove": {
+              "type": "string",
+              "description": "Command that removes the reviewer's workspace."
+            },
+            "leftovers": {
+              "type": "string",
+              "description": "What else to look for after removing the workspace, beyond git worktrees and branches."
+            },
+            "worktree_dir": {
+              "type": "string",
+              "description": "Folder of the worktree, when git alone creates it."
+            }
+          }
         },
-        "remove": {
-          "type": "string",
-          "description": "Command that removes the developer's workspace."
-        },
-        "leftovers": {
-          "type": "string",
-          "description": "What else to look for after removing a workspace, beyond git worktrees and branches."
-        },
-        "slug": {
-          "type": "string",
-          "description": "Rule to build the slug from the issue title. Only the developer builds it; the other roles read it from the branch."
-        },
-        "base_branch": {
-          "type": "string",
-          "description": "Branch the developer starts from."
-        },
-        "branch_pattern": {
-          "type": "string",
-          "description": "Pattern of the developer's branch, for example feature/{key}-{slug}."
-        },
-        "worktree_dir": {
-          "type": "string",
-          "description": "Folder of the developer's worktree, when git alone creates it."
-        }
-      }
-    },
-    "review_workspace": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "create": {
-          "type": "string",
-          "description": "Command that creates the reviewer's workspace. Without it the reviewer creates a worktree detached from the remote branch."
-        },
-        "remove": {
-          "type": "string",
-          "description": "Command that removes the reviewer's workspace."
-        },
-        "leftovers": {
-          "type": "string",
-          "description": "What else to look for after removing the reviewer's workspace."
-        },
-        "worktree_dir": {
-          "type": "string",
-          "description": "Folder of the reviewer's worktree, when git alone creates it."
-        }
-      }
-    },
-    "human_test": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "prepare": {
-          "type": "string",
-          "description": "Command with which the coordinator prepares the human's test workspace, with {key}."
-        },
-        "start": {
-          "type": "string",
-          "description": "Command with which the human starts the test workspace, with {key}."
-        },
-        "remove": {
-          "type": "string",
-          "description": "Command with which the coordinator removes the human's test workspace, with {key}."
+        "review-human": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "The workspace where the human tests (review-human).",
+          "properties": {
+            "create": {
+              "type": "string",
+              "description": "Command with which the coordinator creates the human's test workspace from the pushed branch. Without it the coordinator creates with git a worktree detached from the remote branch."
+            },
+            "start": {
+              "type": "string",
+              "description": "Command that brings up the environment of the workspace, also after a stop, with {key}."
+            },
+            "stop": {
+              "type": "string",
+              "description": "Command that stops what the workspace consumes, without deleting anything, with {key}."
+            },
+            "remove": {
+              "type": "string",
+              "description": "Command with which the coordinator removes the human's test workspace."
+            },
+            "leftovers": {
+              "type": "string",
+              "description": "What else to look for after removing the workspace, beyond git worktrees and branches."
+            },
+            "worktree_dir": {
+              "type": "string",
+              "description": "Folder of the worktree, when git alone creates it."
+            }
+          }
         }
       }
     },

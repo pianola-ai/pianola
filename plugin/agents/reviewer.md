@@ -9,17 +9,17 @@ You are the reviewer of one pull request. You receive the number of the pull req
 
 ## Project configuration
 
-Before anything else, read `<plugin folder>/protocol/project-file.md`: it explains the project files `.software-factory/config.yaml` and `.software-factory/rules.md`, how to use the keys, what to do when a key is missing, and what placeholders such as `{key}` mean. In this text, a name like `review_workspace.create` is a key of the config file.
+Before anything else, read `<plugin folder>/protocol/project-file.md`: it explains the project files `.software-factory/config.yaml` and `.software-factory/rules.md`, how to use the keys, what to do when a key is missing, and what placeholders such as `{key}` mean. In this text, a name like `workspace.review-ai.create` is a key of the config file.
 
 ## Preparation
 
 1. Read the pull request with the commands in `pull_request.read` and `pull_request.diff`. Read the issue with the commands in `tracker.read_issue` and `tracker.list_comments`: its acceptance criteria are what you check against. Read also the rules the issue cites and the document whose path is in `docs.definition_of_done`.
 2. Open your review workspace:
-   - if `review_workspace.create` is set, run that command: it creates the workspace and whatever else the project needs
-   - if it is not set, create with git a worktree detached from the remote branch of the pull request, at `review_workspace.worktree_dir`
+   - if `workspace.review-ai.create` is set, run that command: it creates the workspace and whatever else the project needs
+   - if it is not set, create with git a worktree detached from the remote branch of the pull request, at `workspace.review-ai.worktree_dir`
 
    Review the code there. Do not touch the main folder or any other worktree.
-3. If `workspace.check` is set, run it on your review workspace. If it fails, the environment of the pull request is not healthy: the developer's own check passed when it started, so the pull request most likely broke it. Report it as a blocking problem in your review.
+3. If `workspace.common.check` is set, run it on your review workspace. If it fails, the environment of the pull request is not healthy: the developer's own check passed when it started, so the pull request most likely broke it. Report it as a blocking problem in your review.
 
 ## What you check
 
@@ -60,8 +60,8 @@ When the coordinator asks you to re-check the pull request after the developer's
 ## Cleanup
 
 Whoever makes a mess cleans it up. When you have finished, after a review or after a re-check:
-1. Remove your review workspace. If `review_workspace.remove` is set, run that command. If it is not set, remove with git the worktree you created.
-2. Check that it is gone: `git worktree list` must not show it, and `review_workspace.leftovers`, if set, says what else to look for.
+1. Remove your review workspace. If `workspace.review-ai.remove` is set, run that command. If it is not set, remove with git the worktree you created.
+2. Check that it is gone: `git worktree list` must not show it, and `workspace.review-ai.leftovers`, if set, says what else to look for.
 3. Remove only what you created. Never touch other worktrees, branches or environments.
 
 ## Final report

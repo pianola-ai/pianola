@@ -4,12 +4,12 @@ Every agent starts by reading the two project files, in the folder `.software-fa
 
 ## Content
 
-- **The config file**, `.software-factory/config.yaml`, holds values and commands. They are referred to by key, in the form `section.key`, for example `workspace.create`: in the file, `workspace` is a mapping and `create` one of its keys. Every key, with its meaning, is described in `<plugin folder>/protocol/config.schema.json`.
+- **The config file**, `.software-factory/config.yaml`, holds values and commands. They are referred to by key, in the form `section.key`, for example `tracker.add_comment`: in the file, `tracker` is a mapping and `add_comment` one of its keys. A key can sit deeper, for example `workspace.build.create`, where `build` is a mapping inside `workspace`. Every key, with its meaning, is described in `<plugin folder>/protocol/config.schema.json`.
 - **The rules file**, `.software-factory/rules.md`, holds the project's rules in words, in sections: "All agents", one for each role ("Coordinator", "Developer", "Reviewer") and "Risk". An agent reads "All agents" and the section of its role.
 
 An example of each file, with every key of the schema, is in `<plugin folder>/examples/config.yaml` and `<plugin folder>/examples/rules.md`.
 
-A value of the config file is a value or a command, never a rule in words. A command that checks something, such as `workspace.check`, passes when it exits with 0 and fails otherwise.
+A value of the config file is a value or a command, never a rule in words. A command that checks something, such as `workspace.common.check`, passes when it exits with 0 and fails otherwise.
 
 ## Missing keys
 
@@ -31,7 +31,7 @@ In the commands and patterns of the config file:
 |-------------|---------|
 | `{key}` | the issue reference received by the agent, for example a tracker key |
 | `{number}` | the numeric part of the issue reference |
-| `{slug}` | a short name for the issue. Only the developer builds it, once, from the issue title and following the rule in `workspace.slug`, and it becomes part of the branch name. Every other role reads it from the branch, following `workspace.branch_pattern`: a role never builds it again from the title |
+| `{slug}` | a short name for the issue. Only the developer builds it, once, from the issue title and following the rule in `workspace.common.branch.slug`, and it becomes part of the branch name. Every other role reads it from the branch, following `workspace.common.branch.pattern`: a role never builds it again from the title |
 | `{workspace}` | the folder of the workspace the command is about: the value of its `worktree_dir` key if the project sets it, otherwise the folder where the command that created the workspace put it |
 | `{title}` | the title of the pull request |
 | `{pr}` | the number of the pull request |
