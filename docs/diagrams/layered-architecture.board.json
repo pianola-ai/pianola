@@ -16,7 +16,6 @@
         "e8",
         "e11",
         "e12",
-        "e13",
         "e14",
         "e15",
         "e16",
@@ -25,7 +24,8 @@
         "e20",
         "e21",
         "e22",
-        "e23"
+        "e23",
+        "e24"
       ],
       "title": "Layered architecture",
       "v": 1
@@ -68,7 +68,7 @@
       "color": "white",
       "h": 110,
       "kind": "rounded",
-      "text": "**skills/**\ncoordinate",
+      "text": "**skills/**\ncoordinate, setup",
       "type": "shape",
       "w": 240,
       "x": 310,
@@ -88,7 +88,7 @@
       "color": "white",
       "h": 130,
       "kind": "document",
-      "text": "**trackers/ · git_hosts/**\nprofiles: jira, github",
+      "text": "**trackers/ · git_hosts/**\nprofiles: jira, github\ndefaults, requirements, setup commands",
       "type": "shape",
       "w": 260,
       "x": 870,
@@ -132,22 +132,12 @@
     },
     "e12": {
       "color": "white",
-      "h": 90,
+      "h": 110,
       "kind": "pill",
-      "text": "**workspace** commands\ncreate, check, stop, remove",
+      "text": "**workspace** commands\nper role: create, start, stop, remove\ncommon: check",
       "type": "shape",
       "w": 300,
       "x": 360,
-      "y": 440
-    },
-    "e13": {
-      "color": "white",
-      "h": 90,
-      "kind": "pill",
-      "text": "**human test** commands\nprepare, start, remove",
-      "type": "shape",
-      "w": 300,
-      "x": 700,
       "y": 440
     },
     "e14": {
@@ -164,7 +154,7 @@
       "color": "white",
       "h": 90,
       "kind": "pill",
-      "text": "**pull request** commands\ncreate, read, checks, merge",
+      "text": "**git host** commands\ncreate, read, checks, merge",
       "type": "shape",
       "w": 300,
       "x": 700,
@@ -238,6 +228,14 @@
       "fromSide": "bottom",
       "label": "e.g. gh",
       "to": "e19",
+      "toSide": "top",
+      "type": "arrow"
+    },
+    "e24": {
+      "from": "e5",
+      "fromSide": "bottom",
+      "label": "setup writes the project files",
+      "to": "e9",
       "toSide": "top",
       "type": "arrow"
     }

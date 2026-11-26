@@ -30,7 +30,7 @@ Titles and subtitles follow the register of technical documentation. The title n
 ## Scope and sources of each diagram
 
 ### Layered architecture
-- **Shows:** the plugin (one box per folder), the host project (`config.yaml` with its values and command families, `rules.md`) and the external systems, with three relations: the roles read the project files, a profile gives the default of a missing key, the project commands reach the external systems.
+- **Shows:** the plugin (one box per folder), the host project (`config.yaml` with its values and command families, `rules.md`) and the external systems, with four relations: the roles read the project files, the setup writes them, a profile gives the default of a missing key, the project commands reach the external systems.
 - **Leaves out:** who launches whom, which file each role reads, the states.
 - **Sources:** the folders of `plugin/`, `protocol/project-file.md`, `protocol/config.schema.json`.
 
@@ -40,9 +40,9 @@ Titles and subtitles follow the register of technical documentation. The title n
 - **Sources:** ADR-SF-001, `protocol/states.md`, `protocol/safety.md`, the agent definitions, `skills/coordinate/SKILL.md`.
 
 ### Activation graph
-- **Shows:** the entities that run something (the human's session, the skill, the subagents, the plugin's scripts), the arrows "launches, loads or runs" with the assignment or condition of each, and the final reports that wake the coordinator up.
+- **Shows:** the entities that run something (the human's session, the skills, the subagents, the plugin's scripts), the arrows "launches, loads or runs" with the assignment or condition of each, and the final reports that wake the coordinator up.
 - **Leaves out:** the project commands, which belong to the layered architecture; the reading of documents; states and comments.
-- **Sources:** `skills/coordinate/SKILL.md` (the table of assignments and the start).
+- **Sources:** `skills/coordinate/SKILL.md` (the table of assignments and the start), `skills/setup/SKILL.md`.
 
 ### Document dependencies
 - **Shows:** a table with one row per document and one column per role, marking the documents each role's definition cites.

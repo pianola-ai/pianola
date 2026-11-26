@@ -19,7 +19,10 @@
         "e14",
         "e15",
         "e16",
-        "e17"
+        "e17",
+        "e18",
+        "e19",
+        "e20"
       ],
       "title": "Activation graph",
       "v": 1
@@ -176,6 +179,34 @@
       "wrap": 920,
       "x": 0,
       "y": 640
+    },
+    "e18": {
+      "color": "white",
+      "h": 100,
+      "kind": "rounded",
+      "text": "**Setup**\nskill setup",
+      "type": "shape",
+      "w": 240,
+      "x": -330,
+      "y": 60
+    },
+    "e19": {
+      "color": "ink",
+      "from": "e4",
+      "fromSide": "left",
+      "label": "asks to set up the project",
+      "to": "e18",
+      "toSide": "right",
+      "type": "arrow"
+    },
+    "e20": {
+      "color": "ink",
+      "from": "e18",
+      "fromSide": "bottom",
+      "label": "before writing, if uv",
+      "to": "e10",
+      "toSide": "top",
+      "type": "arrow"
     }
   }
 }
