@@ -54,6 +54,10 @@
           "type": "string",
           "description": "Command that moves an issue to a status, with {key} and {status}."
         },
+        "replace_label": {
+          "type": "string",
+          "description": "Command that replaces the label {from} of an issue with the label {to}, with {key}, leaving its other labels as they are. Used to raise the risk."
+        },
         "add_dependency": {
           "type": "string",
           "description": "Command that declares that {blocker} blocks {blocked}."
@@ -253,23 +257,43 @@
     "risk": {
       "type": "object",
       "additionalProperties": false,
+      "description": "The risk levels of protocol/risk.md. A high-risk pull request always goes through the human's test.",
       "properties": {
-        "label": {
-          "type": "string",
-          "description": "Label of the risk level, with {level}, for example \"risk:{level}\"."
+        "low": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "type": "string",
+              "description": "Tracker label of a low-risk issue, for example \"risk:low\"."
+            },
+            "needs_human_review": {
+              "type": "boolean",
+              "default": true,
+              "description": "Whether a low-risk pull request goes through the human's test (state human_review) after a positive review."
+            }
+          },
+          "required": [
+            "label"
+          ]
         },
-        "raise": {
-          "type": "string",
-          "description": "Command that raises the risk of an issue to high, with {key}."
-        },
-        "low_needs_human_review": {
-          "type": "boolean",
-          "default": true,
-          "description": "Whether a low-risk pull request goes through the human's test (state human_review) after a positive review. High-risk pull requests always do."
+        "high": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "type": "string",
+              "description": "Tracker label of a high-risk issue, for example \"risk:high\"."
+            }
+          },
+          "required": [
+            "label"
+          ]
         }
       },
       "required": [
-        "label"
+        "low",
+        "high"
       ]
     },
     "coordination": {

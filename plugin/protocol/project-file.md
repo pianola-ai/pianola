@@ -38,9 +38,10 @@ In the commands and patterns of the config file:
 | `{branch}` | the name of the branch of the pull request |
 | `{status}` | a tracker status name |
 | `{issue_url}` | the value of `tracker.issue_url` with `{key}` filled in |
-| `{level}` | a risk level, `high` or `low` |
 | `{summary}` | the title of an issue to create |
-| `{label}` | the risk label of an issue to create: `risk.label` with `{level}` filled in |
+| `{label}` | the risk label of an issue to create: `risk.low.label` or `risk.high.label` |
+| `{from}` | the label to take away from an issue |
+| `{to}` | the label to put on an issue in place of `{from}` |
 | `{blocker}` | the reference of the issue that blocks another one |
 | `{blocked}` | the reference of the issue that is blocked |
 | `{file}` | the path of a temporary file |

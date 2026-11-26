@@ -1,7 +1,7 @@
 # Example of .software-factory/config.yaml with every key of protocol/config.schema.json.
 # The values come from a real project that uses Jira and GitHub, with its names replaced by
 # the project key XXX. A project copies the keys it needs: only tracker.kind,
-# pull_request.kind, risk.label and workflow.status are required. The meaning of each key
+# pull_request.kind, risk.low.label, risk.high.label and workflow.status are required. The meaning of each key
 # is in the schema; the placeholders are listed in protocol/project-file.md.
 
 language:
@@ -19,6 +19,8 @@ tracker:
   add_comment: acli jira workitem comment create --key {key} --body-file {file}
   # Default of trackers/jira.md.
   transition: acli jira workitem transition --key {key} --status "{status}" --yes
+  # Default of trackers/jira.md.
+  replace_label: acli jira workitem edit --key {key} --remove-labels "{from}" --labels "{to}" --yes
   # Default of trackers/jira.md.
   add_dependency: acli jira workitem link create --out {blocker} --in {blocked} --type Blocks --yes
   # Default of trackers/jira.md.
@@ -73,9 +75,11 @@ workspace:
     worktree_dir: ../project-wt/xxx-{number}-{slug}/review-human
 
 risk:
-  label: "risk:{level}"
-  raise: acli jira workitem edit --key {key} --remove-labels "risk:low" --labels "risk:high" --yes
-  low_needs_human_review: false
+  low:
+    label: "risk:low"
+    needs_human_review: false
+  high:
+    label: "risk:high"
 
 coordination:
   max_parallel_developers: 3

@@ -8,6 +8,7 @@ Default commands, used when the config file does not set the key:
 | `tracker.list_comments` | `acli jira workitem comment list --key {key} --json` |
 | `tracker.add_comment` | `acli jira workitem comment create --key {key} --body-file {file}` |
 | `tracker.transition` | `acli jira workitem transition --key {key} --status "{status}" --yes` |
+| `tracker.replace_label` | `acli jira workitem edit --key {key} --remove-labels "{from}" --labels "{to}" --yes` (verified on 2026-11-23 on a test issue: `--labels` adds to the existing labels, it does not replace them) |
 | `tracker.add_dependency` | `acli jira workitem link create --out {blocker} --in {blocked} --type Blocks --yes` (verified on 2026-11-23: `--out` is the issue that blocks, `--in` the one that is blocked) |
 | `tracker.blocked_by` | issue links of type "is blocked by" that point to an issue not in the Done status |
 

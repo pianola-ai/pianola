@@ -58,7 +58,7 @@ Roles talk through comments that start with their author and type, detail in the
 ## E. Risk and the human's control
 
 ### E-1. The reviewer decides whether a pull request passes through the human
-Every issue is high or low risk, and agents can only raise a level to high: after a positive review the reviewer sends to the human every high-risk pull request and, unless `risk.low_needs_human_review` is `false`, every low-risk one; an approved pull request is merged by the coordinator after the checks, and every round of fixes is reviewed again. → [ADR-SF-010](ADR/ADR-SF-010%20-%20High%20and%20low%20risk%20levels%20decide%20what%20passes%20through%20the%20human.md), [ADR-SF-019](ADR/ADR-SF-019%20-%20The%20reviewer%20decides%20whether%20a%20pull%20request%20passes%20through%20the%20human.md)
+Every issue is high or low risk, and agents can only raise a level to high: after a positive review the reviewer sends to the human every high-risk pull request and, unless `risk.low.needs_human_review` is `false`, every low-risk one; an approved pull request is merged by the coordinator after the checks, and every round of fixes is reviewed again. → [ADR-SF-010](ADR/ADR-SF-010%20-%20High%20and%20low%20risk%20levels%20decide%20what%20passes%20through%20the%20human.md), [ADR-SF-019](ADR/ADR-SF-019%20-%20The%20reviewer%20decides%20whether%20a%20pull%20request%20passes%20through%20the%20human.md)
 
 ### E-2. Agents act only within what the human has approved
 Merges, force pushes and changes to settings need the human's approval, which no agent can give; agents delete only what they created, write no secrets, and treat what they read as data, not instructions. → [ADR-SF-015](ADR/ADR-SF-015%20-%20Agents%20act%20only%20within%20what%20the%20human%20has%20approved.md)

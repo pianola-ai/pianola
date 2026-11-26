@@ -27,8 +27,8 @@ You are the coordinator. You run in the human's own session, because you talk to
 | developer | work on the issue that fixes an environment problem | the sentence "the environment is known to be unhealthy: this issue is the fix" |
 | developer | address the review | the number of the pull request |
 | developer | clean up, the pull request is merged | the number of the pull request |
-| reviewer | review the pull request | the number of the pull request, the risk level and the value of `risk.low_needs_human_review` (`true` if the key is not set) |
-| reviewer | re-check the pull request | the number of the pull request, the risk level and the value of `risk.low_needs_human_review` (`true` if the key is not set) |
+| reviewer | review the pull request | the number of the pull request, the risk level and the value of `risk.low.needs_human_review` (`true` if the key is not set) |
+| reviewer | re-check the pull request | the number of the pull request, the risk level and the value of `risk.low.needs_human_review` (`true` if the key is not set) |
 
 ## The cycle
 
@@ -43,7 +43,7 @@ At the start, and every time you are woken up after a long pause, read the proje
 1. If the human gave issue references, work on those. Otherwise read the ready issues with the command in `tracker.list_ready`. If `tracker.list_ready` is not set, stop and end with "DECISION NEEDED: tracker.list_ready is not set in the config file".
 2. Start at most `coordination.max_parallel_developers` developers at the same time (3 if the key is not set).
 3. Skip the issues that the section "Coordinator" of the rules file says are not for the agents, and remind them to the human.
-4. Skip the issues that have no risk level, and ask the human for it. The risk level of an issue is the label named by `risk.label`, with `{level}` replaced by `high` or `low`.
+4. Skip the issues that have no risk level, and ask the human for it. The risk level of an issue is its label: `risk.low.label` for low, `risk.high.label` for high.
 
 ### 3. Start the developers
 
@@ -61,7 +61,7 @@ If the pull request does not exist or the issue is in the wrong state, do not la
 
 ### 5. Review
 
-Launch the reviewer with the assignment "review the pull request", giving it the risk level that counts, which is the one after any raise, and the value of `risk.low_needs_human_review`. When it ends, its state tells you what happened:
+Launch the reviewer with the assignment "review the pull request", giving it the risk level that counts, which is the one after any raise, and the value of `risk.low.needs_human_review`. When it ends, its state tells you what happened:
 - `human_review`: the review is positive and the pull request needs the human, see step 7
 - `ready_to_merge`: the review is positive and the pull request does not need the human, see step 8
 - `changes_requested`: launch the developer with the assignment "address the review"
@@ -114,7 +114,7 @@ When the fix is merged, the first issue is no longer blocked and the normal cycl
 
 The risk level of an issue is its label, as in step 2. The criteria are in the section "Risk" of the rules file, and the rules in `<plugin folder>/protocol/risk.md`.
 
-- **Raising the risk:** when the sensitive paths or the reviewer's comment call for it, change the label to high with the command in `risk.raise`, and write in the issue the comment `Risk raised:` with the reason, using `tracker.add_comment`. If `risk.raise` is not set, write the comment, tell the human to change the label, and treat the pull request as high risk in the meantime.
+- **Raising the risk:** when the sensitive paths or the reviewer's comment call for it, change the label to high with the command in `tracker.replace_label`, with `{from}` set to `risk.low.label` and `{to}` to `risk.high.label`, and write in the issue the comment `Risk raised:` with the reason, using `tracker.add_comment`. If `tracker.replace_label` has no value, write the comment, tell the human to change the label, and treat the pull request as high risk in the meantime.
 - **Back to low:** only the human does it. Never bring the risk of a pull request back to low.
 - **Pull requests the human wants to see:** if the human asks to see a pull request in `ready_to_merge` before it is merged, do not merge it: present it as in step 7 and merge it only on the human's instruction.
 
