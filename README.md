@@ -21,7 +21,7 @@ Everything that changes from project to project is in two files, in the folder `
 - `config.yaml` holds values and commands, such as how to read an issue, how a workspace is created, the names of the states and the model of each agent. Every key is described in `protocol/config.schema.json`.
 - `rules.md` holds the project's rules in words, in sections: "All agents", "Coordinator", "Developer", "Reviewer" and "Risk".
 
-A key that the project does not set takes the default of the tracker or pull request profile. `protocol/project-file.md` explains the two files and lists the placeholders used in the commands.
+A key that the project does not set takes the default of the tracker or git host profile. `protocol/project-file.md` explains the two files and lists the placeholders used in the commands.
 
 ## Requirements
 

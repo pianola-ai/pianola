@@ -12,6 +12,12 @@ Default commands, used when the config file does not set the key:
 | `tracker.add_dependency` | `acli jira workitem link create --out {blocker} --in {blocked} --type Blocks --yes` (verified on 2026-11-23: `--out` is the issue that blocks, `--in` the one that is blocked) |
 | `tracker.blocked_by` | issue links of type "is blocked by" that point to an issue not in the Done status |
 
+## Requirements
+
+| Tool | Installed | Authenticated | How to install |
+|------|-----------|---------------|----------------|
+| `acli`, the Atlassian command line | `acli --version` | `acli jira auth status`, which also shows the Jira site of the account | https://developer.atlassian.com/cloud/acli/guides/install-macos/, and the `install-linux` and `install-windows` guides next to it; authenticate with `acli jira auth login` |
+
 ## How comments are written
 
 - A comment in a Jira issue is plain text: do not use bold or other markdown, because the markers would stay visible. The author is written `[Developer] <type>: ...` without bold.
@@ -28,3 +34,16 @@ Default commands, used when the config file does not set the key:
 
 - Jira links a pull request to the issue through the issue key written in the branch name and in the title of the pull request (this needs the GitHub for Jira app). Jira shows it in the "Development" section of the issue.
 - Never write `Closes <KEY>` or `Closes #N` in a pull request or a commit: on Jira it closes nothing, and `Closes #N` would close on GitHub an old issue with that number.
+
+## Setup
+
+Used by the setup skill. `<project key>` is the key of the project in Jira, for example `ABC`.
+
+| Need | Command or value |
+|------|------------------|
+| Statuses in recent use, as candidates for `workflow.status` | `acli jira workitem search --jql "project = <project key> ORDER BY updated DESC" --fields "status" --limit 200 --json`, then the distinct values of `fields.status.name` (verified on 2026-11-26: it returns only the statuses of the issues read) |
+| Access to the project | `acli jira project view --key <project key> --json` (verified on 2026-11-26) |
+| `tracker.issue_url` | `<site>/browse/{key}`, for example `https://example.atlassian.net/browse/{key}` |
+| `tracker.list_ready`, proposed | `acli jira workitem search --jql "project = <project key> AND status = \"<status of ready>\" ORDER BY rank" --fields "key,summary,labels" --json` (verified on 2026-11-26) |
+| `tracker.create_issue`, proposed | `acli jira workitem create --project <project key> --type Task --summary "{summary}" --description-file {file} --label "{label}" --json` |
+| Risk labels | a label exists in Jira as soon as an issue carries it: nothing to create |
