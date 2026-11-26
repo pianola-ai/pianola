@@ -1,0 +1,93 @@
+# Example of .software-factory/config.yaml with every key of protocol/config.schema.json.
+# The values come from a real project that uses Jira and GitHub, with its names replaced by
+# the project key XXX. A project copies the keys it needs: only tracker.kind,
+# pull_request.kind, risk.label and workflow.status are required. The meaning of each key
+# is in the schema; the placeholders are listed in protocol/project-file.md.
+
+language:
+  texts: Italian
+
+tracker:
+  kind: jira
+  issue_url: https://example.atlassian.net/browse/{key}
+  list_ready: python tools/ready-issues.py
+  # Default of trackers/jira.md, written here only to show the key.
+  read_issue: acli jira workitem view {key} --fields "summary,status,labels,parent,issuelinks,description" --json
+  # Default of trackers/jira.md.
+  list_comments: acli jira workitem comment list --key {key} --json
+  # Default of trackers/jira.md.
+  add_comment: acli jira workitem comment create --key {key} --body-file {file}
+  # Default of trackers/jira.md.
+  transition: acli jira workitem transition --key {key} --status "{status}" --yes
+  # Default of trackers/jira.md.
+  add_dependency: acli jira workitem link create --out {blocker} --in {blocked} --type Blocks --yes
+  # Default of trackers/jira.md.
+  blocked_by: issue links of type "is blocked by" that point to an issue not in the Done status
+  create_issue: acli jira workitem create --project XXX --type Task --summary "{summary}" --description-file {file} --label "{label}" --json
+
+pull_request:
+  kind: github
+  # Default of pull_requests/github.md, written here only to show the key.
+  create: gh pr create --title "{title}" --body-file {file}
+  # Default of pull_requests/github.md.
+  add_comment: gh pr comment {pr} --body-file {file}
+  # Default of pull_requests/github.md.
+  read: gh pr view {pr} --comments
+  # Default of pull_requests/github.md.
+  diff: gh pr diff {pr}
+  # Default of pull_requests/github.md.
+  checks: gh pr checks {pr}
+  # Default of pull_requests/github.md.
+  files: gh pr diff {pr} --name-only
+  merge: gh pr merge {pr} --merge
+  title_pattern: "{title} ({key})"
+  description_header: "Jira: [{key}]({issue_url})"
+
+workspace:
+  create: python tools/issue_env.py prepare --role build {key} --name {slug}
+  check: python tools/issue_env.py check --role "$(basename {workspace})" {key}
+  stop: python tools/issue_env.py stop --role build {key}
+  remove: python tools/issue_env.py remove --role build {key}
+  leftovers: docker ps -a, then look for names that start with xxx-{number}-
+  slug: two or three words from the title, lowercase, no accents, joined by hyphens, max 30 characters
+  base_branch: main
+  branch_pattern: feature/xxx-{number}-{slug}
+  worktree_dir: ../project-wt/xxx-{number}-{slug}/build
+
+review_workspace:
+  create: python tools/issue_env.py prepare --role review-ai {key}
+  remove: python tools/issue_env.py remove --role review-ai {key}
+  leftovers: docker ps -a, then look for names that start with xxx-{number}- and end with -review-ai
+  worktree_dir: ../project-wt/xxx-{number}-{slug}/review-ai
+
+human_test:
+  prepare: python tools/issue_env.py prepare --role review-human {key}
+  start: python tools/issue_env.py start --role review-human {key}
+  remove: python tools/issue_env.py remove --role review-human {key}
+
+risk:
+  label: "risk:{level}"
+  raise: acli jira workitem edit --key {key} --remove-labels "risk:low" --labels "risk:high" --yes
+  low_needs_human_review: false
+
+coordination:
+  max_parallel_developers: 3
+  max_review_rounds: 2
+
+workflow:
+  status:
+    ready: To Do
+    in_progress: In Progress
+    in_review: AI Review
+    changes_requested: Changes requested
+    human_review: Human review
+    ready_to_merge: Ready to merge
+    done: Done
+
+models:
+  developer: claude-opus-5-5
+  reviewer: claude-opus-5-5
+
+docs:
+  definition_of_done: docs/definition-of-done.md
+  domain_language: docs/domain-language.md

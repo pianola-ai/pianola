@@ -7,6 +7,8 @@ Every agent starts by reading the two project files, in the folder `.software-fa
 - **The config file**, `.software-factory/config.yaml`, holds values and commands. They are referred to by key, in the form `section.key`, for example `workspace.create`: in the file, `workspace` is a mapping and `create` one of its keys. Every key, with its meaning, is described in `<plugin folder>/protocol/config.schema.json`.
 - **The rules file**, `.software-factory/rules.md`, holds the project's rules in words, in sections: "All agents", one for each role ("Coordinator", "Developer", "Reviewer") and "Risk". An agent reads "All agents" and the section of its role.
 
+An example of each file, with every key of the schema, is in `<plugin folder>/examples/config.yaml` and `<plugin folder>/examples/rules.md`.
+
 A value of the config file is a value or a command, never a rule in words. A command that checks something, such as `workspace.check`, passes when it exits with 0 and fails otherwise.
 
 ## Missing keys
