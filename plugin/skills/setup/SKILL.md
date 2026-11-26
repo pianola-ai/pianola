@@ -39,7 +39,7 @@ Look at the current folder without changing anything, and note:
 
 An empty folder and a folder that is not a git repository are both fine: note it and go on. Do not run `git init` here.
 
-If `.software-factory/` exists, tell the human at once what it holds, before going on: the project already has a setup, at least in part. Then stop and wait for the human: this skill does not yet say how to set up a project again.
+If `.software-factory/` exists, the project already has a setup, at least in part: go to "Setting up a project again" at the end of this skill before going on.
 
 Otherwise do not show the notes to the human yet: they are shown together with the discovery, in the choice of the systems.
 
@@ -131,8 +131,8 @@ Go through the groups in this order, one group at a time, and wait for the human
 1. **Tracker:** `tracker.kind`, from the choice of the systems; `tracker.issue_url`, from the site found by the discovery and the form in the profile; if the discovery found no site and the sign-in of the tracker's tool shows one, propose that site and say where it comes from; the key of the project, which the commands below need; if a command of the tracker cannot find the project with that key, say so and ask the human for the right key; `tracker.create_issue`, with the command the profile proposes.
 2. **Workflow:** the seven states of `workflow.status`, then `tracker.list_ready`, with the command the profile proposes and the status confirmed for `ready`. Read the statuses in recent use with the command of the profile: they are candidates, not the full list. Match them by name with the seven abstract states, for example "To Do" with `ready` and "Done" with `done`, and show the match. The human confirms it, corrects it and gives the names of the states you could not match. A state that does not exist yet in the tracker is created by the human, not by you: say which ones to create. If the search finds no issues, say that the project has no issues or that the human cannot see them, and propose the names of the example.
 3. **Risk:** `risk.low.label` and `risk.high.label`, proposed as `risk:low` and `risk:high`; what the profile says about creating labels; `risk.low.needs_human_review`. Propose to keep its default, `true`, and say what `false` changes: the low-risk pull requests are merged after the AI review alone.
-4. **Git host:** `git_host.kind`, from the choice of the systems; `git_host.title_pattern`, `git_host.description_header` and `git_host.merge`, with the commands the profile proposes.
-5. **Workspaces:** first the branches, `workspace.common.branch.base`, `.pattern` and `.slug`, from the values of the discovery where it found them. Once the human has confirmed them, ask about the environment in a turn of its own, with one question: does working on an issue need services that run, such as the application, a database or other containers?
+4. **Git host:** `git_host.kind`, from the choice of the systems; `git_host.title_pattern`, `git_host.description_header` and `git_host.merge`, with what the profile proposes, or the values of the example where the profile proposes nothing.
+5. **Workspaces:** first the branches, `workspace.common.branch.base`, `.pattern` and `.slug`, from the values of the discovery where it found them, otherwise from the example, with its key replaced by the key of the project. Once the human has confirmed them, ask about the environment in a turn of its own, with one question: does working on an issue need services that run, such as the application, a database or other containers?
    - **No:** the workspaces use git alone and have no commands; propose only `worktree_dir` for each role.
    - **Yes:** every workspace needs its own environment, because two workspaces never share files or services. Show what the survey found, such as compose files, a Makefile or scripts, and propose a command for each step of each workspace, `create`, `start`, `stop`, `remove` and `leftovers`, and one command for all of them, `workspace.common.check`. If the project has no commands for its environment, do not write them: the script is code of the project, not configuration. Set up the workspaces with git alone, and suggest an issue to write the script, whose commands go into the config file later.
 6. **The rest:** `coordination`, `models` and `language.texts`, with the values of the example as proposals, and `docs` only for the documents that exist in the project.
@@ -146,3 +146,18 @@ When every group is confirmed:
 4. **Validation:** if `uv` is available, write `config.yaml` to a temporary file, validate it as `project-file.md` says, and fix it before writing the real one.
 5. **`git init`:** if the folder is not a git repository, ask the human for the permission to run `git init` now, because the factory works with git worktrees, with the branch confirmed for `workspace.common.branch.base` as its first branch (`git init -b <branch>`). If the repository has no remote, say that it must be created on the git host before the work on the issues starts; do not create it.
 6. **Writing:** write `.software-factory/config.yaml` and `.software-factory/rules.md`. Do not commit them: tell the human to commit them.
+
+## Setting up a project again
+When the survey finds `.software-factory/`, finish the survey, then show the human what the existing setup holds, in the welcome: which of `config.yaml` and `rules.md` exist, and which one is missing. Then ask what to do:
+- **Review:** go through every phase again, as in a new setup, with one difference in the configuration: the value proposed for each key is the one already written in the file, not the one worked out by the discovery, and the human confirms or corrects it group by group. In the choice of the systems, the kinds already written are the recommended options. When a corrected value is part of other values, such as the key of the project in the branch pattern and in the workspace folders, propose those values updated too, and show them. A missing file is created as in a new setup: its groups start with no written values.
+- **Leave:** stop without changing anything.
+
+Checking whether the existing files are valid, and fixing keys the schema no longer knows, is not this skill's work: it belongs to the check of the factory's health. If the human asks for it, say so.
+
+### Keys the schema no longer knows
+Use as proposals only the values of the keys that `config.schema.json` knows. Before the preview, list the keys of the existing file that it does not know: they stay in the file as they are, and fixing them is the work of the check of the factory's health.
+
+### Preview and writing
+- **Preview:** instead of the two whole files, show only what changes from the existing ones: key by key for `config.yaml`, section by section for `rules.md`.
+- **`rules.md`:** replace only the sections that change; the lines written by hand in the other sections stay as they are.
+- **`config.yaml`:** change only the values that change, and leave the rest of the file as it is, comments included. If a change cannot be made without touching a comment, say so in the preview.
