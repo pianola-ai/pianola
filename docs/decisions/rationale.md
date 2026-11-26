@@ -10,6 +10,7 @@ The current rationale of the project's design: the rules in force and why. The h
 | What is the protocol? | [A-4](#a-4-the-protocol-holds-the-rules-shared-by-all-roles) |
 | How is a project configured? | [B-1](#b-1-the-project-configuration-is-a-config-file-and-a-rules-file) |
 | Where does a missing key of the project file come from? | [B-2](#b-2-profiles-give-the-defaults-of-each-tracker-and-git-host) |
+| How is a project set up the first time? | [B-3](#b-3-a-setup-skill-configures-a-project-with-the-human) |
 | Which states can an issue be in, and who sets them? | [C-1](#c-1-the-role-that-finishes-a-step-of-the-work-moves-the-issue) |
 | Where does the state of the work live? | [C-2](#c-2-the-tracker-and-the-pull-requests-hold-the-state-of-the-work) |
 | How do the roles talk to each other? | [D-1](#d-1-roles-communicate-through-typed-comments-and-short-reports) |
@@ -41,6 +42,9 @@ The role definitions do not depend on any project: what changes from project to 
 
 ### B-2. Profiles give the defaults of each tracker and git host
 Each supported tracker and git host has a profile with its default commands and writing rules; a key missing from the project file takes the default of its profile. → [ADR-SF-005](ADR/ADR-SF-005%20-%20Profiles%20give%20the%20defaults%20of%20each%20tracker%20and%20pull%20request%20host.md)
+
+### B-3. A setup skill configures a project with the human
+The `setup` skill writes a project's two files with the human: it works out the tracker and the git host, checks their tools, goes through the configuration, and writes only what the human approves, without acting on the tracker or the git host. → [ADR-SF-022](ADR/ADR-SF-022%20-%20A%20setup%20skill%20configures%20a%20project%20with%20the%20human.md)
 
 ## C. State of the work
 

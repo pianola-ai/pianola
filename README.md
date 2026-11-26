@@ -9,6 +9,7 @@ Status: draft. The parts have been written and reviewed on paper, and the flow h
 The plugin lives in the `plugin/` folder, which is all that is distributed to whoever installs it. The rest of the repository (`docs/`, `AGENTS.md`, `.claude/`) is for whoever develops the plugin.
 
 - **`coordinate`** (skill): runs in your own session. It chooses which ready issues to start, launches the developer and the reviewer as subagents, checks what they report against the facts, brings to you the pull requests that need your test, merges the approved ones once their automated checks pass, and checks the cleanup after each merge. It does not write or review code.
+- **`setup`** (skill): runs in your own session, in the project to set up. It looks at the project, proposes the tracker and the git host it uses, checks the tools they need, and goes through the configuration with you, up to the two project files. On a project that is already set up, it reviews the existing files with you.
 - **`developer`** (agent): takes one issue to a pull request with tests. It also addresses a review and cleans up its workspace after the merge.
 - **`reviewer`** (agent): checks a pull request against its issue and the project's rules, writes its report on the pull request, and sets the state of the issue. It also re-checks after the fixes.
 - **`protocol/`**: documents shared by the agents: the project files and the schema of the config file, the comments, the issue states, the risk levels, the final reports and the safety rules.
@@ -59,9 +60,25 @@ claude plugin marketplace update software-factory
 claude plugin update issue-workflow@software-factory
 ```
 
+## Set up a project
+
+In the project, run:
+
+```
+/issue-workflow:setup
+```
+
+The setup asks before every change, and writes nothing until you approve the two files. It does not commit them, and it does not create anything on the tracker or on the git host: it tells you what to create, such as missing workflow states or the remote repository.
+
+To set up a project by hand instead, copy `plugin/examples/config.yaml` and `plugin/examples/rules.md` into `.software-factory/`, keep the keys you need and change their values. `protocol/project-file.md` explains the two files. With `uv`, validate the config file:
+
+```
+uv run <plugin folder>/scripts/validate-config.py .software-factory/config.yaml
+```
+
 ## Use
 
-In a project that has its `.software-factory/config.yaml` and `.software-factory/rules.md`:
+In a project that has its `.software-factory/config.yaml` and `.software-factory/rules.md` (see "Set up a project"):
 
 ```
 /issue-workflow:coordinate
