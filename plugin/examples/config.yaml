@@ -17,7 +17,7 @@ tracker:
     # Default of trackers/jira.md.
     transition: acli jira workitem transition --key {key} --status "{status}" --yes
     # Default of trackers/jira.md.
-    add_dependency: acli jira workitem link create --out {blocker} --in {blocked} --type Blocks --yes
+    add_dependency: acli jira workitem link create --out {blocked} --in {blocker} --type Blocks --yes
     list:
       ready: python tools/ready-issues.py
       # Default of trackers/jira.md.

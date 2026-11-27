@@ -6,7 +6,7 @@ Default commands, used when the config file does not set the key:
 |-----|---------|
 | `tracker.issue.read` | `acli jira workitem view {key} --fields "summary,status,labels,parent,issuelinks,description" --json` |
 | `tracker.issue.transition` | `acli jira workitem transition --key {key} --status "{status}" --yes` |
-| `tracker.issue.add_dependency` | `acli jira workitem link create --out {blocker} --in {blocked} --type Blocks --yes` (verified on 2026-11-23: `--out` is the issue that blocks, `--in` the one that is blocked) |
+| `tracker.issue.add_dependency` | `acli jira workitem link create --out {blocked} --in {blocker} --type Blocks --yes` (verified on 2026-11-26 with acli 1.3.41 by reading the `issuelinks` of the issues: `--in` is the issue that blocks, `--out` the one that is blocked. The confirmation message of acli prints the opposite direction: ignore it, and read the direction from the `issuelinks` of the blocked issue) |
 | `tracker.issue.list.blocked_by` | `acli jira workitem search --jql 'issue in linkedIssues({key}, "is blocked by") AND statusCategory != Done' --fields "key,status,summary" --json` (verified on 2026-11-27: `"is blocked by"` returns the issues that block `{key}`, and the output is `[]` when they are all done) |
 | `tracker.issue_comment.create` | `acli jira workitem comment create --key {key} --body-file {file}` |
 | `tracker.issue_comment.list.all` | `acli jira workitem comment list --key {key} --json` |
