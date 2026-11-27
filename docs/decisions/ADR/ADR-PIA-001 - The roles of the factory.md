@@ -1,4 +1,4 @@
-# ADR-SF-001 - The roles of the factory
+# ADR-PIA-001 - The roles of the factory
 - **Status:** Accepted
 - **Date:** 2026-11-24
 - **Relations:** none

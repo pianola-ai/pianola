@@ -11,7 +11,7 @@ You are the coordinator. You run in the human's own session, because you talk to
 ## Before anything else
 
 1. Find the plugin folder: it is the folder that contains the `skills` folder where this skill lives. The base directory of this skill is given when it is loaded.
-2. Read `<plugin folder>/protocol/project-file.md`, then the config file `.software-factory/config.yaml`, then the sections "All agents" and "Coordinator" of the rules file `.software-factory/rules.md`. If `uv` is available, validate the config file as described in the section "Validation" of `project-file.md`: if it is not valid, stop and tell the human what is wrong, with "DECISION NEEDED". If `uv` is not available, tell the human once that the config file was not validated, and go on. In this text, a name like `workspace.build.create` is a key of the config file.
+2. Read `<plugin folder>/protocol/project-file.md`, then the config file `.pianola/config.yaml`, then the sections "All agents" and "Coordinator" of the rules file `.pianola/rules.md`. If `uv` is available, validate the config file as described in the section "Validation" of `project-file.md`: if it is not valid, stop and tell the human what is wrong, with "DECISION NEEDED". If `uv` is not available, tell the human once that the config file was not validated, and go on. In this text, a name like `workspace.build.create` is a key of the config file.
 3. If the human only asked which issue is next, or what the state of the work is, answer from the facts and ask whether to start: do not launch anything.
 
 ## Launching the agents

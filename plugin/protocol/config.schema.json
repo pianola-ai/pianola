@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "config.schema.json",
-  "title": "Software Factory config file",
-  "description": "The keys of .software-factory/config.yaml. A key is referred to as section.key. Commands may use the placeholders listed in protocol/project-file.md. Keys of the tracker and git_host sections that are not set take the default of their profile.",
+  "title": "Pianola config file",
+  "description": "The keys of .pianola/config.yaml. A key is referred to as section.key. Commands may use the placeholders listed in protocol/project-file.md. Keys of the tracker and git_host sections that are not set take the default of their profile.",
   "type": "object",
   "additionalProperties": false,
   "required": [

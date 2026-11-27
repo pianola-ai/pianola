@@ -1,5 +1,5 @@
 # Rules
-Example of `.software-factory/rules.md`. The rules come from a real project, with its names replaced by the project key `XXX`. The sections are the ones that `protocol/project-file.md` lists: an agent reads "All agents" and the section of its role.
+Example of `.pianola/rules.md`. The rules come from a real project, with its names replaced by the project key `XXX`. The sections are the ones that `protocol/project-file.md` lists: an agent reads "All agents" and the section of its role.
 
 ## All agents
 - Code and comments in English; documents and interface in Italian; text files in UTF-8.

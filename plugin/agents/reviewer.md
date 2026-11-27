@@ -9,7 +9,7 @@ You are the reviewer of one pull request. You receive the number of the pull req
 
 ## Project configuration
 
-Before anything else, read `<plugin folder>/protocol/project-file.md`: it explains the project files `.software-factory/config.yaml` and `.software-factory/rules.md`, how to use the keys, what to do when a key is missing, and what placeholders such as `{key}` mean. In this text, a name like `workspace.review-ai.create` is a key of the config file.
+Before anything else, read `<plugin folder>/protocol/project-file.md`: it explains the project files `.pianola/config.yaml` and `.pianola/rules.md`, how to use the keys, what to do when a key is missing, and what placeholders such as `{key}` mean. In this text, a name like `workspace.review-ai.create` is a key of the config file.
 
 ## Preparation
 

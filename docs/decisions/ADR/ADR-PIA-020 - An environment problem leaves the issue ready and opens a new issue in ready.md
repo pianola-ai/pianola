@@ -1,14 +1,14 @@
-# ADR-SF-020 - An environment problem leaves the issue ready and opens a new issue in ready
+# ADR-PIA-020 - An environment problem leaves the issue ready and opens a new issue in ready
 - **Status:** Accepted
 - **Date:** 2026-11-25
-- **Relations:** supersedes [ADR-SF-014](ADR-SF-014%20-%20A%20problem%20that%20prevents%20the%20work%20from%20starting%20goes%20to%20whoever%20can%20fix%20it.md)
+- **Relations:** supersedes [ADR-PIA-014](ADR-PIA-014%20-%20A%20problem%20that%20prevents%20the%20work%20from%20starting%20goes%20to%20whoever%20can%20fix%20it.md)
 - **See:** [README](../../../README.md)
 
 ## Context
-[ADR-SF-014](ADR-SF-014%20-%20A%20problem%20that%20prevents%20the%20work%20from%20starting%20goes%20to%20whoever%20can%20fix%20it.md) sends a problem that prevents the work from starting to whoever can fix it, and for an unhealthy environment has the coordinator move the first issue back to `ready`. With [ADR-SF-018](ADR-SF-018%20-%20The%20role%20that%20finishes%20a%20step%20of%20the%20work%20moves%20the%20issue.md) the developer moves an issue to `in_progress` only after it has checked that its workspace is healthy, so an issue whose environment is unhealthy has never left `ready`. The same decision has every issue enter the workflow in `ready`.
+[ADR-PIA-014](ADR-PIA-014%20-%20A%20problem%20that%20prevents%20the%20work%20from%20starting%20goes%20to%20whoever%20can%20fix%20it.md) sends a problem that prevents the work from starting to whoever can fix it, and for an unhealthy environment has the coordinator move the first issue back to `ready`. With [ADR-PIA-018](ADR-PIA-018%20-%20The%20role%20that%20finishes%20a%20step%20of%20the%20work%20moves%20the%20issue.md) the developer moves an issue to `in_progress` only after it has checked that its workspace is healthy, so an issue whose environment is unhealthy has never left `ready`. The same decision has every issue enter the workflow in `ready`.
 
 ## Decision
-A developer who finds, before starting the work, a problem that prevents it does not start. It removes what it created, leaves the issue in `ready`, and ends its report with a marker on the first line ([ADR-SF-009](ADR-SF-009%20-%20Roles%20communicate%20through%20typed%20comments%20and%20short%20reports.md)), chosen by who can fix the problem:
+A developer who finds, before starting the work, a problem that prevents it does not start. It removes what it created, leaves the issue in `ready`, and ends its report with a marker on the first line ([ADR-PIA-009](ADR-PIA-009%20-%20Roles%20communicate%20through%20typed%20comments%20and%20short%20reports.md)), chosen by who can fix the problem:
 
 - **A change to the repository fixes it:** today, an environment that is not healthy. The report starts with `ENVIRONMENT PROBLEM:`, followed by the evidence. The coordinator creates an issue for the failure in `ready`, or uses the one it already created for the same failure, launches a developer on it, and declares in the tracker that the first issue is blocked by the new one. When the fix is merged, the first issue can start again. The developer of the fix is told that the environment is known to be unhealthy, and goes on despite it.
 - **Only the human can fix it:** every other case. The report starts with `DECISION NEEDED:`, followed by the question, and the coordinator brings it to the human.

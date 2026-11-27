@@ -31,12 +31,12 @@ ADRs and points are N:M: a point can gather several ADRs, and an ADR can touch s
 
 ## Recording a new decision
 1. **Number and header.** The number is the last one assigned + 1, on three digits: never reuse a number, never fill a gap. Date: today, in `YYYY-MM-DD`. `Status: Accepted`.
-2. **Create the ADR** `ADR/ADR-SF-NNN - Title.md`. The H1 matches the file name, in sentence case:
+2. **Create the ADR** `ADR/ADR-PIA-NNN - Title.md`. The H1 matches the file name, in sentence case:
    ```
-   # ADR-SF-NNN - Title
+   # ADR-PIA-NNN - Title
    - **Status:** Accepted
    - **Date:** YYYY-MM-DD
-   - **Relations:** none (or "supersedes [ADR-SF-M](ADR-SF-M%20-%20title.md)" / "twin of [ADR-SF-M](...)", only towards existing ADRs)
+   - **Relations:** none (or "supersedes [ADR-PIA-M](ADR-PIA-M%20-%20title.md)" / "twin of [ADR-PIA-M](...)", only towards existing ADRs)
    - **See:** [document](../../path/to/doc.md)
 
    ## Context
@@ -51,7 +51,7 @@ ADRs and points are N:M: a point can gather several ADRs, and an ADR can touch s
 3. **Add the point to the rationale.** Find the thematic section; if none fits, ask the user whether to open a new one. The code is `X-<last+1>` of the section:
    ```
    ### X-N. Title of the point
-   Living rule, one or two sentences. → [ADR-SF-NNN](ADR/ADR-SF-NNN%20-%20title.md)
+   Living rule, one or two sentences. → [ADR-PIA-NNN](ADR/ADR-PIA-NNN%20-%20title.md)
    ```
    The title of the point matches the title of the ADR. The living rule is a summary, the full context stays in the ADR.
 4. **Index.** If the decision answers a typical question, add or update a row in the `## Index` table of the rationale (question → `X-N`).
@@ -60,9 +60,9 @@ ADRs and points are N:M: a point can gather several ADRs, and an ADR can touch s
 ## Supersession
 When a decision replaces one that is still `Accepted`:
 
-1. Create the new ADR as usual. In `Relations` write "supersedes [ADR-SF-M](...)", and in the Context explain why the previous one no longer holds.
-2. In the old ADR change ONLY the status, to `Superseded by [ADR-SF-NNN](...)`. Context, Decision and Consequences stay as they were.
-3. Update the rationale point: the living rule becomes the new one, and the arrow can point to several ADRs to show the layers (`→ ADR-SF-M, ADR-SF-NNN`).
+1. Create the new ADR as usual. In `Relations` write "supersedes [ADR-PIA-M](...)", and in the Context explain why the previous one no longer holds.
+2. In the old ADR change ONLY the status, to `Superseded by [ADR-PIA-NNN](...)`. Context, Decision and Consequences stay as they were.
+3. Update the rationale point: the living rule becomes the new one, and the arrow can point to several ADRs to show the layers (`→ ADR-PIA-M, ADR-PIA-NNN`).
 
 `Rejected` is not `Superseded`: a rejected decision never came into force, and it has no rationale point.
 
@@ -88,7 +88,7 @@ After recording, read the Consequences again and, for each thing touched, either
 ## Non-negotiable rules
 - **ADR numbering is append-only:** a number is never reused, renumbered or used to fill a gap. A deleted ADR leaves a gap.
 - **ADR content is immutable:** after `Accepted`, only the status changes. The only rewrite allowed is the correction in the session, when the user asks for it.
-- **Allowed cosmetic changes:** turning ADR references into links, and renaming an ADR to the `ADR-SF-NNN - Title` format (file name, H1 and the links that cite it).
+- **Allowed cosmetic changes:** turning ADR references into links, and renaming an ADR to the `ADR-PIA-NNN - Title` format (file name, H1 and the links that cite it).
 - **Time rule:** an ADR never cites a later ADR. The relation is written on the newer one; `Superseded by` is added to the old one only when the new one is created.
 - **Rationale headings:** `### X-N.` (letter, hyphen, number, dot, space), numbered by position within the section.
 - **Links:** every ADR or rationale point cited is a relative markdown link, never bare text. Spaces in file names are encoded as `%20`.

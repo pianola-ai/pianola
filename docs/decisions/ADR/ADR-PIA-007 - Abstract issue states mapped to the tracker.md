@@ -1,14 +1,14 @@
-# ADR-SF-007 - Abstract issue states mapped to the tracker
-- **Status:** Superseded by [ADR-SF-018](ADR-SF-018%20-%20The%20role%20that%20finishes%20a%20step%20of%20the%20work%20moves%20the%20issue.md)
+# ADR-PIA-007 - Abstract issue states mapped to the tracker
+- **Status:** Superseded by [ADR-PIA-018](ADR-PIA-018%20-%20The%20role%20that%20finishes%20a%20step%20of%20the%20work%20moves%20the%20issue.md)
 - **Date:** 2026-11-24
 - **Relations:** none
 - **See:** [README](../../../README.md)
 
 ## Context
-The coordinator of [ADR-SF-001](ADR-SF-001%20-%20The%20roles%20of%20the%20factory.md) decides what to do with an issue from where it stands, and the other roles move the issue forward as they finish their part. Every tracker has its own statuses, with its own names and its own number of steps, and the roles must not depend on them, as [ADR-SF-004](ADR-SF-004%20-%20One%20project%20file%20holds%20everything%20that%20changes%20between%20projects.md) requires.
+The coordinator of [ADR-PIA-001](ADR-PIA-001%20-%20The%20roles%20of%20the%20factory.md) decides what to do with an issue from where it stands, and the other roles move the issue forward as they finish their part. Every tracker has its own statuses, with its own names and its own number of steps, and the roles must not depend on them, as [ADR-PIA-004](ADR-PIA-004%20-%20One%20project%20file%20holds%20everything%20that%20changes%20between%20projects.md) requires.
 
 ## Decision
-The roles work with seven abstract states of an issue, each set by a precise role. The states are part of the protocol of [ADR-SF-006](ADR-SF-006%20-%20The%20protocol%20holds%20the%20rules%20shared%20by%20all%20roles.md), because every role reads them and some roles set them:
+The roles work with seven abstract states of an issue, each set by a precise role. The states are part of the protocol of [ADR-PIA-006](ADR-PIA-006%20-%20The%20protocol%20holds%20the%20rules%20shared%20by%20all%20roles.md), because every role reads them and some roles set them:
 
 | State | Meaning | Set by |
 |-------|---------|--------|

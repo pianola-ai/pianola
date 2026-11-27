@@ -1,4 +1,4 @@
 {
-  "name": "issue-workflow",
+  "name": "pianola",
   "description": "Takes the issues of a project from ready to merged, with a coordinator skill and a developer and a reviewer agent working in separate contexts"
 }

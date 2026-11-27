@@ -1,4 +1,4 @@
-# issue-workflow
+# Pianola
 
 A Claude Code plugin that takes the issues of a project from "ready" to "merged". Three parts do the work, each in its own context: a coordinator, a developer and a reviewer.
 
@@ -17,7 +17,7 @@ The plugin lives in the `plugin/` folder, which is all that is distributed to wh
 
 ## How a project configures it
 
-Everything that changes from project to project is in two files, in the folder `.software-factory/` at the root of the project:
+Everything that changes from project to project is in two files, in the folder `.pianola/` at the root of the project:
 
 - `config.yaml` holds values and commands, such as how to read an issue, how a workspace is created, the names of the states and the model of each agent. Every key is described in `protocol/config.schema.json`.
 - `rules.md` holds the project's rules in words, in sections: "All agents", "Coordinator", "Developer", "Reviewer" and "Risk".
@@ -40,24 +40,24 @@ claude plugin marketplace add <path-to-this-repository>
 ```
 
 ```powershell
-claude plugin install issue-workflow@software-factory --scope user
+claude plugin install pianola@pianola --scope user
 ```
 
 From GitHub, in a Claude Code session:
 
 ```
-/plugin marketplace add sakamura-ai/software-factory
-/plugin install issue-workflow@software-factory
+/plugin marketplace add sakamura-ai/pianola
+/plugin install pianola@pianola
 ```
 
 To pick up a new commit, update the marketplace and the plugin, then open a new session:
 
 ```powershell
-claude plugin marketplace update software-factory
+claude plugin marketplace update pianola
 ```
 
 ```powershell
-claude plugin update issue-workflow@software-factory
+claude plugin update pianola@pianola
 ```
 
 ## Set up a project
@@ -65,23 +65,23 @@ claude plugin update issue-workflow@software-factory
 In the project, run:
 
 ```
-/issue-workflow:setup
+/pianola:setup
 ```
 
 The setup asks before every change, and writes nothing until you approve the two files. It does not commit them, and it does not create anything on the tracker or on the git host: it tells you what to create, such as missing workflow states or the remote repository.
 
-To set up a project by hand instead, copy `plugin/examples/config.yaml` and `plugin/examples/rules.md` into `.software-factory/`, keep the keys you need and change their values. `protocol/project-file.md` explains the two files. With `uv`, validate the config file:
+To set up a project by hand instead, copy `plugin/examples/config.yaml` and `plugin/examples/rules.md` into `.pianola/`, keep the keys you need and change their values. `protocol/project-file.md` explains the two files. With `uv`, validate the config file:
 
 ```
-uv run <plugin folder>/scripts/validate-config.py .software-factory/config.yaml
+uv run <plugin folder>/scripts/validate-config.py .pianola/config.yaml
 ```
 
 ## Use
 
-In a project that has its `.software-factory/config.yaml` and `.software-factory/rules.md` (see "Set up a project"):
+In a project that has its `.pianola/config.yaml` and `.pianola/rules.md` (see "Set up a project"):
 
 ```
-/issue-workflow:coordinate
+/pianola:coordinate
 ```
 
-Pass issue references to work only on those: `/issue-workflow:coordinate XXX-24 XXX-25`. If you only ask which issue is next, the coordinator answers and asks whether to start.
+Pass issue references to work only on those: `/pianola:coordinate XXX-24 XXX-25`. If you only ask which issue is next, the coordinator answers and asks whether to start.

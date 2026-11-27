@@ -1,11 +1,11 @@
-# ADR-SF-018 - The role that finishes a step of the work moves the issue
+# ADR-PIA-018 - The role that finishes a step of the work moves the issue
 - **Status:** Accepted
 - **Date:** 2026-11-25
-- **Relations:** supersedes [ADR-SF-007](ADR-SF-007%20-%20Abstract%20issue%20states%20mapped%20to%20the%20tracker.md)
+- **Relations:** supersedes [ADR-PIA-007](ADR-PIA-007%20-%20Abstract%20issue%20states%20mapped%20to%20the%20tracker.md)
 - **See:** [README](../../../README.md)
 
 ## Context
-[ADR-SF-007](ADR-SF-007%20-%20Abstract%20issue%20states%20mapped%20to%20the%20tracker.md) gives the issue seven abstract states, each set by a precise role, and has the coordinator set `in_progress` when it launches the developer. A developer can stop before starting the work, for example with `DECISION NEEDED:` ([ADR-SF-014](ADR-SF-014%20-%20A%20problem%20that%20prevents%20the%20work%20from%20starting%20goes%20to%20whoever%20can%20fix%20it.md)): the issue then stays `in_progress` while nobody works on it. During the fixes after a review the issue stays `changes_requested`, so the state does not tell whether a developer is working on them. A pull request in `human_review` can leave that state only by being merged: nothing says where it goes when the human's test finds a problem.
+[ADR-PIA-007](ADR-PIA-007%20-%20Abstract%20issue%20states%20mapped%20to%20the%20tracker.md) gives the issue seven abstract states, each set by a precise role, and has the coordinator set `in_progress` when it launches the developer. A developer can stop before starting the work, for example with `DECISION NEEDED:` ([ADR-PIA-014](ADR-PIA-014%20-%20A%20problem%20that%20prevents%20the%20work%20from%20starting%20goes%20to%20whoever%20can%20fix%20it.md)): the issue then stays `in_progress` while nobody works on it. During the fixes after a review the issue stays `changes_requested`, so the state does not tell whether a developer is working on them. A pull request in `human_review` can leave that state only by being merged: nothing says where it goes when the human's test finds a problem.
 
 ## Decision
 The roles work with the same seven abstract states, mapped by each project to the statuses of its tracker with the keys `workflow.status.<state>` of the project file, each to a status of its own. An issue is moved by the role that finishes a step of the work, at the moment it finishes it:
@@ -23,7 +23,7 @@ The roles work with the same seven abstract states, mapped by each project to th
 | `human_review` → `ready_to_merge` | the human | when its test passes |
 | `ready_to_merge` → `done` | the coordinator | after it has merged the pull request |
 
-When the human asks the coordinator to make a transition, the transition is still the human's. No other transition is allowed. `ready_to_merge` always means that the pull request is approved and can be merged. The states are part of the protocol of [ADR-SF-006](ADR-SF-006%20-%20The%20protocol%20holds%20the%20rules%20shared%20by%20all%20roles.md).
+When the human asks the coordinator to make a transition, the transition is still the human's. No other transition is allowed. `ready_to_merge` always means that the pull request is approved and can be merged. The states are part of the protocol of [ADR-PIA-006](ADR-PIA-006%20-%20The%20protocol%20holds%20the%20rules%20shared%20by%20all%20roles.md).
 
 ## Consequences
 - An issue in `in_progress` has a developer that has started the work. A developer that stops after starting still leaves it there with nobody working on it: accepted for now.

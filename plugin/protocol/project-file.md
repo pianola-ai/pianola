@@ -1,11 +1,11 @@
 # The project files
 
-Every agent starts by reading the two project files, in the folder `.software-factory/` at the project root. They hold what changes from project to project.
+Every agent starts by reading the two project files, in the folder `.pianola/` at the project root. They hold what changes from project to project.
 
 ## Content
 
-- **The config file**, `.software-factory/config.yaml`, holds values and commands. They are referred to by key, in the form `section.key`, for example `tracker.add_comment`: in the file, `tracker` is a mapping and `add_comment` one of its keys. A key can sit deeper, for example `workspace.build.create`, where `build` is a mapping inside `workspace`. Every key, with its meaning, is described in `<plugin folder>/protocol/config.schema.json`.
-- **The rules file**, `.software-factory/rules.md`, holds the project's rules in words, in sections: "All agents", one for each role ("Coordinator", "Developer", "Reviewer") and "Risk". An agent reads "All agents" and the section of its role.
+- **The config file**, `.pianola/config.yaml`, holds values and commands. They are referred to by key, in the form `section.key`, for example `tracker.add_comment`: in the file, `tracker` is a mapping and `add_comment` one of its keys. A key can sit deeper, for example `workspace.build.create`, where `build` is a mapping inside `workspace`. Every key, with its meaning, is described in `<plugin folder>/protocol/config.schema.json`.
+- **The rules file**, `.pianola/rules.md`, holds the project's rules in words, in sections: "All agents", one for each role ("Coordinator", "Developer", "Reviewer") and "Risk". An agent reads "All agents" and the section of its role.
 
 An example of each file, with every key of the schema, is in `<plugin folder>/examples/config.yaml` and `<plugin folder>/examples/rules.md`.
 
@@ -21,7 +21,7 @@ Read both profiles. If one of the two project files is missing, or a key you nee
 
 ## Validation
 
-The config file can be validated against the schema with `uv run <plugin folder>/scripts/validate-config.py .software-factory/config.yaml`. It needs `uv`; without it, the config file is not validated. The coordinator runs it when it starts.
+The config file can be validated against the schema with `uv run <plugin folder>/scripts/validate-config.py .pianola/config.yaml`. It needs `uv`; without it, the config file is not validated. The coordinator runs it when it starts.
 
 ## Placeholders
 

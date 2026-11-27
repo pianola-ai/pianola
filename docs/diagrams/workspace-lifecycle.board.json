@@ -219,7 +219,7 @@
     },
     "e19": {
       "size": "small",
-      "text": "Reviewer: each workspace is created detached from the pushed branch and removed when the review or the re-check ends. Developer: if the environment is unhealthy before in_progress, it removes what it created and the issue stays in ready. The coordinator checks after the merge that nothing of the issue remains. Sources: ADR-SF-011, ADR-SF-012, agents/developer.md, agents/reviewer.md, skills/coordinate/SKILL.md.",
+      "text": "Reviewer: each workspace is created detached from the pushed branch and removed when the review or the re-check ends. Developer: if the environment is unhealthy before in_progress, it removes what it created and the issue stays in ready. The coordinator checks after the merge that nothing of the issue remains. Sources: ADR-PIA-011, ADR-PIA-012, agents/developer.md, agents/reviewer.md, skills/coordinate/SKILL.md.",
       "type": "text",
       "wrap": 1540,
       "x": 0,

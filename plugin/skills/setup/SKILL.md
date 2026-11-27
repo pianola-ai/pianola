@@ -1,9 +1,9 @@
 ---
 name: setup
-description: Sets up a project to work with the software factory. Looks at the folder, works out which tracker and git host the project uses, checks the tools they need, and writes the project files .software-factory/config.yaml and .software-factory/rules.md with the human. Use it when the human asks to set up, initialize or configure the software factory in a project, for example "Software Factory Setup".
+description: Sets up a project to work with Pianola. Looks at the folder, works out which tracker and git host the project uses, checks the tools they need, and writes the project files .pianola/config.yaml and .pianola/rules.md with the human. Use it when the human asks to set up, initialize or configure Pianola in a project, for example "Pianola Setup".
 ---
 
-# Set up a project for the software factory
+# Set up a project for Pianola
 
 You guide the human through setting up the project in the current folder, so that the other roles of the factory can work on it. Talk with the human in the human's language. You talk with the human before changing anything: until the human has agreed on what to write, you only read. A step that changes the folder, such as `git init`, waits for as long as it can be put off.
 
@@ -34,12 +34,12 @@ Find the plugin folder: it is the folder that contains the `skills` folder where
 Look at the current folder without changing anything, and note:
 1. Whether it is a git repository, with `git rev-parse --is-inside-work-tree`. Outside a repository the command fails: that only means the folder is not a repository, not an error to report. If it is a repository, note its remotes, with `git remote -v`. If `git rev-parse --show-prefix` prints a path, the current folder is a subfolder of the repository, and the project is the whole repository: find its root with `git rev-parse --show-toplevel`, tell the human at once that the setup works there, and do the rest of the survey at the root.
 2. Whether it is empty or holds files. List hidden files too: empty means it has no files other than hidden system files such as `.DS_Store`. A hidden file of the project, such as `.gitignore` or `.env`, makes the folder not empty. The `.git` folder does not: a repository just created, with nothing else in it, is empty.
-3. Whether `.software-factory/` exists, and which of `config.yaml` and `rules.md` it holds.
+3. Whether `.pianola/` exists, and which of `config.yaml` and `rules.md` it holds.
 4. What kind of project it is, at a glance, from the names of the files at the root of the folder only, without going into its subfolders and without reading the files: reading what they say is the discovery's work. Note the main languages, from the files at the root and their extensions; whether it uses containers, such as `Dockerfile`, `docker-compose.yml` or `compose.yaml`; which documents describe it, such as `README.md`, `AGENTS.md` and `CLAUDE.md`. In an empty folder there is nothing to note here.
 
 An empty folder and a folder that is not a git repository are both fine: note it and go on. Do not run `git init` here.
 
-If `.software-factory/` exists, the project already has a setup, at least in part: go to "Setting up a project again" at the end of this skill before going on.
+If `.pianola/` exists, the project already has a setup, at least in part: go to "Setting up a project again" at the end of this skill before going on.
 
 Otherwise do not show the notes to the human yet: they are shown together with the discovery, in the choice of the systems.
 
@@ -145,10 +145,10 @@ When every group is confirmed:
 3. **Preview:** show the two files in full. The human approves them or asks for changes.
 4. **Validation:** if `uv` is available, write `config.yaml` to a temporary file, validate it as `project-file.md` says, and fix it before writing the real one.
 5. **`git init`:** if the folder is not a git repository, ask the human for the permission to run `git init` now, because the factory works with git worktrees, with the branch confirmed for `workspace.common.branch.base` as its first branch (`git init -b <branch>`). If the repository has no remote, say that it must be created on the git host before the work on the issues starts; do not create it.
-6. **Writing:** write `.software-factory/config.yaml` and `.software-factory/rules.md`. Do not commit them: tell the human to commit them.
+6. **Writing:** write `.pianola/config.yaml` and `.pianola/rules.md`. Do not commit them: tell the human to commit them.
 
 ## Setting up a project again
-When the survey finds `.software-factory/`, finish the survey, then show the human what the existing setup holds, in the welcome: which of `config.yaml` and `rules.md` exist, and which one is missing. Then ask what to do:
+When the survey finds `.pianola/`, finish the survey, then show the human what the existing setup holds, in the welcome: which of `config.yaml` and `rules.md` exist, and which one is missing. Then ask what to do:
 - **Review:** go through every phase again, as in a new setup, with one difference in the configuration: the value proposed for each key is the one already written in the file, not the one worked out by the discovery, and the human confirms or corrects it group by group. In the choice of the systems, the kinds already written are the recommended options. When a corrected value is part of other values, such as the key of the project in the branch pattern and in the workspace folders, propose those values updated too, and show them. A missing file is created as in a new setup: its groups start with no written values.
 - **Leave:** stop without changing anything.
 

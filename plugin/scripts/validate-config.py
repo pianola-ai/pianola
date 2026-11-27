@@ -2,11 +2,11 @@
 # requires-python = ">=3.9"
 # dependencies = ["pyyaml>=6", "jsonschema>=4.18"]
 # ///
-"""Validate a Software Factory config file against protocol/config.schema.json.
+"""Validate a Pianola config file against protocol/config.schema.json.
 
 Run it with uv, which brings its own Python and dependencies:
 
-    uv run <plugin folder>/scripts/validate-config.py .software-factory/config.yaml
+    uv run <plugin folder>/scripts/validate-config.py .pianola/config.yaml
 
 Exits with 0 when the file is valid, 1 when it is not, 2 when it cannot be read.
 """

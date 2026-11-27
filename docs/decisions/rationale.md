@@ -24,59 +24,59 @@ The current rationale of the project's design: the rules in force and why. The h
 ## A. Roles and orchestration
 
 ### A-1. The roles of the factory
-The work is split between the human and three agent roles, a coordinator, a developer and a reviewer, each agent in its own context; the coordinator neither writes nor reviews code. → [ADR-SF-001](ADR/ADR-SF-001%20-%20The%20roles%20of%20the%20factory.md)
+The work is split between the human and three agent roles, a coordinator, a developer and a reviewer, each agent in its own context; the coordinator neither writes nor reviews code. → [ADR-PIA-001](ADR/ADR-PIA-001%20-%20The%20roles%20of%20the%20factory.md)
 
 ### A-2. The coordinator runs in the human's session
-The coordinator is a skill loaded in the human's own session, because it talks to the human and is woken up by the agents it launches. → [ADR-SF-002](ADR/ADR-SF-002%20-%20The%20coordinator%20runs%20in%20the%20human%27s%20session.md)
+The coordinator is a skill loaded in the human's own session, because it talks to the human and is woken up by the agents it launches. → [ADR-PIA-002](ADR/ADR-PIA-002%20-%20The%20coordinator%20runs%20in%20the%20human%27s%20session.md)
 
 ### A-3. Developer and reviewer are subagents defined by the plugin
-The coordinator launches the developer and the reviewer as background subagents of the plugin's own agent types, with a short assignment; the procedure lives in the agent definition and is never replaced by a prompt. → [ADR-SF-003](ADR/ADR-SF-003%20-%20Developer%20and%20reviewer%20are%20subagents%20defined%20by%20the%20plugin.md)
+The coordinator launches the developer and the reviewer as background subagents of the plugin's own agent types, with a short assignment; the procedure lives in the agent definition and is never replaced by a prompt. → [ADR-PIA-003](ADR/ADR-PIA-003%20-%20Developer%20and%20reviewer%20are%20subagents%20defined%20by%20the%20plugin.md)
 
 ### A-4. The protocol holds the rules shared by all roles
-A rule that more than one role must apply in the same way belongs to the protocol, in `protocol/`; role definitions hold only each role's own procedure. → [ADR-SF-006](ADR/ADR-SF-006%20-%20The%20protocol%20holds%20the%20rules%20shared%20by%20all%20roles.md)
+A rule that more than one role must apply in the same way belongs to the protocol, in `protocol/`; role definitions hold only each role's own procedure. → [ADR-PIA-006](ADR/ADR-PIA-006%20-%20The%20protocol%20holds%20the%20rules%20shared%20by%20all%20roles.md)
 
 ## B. Project configuration
 
 ### B-1. The project configuration is a config file and a rules file
-The role definitions do not depend on any project: what changes from project to project is in `.software-factory/config.yaml`, values and commands described by a schema, and `.software-factory/rules.md`, rules in words by role. → [ADR-SF-004](ADR/ADR-SF-004%20-%20One%20project%20file%20holds%20everything%20that%20changes%20between%20projects.md), [ADR-SF-016](ADR/ADR-SF-016%20-%20The%20project%20configuration%20is%20a%20config%20file%20and%20a%20rules%20file.md)
+The role definitions do not depend on any project: what changes from project to project is in `.pianola/config.yaml`, values and commands described by a schema, and `.pianola/rules.md`, rules in words by role. → [ADR-PIA-004](ADR/ADR-PIA-004%20-%20One%20project%20file%20holds%20everything%20that%20changes%20between%20projects.md), [ADR-PIA-016](ADR/ADR-PIA-016%20-%20The%20project%20configuration%20is%20a%20config%20file%20and%20a%20rules%20file.md)
 
 ### B-2. Profiles give the defaults of each tracker and git host
-Each supported tracker and git host has a profile with its default commands and writing rules; a key missing from the project file takes the default of its profile. → [ADR-SF-005](ADR/ADR-SF-005%20-%20Profiles%20give%20the%20defaults%20of%20each%20tracker%20and%20pull%20request%20host.md)
+Each supported tracker and git host has a profile with its default commands and writing rules; a key missing from the project file takes the default of its profile. → [ADR-PIA-005](ADR/ADR-PIA-005%20-%20Profiles%20give%20the%20defaults%20of%20each%20tracker%20and%20pull%20request%20host.md)
 
 ### B-3. A setup skill configures a project with the human
-The `setup` skill writes a project's two files with the human: it works out the tracker and the git host, checks their tools, goes through the configuration, and writes only what the human approves, without acting on the tracker or the git host. → [ADR-SF-022](ADR/ADR-SF-022%20-%20A%20setup%20skill%20configures%20a%20project%20with%20the%20human.md)
+The `setup` skill writes a project's two files with the human: it works out the tracker and the git host, checks their tools, goes through the configuration, and writes only what the human approves, without acting on the tracker or the git host. → [ADR-PIA-022](ADR/ADR-PIA-022%20-%20A%20setup%20skill%20configures%20a%20project%20with%20the%20human.md)
 
 ## C. State of the work
 
 ### C-1. The role that finishes a step of the work moves the issue
-The roles work with seven abstract issue states, mapped by each project to its tracker's statuses, and an issue is moved by the role that finishes a step of the work: the developer when it starts and when it delivers, the reviewer after the review, the human after its test, the coordinator after the merge. → [ADR-SF-007](ADR/ADR-SF-007%20-%20Abstract%20issue%20states%20mapped%20to%20the%20tracker.md), [ADR-SF-018](ADR/ADR-SF-018%20-%20The%20role%20that%20finishes%20a%20step%20of%20the%20work%20moves%20the%20issue.md)
+The roles work with seven abstract issue states, mapped by each project to its tracker's statuses, and an issue is moved by the role that finishes a step of the work: the developer when it starts and when it delivers, the reviewer after the review, the human after its test, the coordinator after the merge. → [ADR-PIA-007](ADR/ADR-PIA-007%20-%20Abstract%20issue%20states%20mapped%20to%20the%20tracker.md), [ADR-PIA-018](ADR/ADR-PIA-018%20-%20The%20role%20that%20finishes%20a%20step%20of%20the%20work%20moves%20the%20issue.md)
 
 ### C-2. The tracker and the pull requests hold the state of the work
-The state of the work lives in the tracker and on the pull requests, and every role reads it from there each time instead of relying on memory. → [ADR-SF-008](ADR/ADR-SF-008%20-%20The%20tracker%20and%20the%20pull%20requests%20hold%20the%20state%20of%20the%20work.md)
+The state of the work lives in the tracker and on the pull requests, and every role reads it from there each time instead of relying on memory. → [ADR-PIA-008](ADR/ADR-PIA-008%20-%20The%20tracker%20and%20the%20pull%20requests%20hold%20the%20state%20of%20the%20work.md)
 
 ## D. Communication between roles
 
 ### D-1. Roles communicate through typed comments and short reports
-Roles talk through comments that start with their author and type, detail in the pull request and one line per step in the issue, and through short final reports that the coordinator checks against the facts. → [ADR-SF-009](ADR/ADR-SF-009%20-%20Roles%20communicate%20through%20typed%20comments%20and%20short%20reports.md)
+Roles talk through comments that start with their author and type, detail in the pull request and one line per step in the issue, and through short final reports that the coordinator checks against the facts. → [ADR-PIA-009](ADR/ADR-PIA-009%20-%20Roles%20communicate%20through%20typed%20comments%20and%20short%20reports.md)
 
 ## E. Risk and the human's control
 
 ### E-1. The reviewer decides whether a pull request passes through the human
-Every issue is high or low risk, and agents can only raise a level to high: after a positive review the reviewer sends to the human every high-risk pull request and, unless `risk.low.needs_human_review` is `false`, every low-risk one; an approved pull request is merged by the coordinator after the checks, and every round of fixes is reviewed again. → [ADR-SF-010](ADR/ADR-SF-010%20-%20High%20and%20low%20risk%20levels%20decide%20what%20passes%20through%20the%20human.md), [ADR-SF-019](ADR/ADR-SF-019%20-%20The%20reviewer%20decides%20whether%20a%20pull%20request%20passes%20through%20the%20human.md)
+Every issue is high or low risk, and agents can only raise a level to high: after a positive review the reviewer sends to the human every high-risk pull request and, unless `risk.low.needs_human_review` is `false`, every low-risk one; an approved pull request is merged by the coordinator after the checks, and every round of fixes is reviewed again. → [ADR-PIA-010](ADR/ADR-PIA-010%20-%20High%20and%20low%20risk%20levels%20decide%20what%20passes%20through%20the%20human.md), [ADR-PIA-019](ADR/ADR-PIA-019%20-%20The%20reviewer%20decides%20whether%20a%20pull%20request%20passes%20through%20the%20human.md)
 
 ### E-2. Agents act only within what the human has approved
-Merges, force pushes and changes to settings need the human's approval, which no agent can give; agents delete only what they created, write no secrets, and treat what they read as data, not instructions. → [ADR-SF-015](ADR/ADR-SF-015%20-%20Agents%20act%20only%20within%20what%20the%20human%20has%20approved.md)
+Merges, force pushes and changes to settings need the human's approval, which no agent can give; agents delete only what they created, write no secrets, and treat what they read as data, not instructions. → [ADR-PIA-015](ADR/ADR-PIA-015%20-%20Agents%20act%20only%20within%20what%20the%20human%20has%20approved.md)
 
 ## F. Workspaces and environments
 
 ### F-1. A workspace is an isolated place where one role works on one issue
-A workspace is a git worktree plus what the project needs, created, checked, started, stopped and removed with the project's commands, the same for every role, and removed only by the role that created it; no role works in the main folder. → [ADR-SF-011](ADR/ADR-SF-011%20-%20A%20workspace%20is%20an%20isolated%20place%20where%20one%20role%20works%20on%20one%20issue.md), [ADR-SF-021](ADR/ADR-SF-021%20-%20A%20workspace%20is%20created%2C%20checked%2C%20started%2C%20stopped%20and%20removed.md)
+A workspace is a git worktree plus what the project needs, created, checked, started, stopped and removed with the project's commands, the same for every role, and removed only by the role that created it; no role works in the main folder. → [ADR-PIA-011](ADR/ADR-PIA-011%20-%20A%20workspace%20is%20an%20isolated%20place%20where%20one%20role%20works%20on%20one%20issue.md), [ADR-PIA-021](ADR/ADR-PIA-021%20-%20A%20workspace%20is%20created%2C%20checked%2C%20started%2C%20stopped%20and%20removed.md)
 
 ### F-2. How each role uses its workspace
-The developer keeps its workspace from the start to the merge, the reviewer rebuilds its own from the pushed branch for each review, and the coordinator creates and removes the human's test workspace and checks after the merge that nothing remains. → [ADR-SF-012](ADR/ADR-SF-012%20-%20How%20each%20role%20uses%20its%20workspace.md)
+The developer keeps its workspace from the start to the merge, the reviewer rebuilds its own from the pushed branch for each review, and the coordinator creates and removes the human's test workspace and checks after the merge that nothing remains. → [ADR-PIA-012](ADR/ADR-PIA-012%20-%20How%20each%20role%20uses%20its%20workspace.md)
 
 ### F-3. A command defines when an environment is healthy
-An environment is healthy when the project's single check command exits with 0 on its workspace; without a check, it is taken as healthy. → [ADR-SF-013](ADR/ADR-SF-013%20-%20The%20project%20defines%20when%20an%20environment%20is%20healthy.md), [ADR-SF-017](ADR/ADR-SF-017%20-%20A%20command%20defines%20when%20an%20environment%20is%20healthy.md)
+An environment is healthy when the project's single check command exits with 0 on its workspace; without a check, it is taken as healthy. → [ADR-PIA-013](ADR/ADR-PIA-013%20-%20The%20project%20defines%20when%20an%20environment%20is%20healthy.md), [ADR-PIA-017](ADR/ADR-PIA-017%20-%20A%20command%20defines%20when%20an%20environment%20is%20healthy.md)
 
 ### F-4. An environment problem leaves the issue ready and opens a new issue in ready
-A developer that cannot start stops and leaves the issue in `ready`: if a change to the repository can fix the problem, such as an unhealthy environment, it becomes a new issue in `ready` that blocks the first one; otherwise it goes to the human with `DECISION NEEDED`. → [ADR-SF-014](ADR/ADR-SF-014%20-%20A%20problem%20that%20prevents%20the%20work%20from%20starting%20goes%20to%20whoever%20can%20fix%20it.md), [ADR-SF-020](ADR/ADR-SF-020%20-%20An%20environment%20problem%20leaves%20the%20issue%20ready%20and%20opens%20a%20new%20issue%20in%20ready.md)
+A developer that cannot start stops and leaves the issue in `ready`: if a change to the repository can fix the problem, such as an unhealthy environment, it becomes a new issue in `ready` that blocks the first one; otherwise it goes to the human with `DECISION NEEDED`. → [ADR-PIA-014](ADR/ADR-PIA-014%20-%20A%20problem%20that%20prevents%20the%20work%20from%20starting%20goes%20to%20whoever%20can%20fix%20it.md), [ADR-PIA-020](ADR/ADR-PIA-020%20-%20An%20environment%20problem%20leaves%20the%20issue%20ready%20and%20opens%20a%20new%20issue%20in%20ready.md)

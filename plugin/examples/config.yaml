@@ -1,4 +1,4 @@
-# Example of .software-factory/config.yaml with every key of protocol/config.schema.json.
+# Example of .pianola/config.yaml with every key of protocol/config.schema.json.
 # The values come from a real project that uses Jira and GitHub, with its names replaced by
 # the project key XXX. A project copies the keys it needs: only tracker.kind,
 # git_host.kind, risk.low.label, risk.high.label and workflow.status are required. The meaning of each key

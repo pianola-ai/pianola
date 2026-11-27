@@ -1,8 +1,8 @@
 # Agents
 ## Tracker of this repository
-The issues of this repository live on Jira, on the site https://sakamura.atlassian.net/, in the project Software Factory, with key `SF`: an issue such as `SF-10` is a Jira issue of that project. A Confluence space with the same name lives on the same site.
+The issues of this repository live on Jira, on the site https://sakamura.atlassian.net/, in the project Pianola, with key `PIA`: an issue such as `PIA-10` is a Jira issue of that project. A Confluence space with the same name lives on the same site.
 
-When the user asks to work on an issue of this repository, do not use the `issue-workflow` plugin: this repository is the software factory itself, and the plugin is what it builds. Read the issue from Jira and work on it in this session.
+When the user asks to work on an issue of this repository, do not use the `pianola` plugin: this repository is Pianola itself, and the plugin is what it builds. Read the issue from Jira and work on it in this session.
 
 ## Checks before a release
 The folder `checks/` holds the checks that make sure the plugin is consistent before it is released. They are not part of the plugin, so they stay outside `plugin/`. Each `.py` file of the folder is a check that passes when it exits with 0, and `checks/run-all.py` runs them all:

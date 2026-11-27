@@ -1,11 +1,11 @@
-# ADR-SF-011 - A workspace is an isolated place where one role works on one issue
-- **Status:** Superseded by [ADR-SF-021](ADR-SF-021%20-%20A%20workspace%20is%20created%2C%20checked%2C%20started%2C%20stopped%20and%20removed.md)
+# ADR-PIA-011 - A workspace is an isolated place where one role works on one issue
+- **Status:** Superseded by [ADR-PIA-021](ADR-PIA-021%20-%20A%20workspace%20is%20created%2C%20checked%2C%20started%2C%20stopped%20and%20removed.md)
 - **Date:** 2026-11-24
 - **Relations:** none
 - **See:** [README](../../../README.md)
 
 ## Context
-Several developers and reviewers work at the same time on the same repository ([ADR-SF-003](ADR-SF-003%20-%20Developer%20and%20reviewer%20are%20subagents%20defined%20by%20the%20plugin.md)). If they shared a folder, a branch or a running environment, each would see and break the work of the others. What a role needs to work on an issue also changes from project to project: some projects need only the code, others a running environment with its own services.
+Several developers and reviewers work at the same time on the same repository ([ADR-PIA-003](ADR-PIA-003%20-%20Developer%20and%20reviewer%20are%20subagents%20defined%20by%20the%20plugin.md)). If they shared a folder, a branch or a running environment, each would see and break the work of the others. What a role needs to work on an issue also changes from project to project: some projects need only the code, others a running environment with its own services.
 
 ## Decision
 A workspace is the place where one role works on one issue, isolated from every other workspace and from the main folder of the repository, where no role works.

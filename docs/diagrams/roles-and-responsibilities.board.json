@@ -106,7 +106,7 @@
     },
     "e4": {
       "size": "small",
-      "text": "Sources: ADR-SF-001, protocol/states.md, protocol/safety.md, agents/developer.md, agents/reviewer.md, skills/coordinate/SKILL.md.",
+      "text": "Sources: ADR-PIA-001, protocol/states.md, protocol/safety.md, agents/developer.md, agents/reviewer.md, skills/coordinate/SKILL.md.",
       "type": "text",
       "wrap": 1370,
       "x": 0,

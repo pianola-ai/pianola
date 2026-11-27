@@ -37,7 +37,7 @@ Titles and subtitles follow the register of technical documentation. The title n
 ### Roles and responsibilities
 - **Shows:** a table with one column per role: implementation, what it does, what it must not do, the transitions it makes.
 - **Leaves out:** the order of the work.
-- **Sources:** ADR-SF-001, `protocol/states.md`, `protocol/safety.md`, the agent definitions, `skills/coordinate/SKILL.md`.
+- **Sources:** ADR-PIA-001, `protocol/states.md`, `protocol/safety.md`, the agent definitions, `skills/coordinate/SKILL.md`.
 
 ### Activation graph
 - **Shows:** the entities that run something (the human's session, the skills, the subagents, the plugin's scripts), the arrows "launches, loads or runs" with the assignment or condition of each, and the final reports that wake the coordinator up.
@@ -52,7 +52,7 @@ Titles and subtitles follow the register of technical documentation. The title n
 ### Issue lifecycle
 - **Shows:** the states of an issue, the allowed transitions, the role that makes each one and the event that triggers it.
 - **Leaves out:** the conditions that choose one transition over another, the distinction between normal and exceptional paths, the activities inside a state.
-- **Sources:** `protocol/states.md`, ADR-SF-018.
+- **Sources:** `protocol/states.md`, ADR-PIA-018.
 
 ### Issue sequence
 - **Shows:** the messages between human, coordinator, developer, reviewer, tracker and git host for one issue: assignments, final reports, writes on the systems. The main path has one review round and one human test; each alternative path is a short scenario below it.
@@ -62,7 +62,7 @@ Titles and subtitles follow the register of technical documentation. The title n
 ### Workspace lifecycle
 - **Shows:** one lane per role and one column per state of the main path; a bar covers the states in which each workspace exists.
 - **Leaves out:** the commands that create and remove them.
-- **Sources:** ADR-SF-011, ADR-SF-012, the agent definitions, `skills/coordinate/SKILL.md`.
+- **Sources:** ADR-PIA-011, ADR-PIA-012, the agent definitions, `skills/coordinate/SKILL.md`.
 
 ### Human control points
 - **Shows:** a table of the points where the work waits for the human, grouped by kind (approval, missing input, stuck work, notice), with who raises each and what the human does.
@@ -72,7 +72,7 @@ Titles and subtitles follow the register of technical documentation. The title n
 ### Handling obstacles
 - **Shows:** the decision tree when a developer cannot start the work, split by who can fix the problem.
 - **Leaves out:** problems found after the work has started, named in a note.
-- **Sources:** ADR-SF-020, `agents/developer.md`, `skills/coordinate/SKILL.md`.
+- **Sources:** ADR-PIA-020, `agents/developer.md`, `skills/coordinate/SKILL.md`.
 
 ### Communication matrix
 - **Shows:** a table with one row per typed comment: author, where it is written, content.
