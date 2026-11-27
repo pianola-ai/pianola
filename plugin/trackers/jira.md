@@ -4,13 +4,13 @@ Default commands, used when the config file does not set the key:
 
 | Key | Default |
 |-----|---------|
-| `tracker.read_issue` | `acli jira workitem view {key} --fields "summary,status,labels,parent,issuelinks,description" --json` |
-| `tracker.list_comments` | `acli jira workitem comment list --key {key} --json` |
-| `tracker.add_comment` | `acli jira workitem comment create --key {key} --body-file {file}` |
-| `tracker.transition` | `acli jira workitem transition --key {key} --status "{status}" --yes` |
-| `tracker.replace_label` | `acli jira workitem edit --key {key} --remove-labels "{from}" --labels "{to}" --yes` (verified on 2026-11-23 on a test issue: `--labels` adds to the existing labels, it does not replace them) |
-| `tracker.add_dependency` | `acli jira workitem link create --out {blocker} --in {blocked} --type Blocks --yes` (verified on 2026-11-23: `--out` is the issue that blocks, `--in` the one that is blocked) |
-| `tracker.blocked_by` | issue links of type "is blocked by" that point to an issue not in the Done status |
+| `tracker.issue.read` | `acli jira workitem view {key} --fields "summary,status,labels,parent,issuelinks,description" --json` |
+| `tracker.issue.transition` | `acli jira workitem transition --key {key} --status "{status}" --yes` |
+| `tracker.issue.add_dependency` | `acli jira workitem link create --out {blocker} --in {blocked} --type Blocks --yes` (verified on 2026-11-23: `--out` is the issue that blocks, `--in` the one that is blocked) |
+| `tracker.issue.list.blocked_by` | `acli jira workitem search --jql 'issue in linkedIssues({key}, "is blocked by") AND statusCategory != Done' --fields "key,status,summary" --json` (verified on 2026-11-27: `"is blocked by"` returns the issues that block `{key}`, and the output is `[]` when they are all done) |
+| `tracker.issue_comment.create` | `acli jira workitem comment create --key {key} --body-file {file}` |
+| `tracker.issue_comment.list.all` | `acli jira workitem comment list --key {key} --json` |
+| `tracker.issue_label.replace` | `acli jira workitem edit --key {key} --remove-labels "{from}" --labels "{to}" --yes` (verified on 2026-11-23 on a test issue: `--labels` adds to the existing labels, it does not replace them) |
 
 ## Requirements
 
@@ -43,7 +43,7 @@ Used by the setup skill. `<project key>` is the key of the project in Jira, for 
 |------|------------------|
 | Statuses in recent use, as candidates for `workflow.status` | `acli jira workitem search --jql "project = <project key> ORDER BY updated DESC" --fields "status" --limit 200 --json`, then the distinct values of `fields.status.name` (verified on 2026-11-26: it returns only the statuses of the issues read) |
 | Access to the project | `acli jira project view --key <project key> --json` (verified on 2026-11-26) |
-| `tracker.issue_url` | `<site>/browse/{key}`, for example `https://example.atlassian.net/browse/{key}` |
-| `tracker.list_ready`, proposed | `acli jira workitem search --jql "project = <project key> AND status = \"<status of ready>\" ORDER BY rank" --fields "key,summary,labels" --json` (verified on 2026-11-26) |
-| `tracker.create_issue`, proposed | `acli jira workitem create --project <project key> --type Task --summary "{summary}" --description-file {file} --label "{label}" --json` |
+| `tracker.issue.url` | `<site>/browse/{key}`, for example `https://example.atlassian.net/browse/{key}` |
+| `tracker.issue.list.ready`, proposed | `acli jira workitem search --jql "project = <project key> AND status = \"<status of ready>\" ORDER BY rank" --fields "key,summary,labels" --json` (verified on 2026-11-26) |
+| `tracker.issue.create`, proposed | `acli jira workitem create --project <project key> --type Task --summary "{summary}" --description-file {file} --label "{label}" --json` |
 | Risk labels | a label exists in Jira as soon as an issue carries it: nothing to create |

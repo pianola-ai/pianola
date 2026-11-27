@@ -4,7 +4,7 @@ Every agent starts by reading the two project files, in the folder `.pianola/` a
 
 ## Content
 
-- **The config file**, `.pianola/config.yaml`, holds values and commands. They are referred to by key, in the form `section.key`, for example `tracker.add_comment`: in the file, `tracker` is a mapping and `add_comment` one of its keys. A key can sit deeper, for example `workspace.build.create`, where `build` is a mapping inside `workspace`. Every key, with its meaning, is described in `<plugin folder>/protocol/config.schema.json`.
+- **The config file**, `.pianola/config.yaml`, holds values and commands. They are referred to by key, in the form `section.key`, for example `tracker.issue_comment.create`: in the file, `tracker` is a mapping and `add_comment` one of its keys. A key can sit deeper, for example `workspace.build.create`, where `build` is a mapping inside `workspace`. Every key, with its meaning, is described in `<plugin folder>/protocol/config.schema.json`.
 - **The rules file**, `.pianola/rules.md`, holds the project's rules in words, in sections: "All agents", one for each role ("Coordinator", "Developer", "Reviewer") and "Risk". An agent reads "All agents" and the section of its role.
 
 An example of each file, with every key of the schema, is in `<plugin folder>/examples/config.yaml` and `<plugin folder>/examples/rules.md`.
@@ -37,7 +37,7 @@ In the commands and patterns of the config file:
 | `{pr}` | the number of the pull request |
 | `{branch}` | the name of the branch of the pull request |
 | `{status}` | a tracker status name |
-| `{issue_url}` | the value of `tracker.issue_url` with `{key}` filled in |
+| `{issue_url}` | the value of `tracker.issue.url` with `{key}` filled in |
 | `{summary}` | the title of an issue to create |
 | `{label}` | the risk label of an issue to create: `risk.low.label` or `risk.high.label` |
 | `{from}` | the label to take away from an issue |

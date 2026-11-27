@@ -13,8 +13,8 @@ Before anything else, read `<plugin folder>/protocol/project-file.md`: it explai
 
 ## Before writing code
 
-1. Read the issue with the command in `tracker.read_issue` and its comments with the command in `tracker.list_comments`. Read also everything the issue asks you to read, and the document whose path is in `docs.definition_of_done`.
-2. If the issue is blocked by issues that are not done yet (`tracker.blocked_by` says how to recognize it), or if a decision is missing, do not invent it: comment on the issue with the question, the options and your recommendation, and end your report with "DECISION NEEDED: <question>".
+1. Read the issue with the command in `tracker.issue.read` and its comments with the command in `tracker.issue_comment.list.all`. Read also everything the issue asks you to read, and the document whose path is in `docs.definition_of_done`.
+2. List the issues that block it and are not done yet, with the command in `tracker.issue.list.blocked_by`. If the list is not empty, or if a decision is missing, do not invent it: comment on the issue with the question, the options and your recommendation, and end your report with "DECISION NEEDED: <question>".
 3. Create your isolated workspace for this issue only:
    - if `workspace.build.create` is set, run that command: it creates the branch, the worktree and whatever else the project needs
    - if it is not set, create them with git: a branch named after `workspace.common.branch.pattern`, in a worktree at `workspace.build.worktree_dir`, starting from an up-to-date `workspace.common.branch.base`
@@ -22,7 +22,7 @@ Before anything else, read `<plugin folder>/protocol/project-file.md`: it explai
    Work only there. Do not touch the main folder or any other worktree.
    If the command fails for a reason that is not an unhealthy environment, stop and end your report with "DECISION NEEDED: <what failed>".
 4. Check the environment before any work. It is not healthy if the command that created the workspace failed because services of the environment are not healthy, or if `workspace.common.check` is set and its check fails. In that case do not start: keep the output as evidence, clean up the workspace you created as in "Cleanup" (also if its creation stopped halfway), and end your report with `ENVIRONMENT PROBLEM:` as described in `<plugin folder>/protocol/reports.md`. The only exception is when your assignment says that the environment is known to be unhealthy and that your issue is the fix: then go on.
-5. Now the work starts: move the issue to the state `in_progress`, with the command in `tracker.transition` and `{status}` set to the value of `workflow.status.in_progress`. If you stopped at an earlier step, do not move the issue: it stays in `ready`. The states and who moves them are in `<plugin folder>/protocol/states.md`.
+5. Now the work starts: move the issue to the state `in_progress`, with the command in `tracker.issue.transition` and `{status}` set to the value of `workflow.status.in_progress`. If you stopped at an earlier step, do not move the issue: it stays in `ready`. The states and who moves them are in `<plugin folder>/protocol/states.md`.
 
 ## Issue history
 
@@ -30,7 +30,7 @@ The technical details live in the pull request. The issue gets one short line fo
 
 Read `<plugin folder>/protocol/comments.md`: it lists the comment types and the format of each. Every comment you write, in the issue and in the pull request, starts with `[Developer]` followed by the comment type, because all agents comment with the same account. Write the free text in the language set by `language.texts`.
 
-Post an issue comment with the command in `tracker.add_comment`, using a temporary UTF-8 file outside the repository. When you cite an issue use its reference as the tracker shows it; when you cite a pull request write `PR #N`.
+Post an issue comment with the command in `tracker.issue_comment.create`, using a temporary UTF-8 file outside the repository. When you cite an issue use its reference as the tracker shows it; when you cite a pull request write `PR #N`.
 
 The comment types you write for the issue are:
 - **`Functional variation:`** If the issue is badly written or incompatible with the rest and you are certain of the different path, and the correction does not change or add a business rule, proceed and write in the issue the detail: what you changed with respect to the issue, why, and which acceptance criteria are affected. If the correction would change or add a business rule, or you are not certain, it is not your choice: comment with the question, the options and your recommendation, and stop with "DECISION NEEDED".
@@ -49,19 +49,19 @@ The comment types you write for the issue are:
 
 Before you open the pull request, run `workspace.common.check` again, if it is set. If it fails now, your changes broke the environment: fix it before going on. If you cannot, end your report with "DECISION NEEDED: <what is failing>".
 
-1. Open the pull request with the command in `git_host.create`. Its title follows `git_host.title_pattern`. If `git_host.description_header` is set, the description starts with that line. Write the rest of the description in the language set by `language.texts`.
-2. Publish your report as a comment of the pull request, with the command in `git_host.add_comment`. The comment type is `Report:`: what you did, files touched, tests run, what you did not verify, open questions.
-3. Write the `PR in review:` comment in the issue, then move the issue to the state `in_review`: run the command in `tracker.transition` with `{status}` set to the value of `workflow.status.in_review`. The states are described in `<plugin folder>/protocol/states.md`.
+1. Open the pull request with the command in `git_host.pr.create`. Its title follows `git_host.pr.title_pattern`. If `git_host.pr.description_header` is set, the description starts with that line. Write the rest of the description in the language set by `language.texts`.
+2. Publish your report as a comment of the pull request, with the command in `git_host.pr_comment.create`. The comment type is `Report:`: what you did, files touched, tests run, what you did not verify, open questions.
+3. Write the `PR in review:` comment in the issue, then move the issue to the state `in_review`: run the command in `tracker.issue.transition` with `{status}` set to the value of `workflow.status.in_review`. The states are described in `<plugin folder>/protocol/states.md`.
 4. Write the `To test:` comment in the issue, as described in the section "To test" below.
 5. Do not merge the pull request. End your work with the final report: the coordinator launches the reviewer.
 
 ## Addressing a review
 
 When you are asked to address the review of your pull request:
-1. Move the issue from `changes_requested` to the state `in_progress`, with the command in `tracker.transition`.
-2. Read the reviewer's latest comment with the command in `git_host.read`. If the issue went back to `changes_requested` after the human's test, the problems to fix are in the comments of the issue written after the review: read them with the command in `tracker.list_comments`.
+1. Move the issue from `changes_requested` to the state `in_progress`, with the command in `tracker.issue.transition`.
+2. Read the reviewer's latest comment with the command in `git_host.pr_comment.list.all`. If the issue went back to `changes_requested` after the human's test, the problems to fix are in the comments of the issue written after the review: read them with the command in `tracker.issue_comment.list.all`.
 3. Fix the problems in your branch and push normally.
-4. Answer point by point in a comment of the pull request, with the command in `git_host.add_comment`. The comment type is `Fixes:`.
+4. Answer point by point in a comment of the pull request, with the command in `git_host.pr_comment.create`. The comment type is `Fixes:`.
 5. Write the `Review response:` comment in the issue, then move the issue back to the state `in_review`. If your fixes alter the steps of the `To test:` comment, write a new one.
 
 ## To test
@@ -74,7 +74,7 @@ Whoever makes a mess cleans it up.
 
 - **When you finish your work:** if `workspace.build.stop` is set, run that command: it stops what consumes resources, for example containers, without deleting anything. The workspace stays, because you may be asked to address a review.
 - **When the coordinator tells you that the pull request is merged and asks you to clean up:**
-  1. Check that the pull request is merged: the output of the command in `git_host.read` shows its state. If it is not merged, do not clean up: end your report with "DECISION NEEDED: the pull request is not merged".
+  1. Check that the pull request is merged: the output of the command in `git_host.pr.read` shows its state. If it is not merged, do not clean up: end your report with "DECISION NEEDED: the pull request is not merged".
   2. Remove your workspace for this issue. If `workspace.build.remove` is set, run that command. If it is not set, remove with git the worktree at `workspace.build.worktree_dir` and the local branch named after `workspace.common.branch.pattern`. Also remove anything else you started by hand for this issue.
   3. Check that nothing remains: `git worktree list` and `git branch` must not show your worktree or branch, and `workspace.build.leftovers`, if set, says what else to look for.
   4. Remove only what you created for this issue: never touch other worktrees, branches or environments.

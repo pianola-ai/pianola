@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "config.schema.json",
   "title": "Pianola config file",
-  "description": "The keys of .pianola/config.yaml. A key is referred to as section.key. Commands may use the placeholders listed in protocol/project-file.md. Keys of the tracker and git_host sections that are not set take the default of their profile.",
+  "description": "The keys of .pianola/config.yaml. A key is referred to as section.key. Commands may use the placeholders listed in protocol/project-file.md. Keys of the tracker and git_host sections that are not set take the default of their profile. A nested key is referred to with all its parents, for example tracker.issue.list.ready.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -30,45 +30,80 @@
           "type": "string",
           "description": "The tracker profile, a file trackers/<kind>.md of the plugin, for example jira."
         },
-        "issue_url": {
-          "type": "string",
-          "description": "URL of an issue, with {key}. Fills the placeholder {issue_url}."
+        "issue": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "The issues of the tracker.",
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "URL of an issue, with {key}. Fills the placeholder {issue_url}."
+            },
+            "create": {
+              "type": "string",
+              "description": "Command that creates an issue, with {summary}, {file} and {label}, and prints its reference. Needed for environment problems."
+            },
+            "read": {
+              "type": "string",
+              "description": "Command that reads an issue, with {key}."
+            },
+            "transition": {
+              "type": "string",
+              "description": "Command that moves an issue to a status, with {key} and {status}."
+            },
+            "add_dependency": {
+              "type": "string",
+              "description": "Command that declares that {blocker} blocks {blocked}."
+            },
+            "list": {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "Commands that list issues.",
+              "properties": {
+                "ready": {
+                  "type": "string",
+                  "description": "Command that lists the ready issues. Needed by the coordinator when the human gives no issue references."
+                },
+                "blocked_by": {
+                  "type": "string",
+                  "description": "Command that lists the issues that block the issue {key} and are not done yet, and prints nothing or an empty list when there are none. An issue counts as done when its status belongs to a final category of the tracker."
+                }
+              }
+            }
+          }
         },
-        "list_ready": {
-          "type": "string",
-          "description": "Command that lists the ready issues. Needed by the coordinator when the human gives no issue references."
+        "issue_comment": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "The comments of an issue.",
+          "properties": {
+            "create": {
+              "type": "string",
+              "description": "Command that adds a comment to an issue, with {key} and {file}."
+            },
+            "list": {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "Commands that list comments of an issue.",
+              "properties": {
+                "all": {
+                  "type": "string",
+                  "description": "Command that lists the comments of an issue, with {key}."
+                }
+              }
+            }
+          }
         },
-        "read_issue": {
-          "type": "string",
-          "description": "Command that reads an issue, with {key}."
-        },
-        "list_comments": {
-          "type": "string",
-          "description": "Command that lists the comments of an issue, with {key}."
-        },
-        "add_comment": {
-          "type": "string",
-          "description": "Command that adds a comment to an issue, with {key} and {file}."
-        },
-        "transition": {
-          "type": "string",
-          "description": "Command that moves an issue to a status, with {key} and {status}."
-        },
-        "replace_label": {
-          "type": "string",
-          "description": "Command that replaces the label {from} of an issue with the label {to}, with {key}, leaving its other labels as they are. Used to raise the risk."
-        },
-        "add_dependency": {
-          "type": "string",
-          "description": "Command that declares that {blocker} blocks {blocked}."
-        },
-        "blocked_by": {
-          "type": "string",
-          "description": "How to recognize that an issue is blocked by issues not done yet."
-        },
-        "create_issue": {
-          "type": "string",
-          "description": "Command that creates an issue, with {summary}, {file} and {label}, and prints its reference. Needed for environment problems."
+        "issue_label": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "The labels of an issue.",
+          "properties": {
+            "replace": {
+              "type": "string",
+              "description": "Command that replaces the label {from} of an issue with the label {to}, with {key}, leaving its other labels as they are. Used to raise the risk."
+            }
+          }
         }
       },
       "required": [
@@ -83,41 +118,66 @@
           "type": "string",
           "description": "The git host profile, a file git_hosts/<kind>.md of the plugin, for example github."
         },
-        "create": {
-          "type": "string",
-          "description": "Command that opens a pull request, with {title} and {file}."
+        "pr": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "The pull requests of the git host.",
+          "properties": {
+            "create": {
+              "type": "string",
+              "description": "Command that opens a pull request, with {title} and {file}."
+            },
+            "read": {
+              "type": "string",
+              "description": "Command that reads a pull request, its state included but not its comments, with {pr}."
+            },
+            "diff": {
+              "type": "string",
+              "description": "Command that prints the diff of a pull request, with {pr}."
+            },
+            "merge": {
+              "type": "string",
+              "description": "Command that merges a pull request, with {pr}."
+            },
+            "checks": {
+              "type": "string",
+              "description": "Command that prints the automated checks of a pull request, with {pr}."
+            },
+            "files": {
+              "type": "string",
+              "description": "Command that lists the files of a pull request, with {pr}."
+            },
+            "title_pattern": {
+              "type": "string",
+              "description": "Pattern of the title of a pull request, for example \"{title} ({key})\"."
+            },
+            "description_header": {
+              "type": "string",
+              "description": "First line of the description of a pull request, for example a link to the issue with {issue_url}."
+            }
+          }
         },
-        "add_comment": {
-          "type": "string",
-          "description": "Command that comments a pull request, with {pr} and {file}."
-        },
-        "read": {
-          "type": "string",
-          "description": "Command that reads a pull request and its comments, with {pr}."
-        },
-        "diff": {
-          "type": "string",
-          "description": "Command that prints the diff of a pull request, with {pr}."
-        },
-        "checks": {
-          "type": "string",
-          "description": "Command that prints the automated checks of a pull request, with {pr}."
-        },
-        "files": {
-          "type": "string",
-          "description": "Command that lists the files of a pull request, with {pr}."
-        },
-        "merge": {
-          "type": "string",
-          "description": "Command that merges a pull request, with {pr}."
-        },
-        "title_pattern": {
-          "type": "string",
-          "description": "Pattern of the title of a pull request, for example \"{title} ({key})\"."
-        },
-        "description_header": {
-          "type": "string",
-          "description": "First line of the description of a pull request, for example a link to the issue with {issue_url}."
+        "pr_comment": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "The comments of a pull request.",
+          "properties": {
+            "create": {
+              "type": "string",
+              "description": "Command that adds a comment to a pull request, with {pr} and {file}."
+            },
+            "list": {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "Commands that list comments of a pull request.",
+              "properties": {
+                "all": {
+                  "type": "string",
+                  "description": "Command that lists the comments of a pull request, with {pr}."
+                }
+              }
+            }
+          }
         }
       },
       "required": [

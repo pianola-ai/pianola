@@ -13,6 +13,7 @@ The current rationale of the project's design: the rules in force and why. The h
 | How is a project set up the first time? | [B-3](#b-3-a-setup-skill-configures-a-project-with-the-human) |
 | Which states can an issue be in, and who sets them? | [C-1](#c-1-the-role-that-finishes-a-step-of-the-work-moves-the-issue) |
 | Where does the state of the work live? | [C-2](#c-2-the-tracker-and-the-pull-requests-hold-the-state-of-the-work) |
+| When is an issue blocked? | [C-3](#c-3-a-tracker-command-lists-the-issues-that-block-an-issue) |
 | How do the roles talk to each other? | [D-1](#d-1-roles-communicate-through-typed-comments-and-short-reports) |
 | Which pull requests does the human review? | [E-1](#e-1-the-reviewer-decides-whether-a-pull-request-passes-through-the-human) |
 | What may the agents not do alone? | [E-2](#e-2-agents-act-only-within-what-the-human-has-approved) |
@@ -53,6 +54,9 @@ The roles work with seven abstract issue states, mapped by each project to its t
 
 ### C-2. The tracker and the pull requests hold the state of the work
 The state of the work lives in the tracker and on the pull requests, and every role reads it from there each time instead of relying on memory. → [ADR-PIA-008](ADR/ADR-PIA-008%20-%20The%20tracker%20and%20the%20pull%20requests%20hold%20the%20state%20of%20the%20work.md)
+
+### C-3. A tracker command lists the issues that block an issue
+An issue is blocked when the command `tracker.issue.list.blocked_by` lists issues that block it and are not in a final status of the tracker; the developer does not start a blocked issue. → [ADR-PIA-023](ADR/ADR-PIA-023%20-%20A%20tracker%20command%20lists%20the%20issues%20that%20block%20an%20issue.md)
 
 ## D. Communication between roles
 
