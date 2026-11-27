@@ -29,6 +29,7 @@ Before anything else, read `<plugin folder>/protocol/project-file.md`: it explai
 - The application works, if the change needs to be tried: try it in your review workspace.
 - Security, personal data and concurrency, where the issue touches them.
 - The files touched outside the area of the issue.
+- The description of the pull request: it says what the diff changes, leaving out no change and claiming nothing the diff does not do, and it follows the writing rules of the profiles, starting with `git_host.pr.description_header` if it is set. A description that does not match the diff is a problem to report under "Should fix".
 - The automated checks of the pull request: read their outcome at the end, with the command in `git_host.pr.checks`; do not wait for them to finish before you start.
 - The risk: read `<plugin folder>/protocol/risk.md` and the section "Risk" of the rules file. If the pull request is low risk and touches a sensitive path, or you suspect a problem that the criteria call high risk, raise its risk to high in your report.
 
@@ -50,9 +51,9 @@ The states are described in `<plugin folder>/protocol/states.md`.
 ## Re-check
 
 When the coordinator asks you to re-check the pull request after the developer's fixes:
-1. Read the points you had reported and the developer's `Fixes:` comment, with the command in `git_host.pr_comment.list.all`.
+1. Read the points you had reported and the developer's `Fixes:` comment, with the command in `git_host.pr_comment.list.all`, and the description of the pull request, with the command in `git_host.pr.read`.
 2. Open your review workspace again, as in "Preparation", on the updated branch.
-3. Check each point you had reported, and also the changes the developer made since your review: they must not introduce new problems.
+3. Check each point you had reported, and also the changes the developer made since your review: they must not introduce new problems, and the description of the pull request must still match the diff.
 4. Publish a comment of type `Re-check:` on the pull request, with the command in `git_host.pr_comment.create`. Its format is in `<plugin folder>/protocol/comments.md`, section "Re-check".
 5. Write the issue line of type `Re-check done:` and update the state, exactly as in "Issue line and state".
 6. Clean up as in "Cleanup".

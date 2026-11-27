@@ -49,8 +49,8 @@ The comment types you write for the issue are:
 
 Before you open the pull request, run `workspace.common.check` again, if it is set. If it fails now, your changes broke the environment: fix it before going on. If you cannot, end your report with "DECISION NEEDED: <what is failing>".
 
-1. Open the pull request with the command in `git_host.pr.create`. Its title follows `git_host.pr.title_pattern`. If `git_host.pr.description_header` is set, the description starts with that line. Write the rest of the description in the language set by `language.texts`.
-2. Publish your report as a comment of the pull request, with the command in `git_host.pr_comment.create`. The comment type is `Report:`: what you did, files touched, tests run, what you did not verify, open questions.
+1. Open the pull request with the command in `git_host.pr.create`. Its title follows `git_host.pr.title_pattern`. If `git_host.pr.description_header` is set, the description starts with that line. The rest of the description explains the change to whoever reads the pull request, also after the merge: what changes and why. Write it in the language set by `language.texts`.
+2. Publish your report as a comment of the pull request, with the command in `git_host.pr_comment.create`. The comment type is `Report:`: the account of this round of work, that is the tests run, what you did not verify and the open questions. What the change does is in the description, not here.
 3. Write the `PR in review:` comment in the issue, then move the issue to the state `in_review`: run the command in `tracker.issue.transition` with `{status}` set to the value of `workflow.status.in_review`. The states are described in `<plugin folder>/protocol/states.md`.
 4. Write the `To test:` comment in the issue, as described in the section "To test" below.
 5. Do not merge the pull request. End your work with the final report: the coordinator launches the reviewer.
@@ -60,7 +60,7 @@ Before you open the pull request, run `workspace.common.check` again, if it is s
 When you are asked to address the review of your pull request:
 1. Move the issue from `changes_requested` to the state `in_progress`, with the command in `tracker.issue.transition`.
 2. Read the reviewer's latest comment with the command in `git_host.pr_comment.list.all`. If the issue went back to `changes_requested` after the human's test, the problems to fix are in the comments of the issue written after the review: read them with the command in `tracker.issue_comment.list.all`.
-3. Fix the problems in your branch and push normally.
+3. Fix the problems in your branch and push normally. If the fixes change what the pull request does, update its description so that it stays true.
 4. Answer point by point in a comment of the pull request, with the command in `git_host.pr_comment.create`. The comment type is `Fixes:`.
 5. Write the `Review response:` comment in the issue, then move the issue back to the state `in_review`. If your fixes alter the steps of the `To test:` comment, write a new one.
 

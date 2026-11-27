@@ -63,6 +63,9 @@ An issue is blocked when the command `tracker.issue.list.blocked_by` lists issue
 ### D-1. Roles communicate through typed comments and short reports
 Roles talk through comments that start with their author and type, detail in the pull request and one line per step in the issue, and through short final reports that the coordinator checks against the facts. → [ADR-PIA-009](ADR/ADR-PIA-009%20-%20Roles%20communicate%20through%20typed%20comments%20and%20short%20reports.md)
 
+### D-2. The pull request description explains the change and the reviewer checks it
+The description of a pull request says what changes and why, and stays true across the rounds of fixes, while the `Report:` is the account of one round; the reviewer checks that the description matches the diff, and reports a mismatch as a problem to fix. → [ADR-PIA-024](ADR/ADR-PIA-024%20-%20The%20pull%20request%20description%20explains%20the%20change%20and%20the%20reviewer%20checks%20it.md)
+
 ## E. Risk and the human's control
 
 ### E-1. The reviewer decides whether a pull request passes through the human

@@ -167,7 +167,7 @@
           "c1": "Report",
           "c2": "Developer",
           "c3": "pull request",
-          "c4": "what was done, files, tests, what was not verified, open questions"
+          "c4": "tests run, what was not verified, open questions of this round"
         },
         "r4": {
           "at": 4,
