@@ -21,6 +21,8 @@ The current rationale of the project's design: the rules in force and why. The h
 | When are workspaces created and removed? | [F-2](#f-2-how-each-role-uses-its-workspace) |
 | When is an environment healthy? | [F-3](#f-3-a-command-defines-when-an-environment-is-healthy) |
 | What happens when the work cannot start? | [F-4](#f-4-an-environment-problem-leaves-the-issue-ready-and-opens-a-new-issue-in-ready) |
+| How is a branch brought up to date with the base branch? | [G-1](#g-1-a-branch-is-brought-up-to-date-by-merging-the-base-branch) |
+| How does a pull request enter the base branch? | [G-2](#g-2-a-pull-request-is-merged-as-a-single-commit) |
 
 ## A. Roles and orchestration
 
@@ -87,3 +89,11 @@ An environment is healthy when the project's single check command exits with 0 o
 
 ### F-4. An environment problem leaves the issue ready and opens a new issue in ready
 A developer that cannot start stops and leaves the issue in `ready`: if a change to the repository can fix the problem, such as an unhealthy environment, it becomes a new issue in `ready` that blocks the first one; otherwise it goes to the human with `DECISION NEEDED`. → [ADR-PIA-014](ADR/ADR-PIA-014%20-%20A%20problem%20that%20prevents%20the%20work%20from%20starting%20goes%20to%20whoever%20can%20fix%20it.md), [ADR-PIA-020](ADR/ADR-PIA-020%20-%20An%20environment%20problem%20leaves%20the%20issue%20ready%20and%20opens%20a%20new%20issue%20in%20ready.md)
+
+## G. Branches and merges
+
+### G-1. A branch is brought up to date by merging the base branch
+The developer brings the branch of its issue up to date by merging the base branch into it, with a normal push and no rebase. → [ADR-PIA-025](ADR/ADR-PIA-025%20-%20A%20branch%20is%20brought%20up%20to%20date%20by%20merging%20the%20base%20branch.md)
+
+### G-2. A pull request is merged as a single commit
+By default a pull request is merged with a squash merge, so that each one is a single commit of the base branch; a project can set another command. → [ADR-PIA-026](ADR/ADR-PIA-026%20-%20A%20pull%20request%20is%20merged%20as%20a%20single%20commit.md)

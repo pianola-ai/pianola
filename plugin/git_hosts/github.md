@@ -27,4 +27,6 @@ Used by the setup skill.
 | Need | Command or value |
 |------|------------------|
 | Access to the repository | `gh repo view --json nameWithOwner`, run in the repository (verified on 2026-11-26) |
-| `git_host.pr.merge`, proposed | `gh pr merge {pr} --merge` |
+| Merge methods the repository allows | `gh repo view --json squashMergeAllowed,mergeCommitAllowed,rebaseMergeAllowed`, run in the repository (verified on 2026-12-02) |
+| `git_host.pr.merge`, proposed | `gh pr merge {pr} --squash` |
+| `git_host.pr.merge`, proposed when the repository does not allow squash merges | `gh pr merge {pr} --merge` |

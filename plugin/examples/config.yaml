@@ -41,7 +41,7 @@ git_host:
     read: gh pr view {pr}
     # Default of git_hosts/github.md.
     diff: gh pr diff {pr}
-    merge: gh pr merge {pr} --merge
+    merge: gh pr merge {pr} --squash
     # Default of git_hosts/github.md.
     checks: gh pr checks {pr}
     # Default of git_hosts/github.md.

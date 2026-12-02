@@ -10,7 +10,7 @@ Example of `.pianola/rules.md`. The rules come from a real project, with its nam
 
 ## Coordinator
 - The issues that are not for the agents, such as the prerequisites that the customer provides, are reminded to the user.
-- The user authorized the automatic merge of the low-risk pull requests after the automated checks. The repository allows merge commits and rebase merges but not squash merges, and the host's own auto-merge is off: the coordinator runs the merge itself once the checks pass.
+- The user authorized the automatic merge of the low-risk pull requests after the automated checks. The pull requests are merged with a squash merge, and the host's own auto-merge is off: the coordinator runs the merge itself once the checks pass.
 - Issues that touch the same files (security configuration, Compose files) must not run together. The conflict is declared with a `Blocks` link between the two issues, like the other dependencies, never with labels or lines of text.
 
 ## Developer

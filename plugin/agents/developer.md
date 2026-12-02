@@ -75,7 +75,7 @@ Whoever makes a mess cleans it up.
 - **When you finish your work:** if `workspace.build.stop` is set, run that command: it stops what consumes resources, for example containers, without deleting anything. The workspace stays, because you may be asked to address a review.
 - **When the coordinator tells you that the pull request is merged and asks you to clean up:**
   1. Check that the pull request is merged: the output of the command in `git_host.pr.read` shows its state. If it is not merged, do not clean up: end your report with "DECISION NEEDED: the pull request is not merged".
-  2. Remove your workspace for this issue. If `workspace.build.remove` is set, run that command. If it is not set, remove with git the worktree at `workspace.build.worktree_dir` and the local branch named after `workspace.common.branch.pattern`. Also remove anything else you started by hand for this issue.
+  2. Remove your workspace for this issue. If `workspace.build.remove` is set, run that command. If it is not set, remove with git the worktree at `workspace.build.worktree_dir` and the local branch named after `workspace.common.branch.pattern`. After a squash merge git may refuse to delete the branch because it does not see it as merged: in that case force its deletion with `git branch -D`, since item 1 has already checked the merge. Also remove anything else you started by hand for this issue.
   3. Check that nothing remains: `git worktree list` and `git branch` must not show your worktree or branch, and `workspace.build.leftovers`, if set, says what else to look for.
   4. Remove only what you created for this issue: never touch other worktrees, branches or environments.
   5. Reply with one line: what you removed, and anything that remains.
