@@ -1,5 +1,5 @@
 # ADR-PIA-018 - The role that finishes a step of the work moves the issue
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-PIA-030](ADR-PIA-030%20-%20The%20role%20that%20finishes%20a%20step%20of%20the%20work%20moves%20the%20issue.md)
 - **Date:** 2026-11-25
 - **Relations:** supersedes [ADR-PIA-007](ADR-PIA-007%20-%20Abstract%20issue%20states%20mapped%20to%20the%20tracker.md)
 - **See:** [README](../../../README.md)

@@ -60,21 +60,31 @@
           "c2": "purple"
         },
         "r13": {
-          "c2": "purple"
+          "c2": "green"
         },
         "r14": {
-          "c2": "purple"
+          "c2": "green"
         },
         "r15": {
-          "c2": "purple"
+          "c2": "green"
         },
         "r16": {
-          "c1": "yellow",
-          "c2": "white",
-          "c4": "yellow"
+          "c2": "white"
+        },
+        "r17": {
+          "c2": "green"
+        },
+        "r18": {
+          "c2": "green"
+        },
+        "r19": {
+          "c2": "purple"
         },
         "r2": {
           "c2": "blue"
+        },
+        "r20": {
+          "c2": "green"
         },
         "r3": {
           "c2": "blue"
@@ -130,21 +140,21 @@
         "r13": {
           "at": 13,
           "c1": "Risk raised",
-          "c2": "Coordinator",
+          "c2": "Issue manager",
           "c3": "issue",
           "c4": "one line: why the risk is high"
         },
         "r14": {
           "at": 14,
           "c1": "Merged",
-          "c2": "Coordinator",
+          "c2": "Issue manager",
           "c3": "issue",
           "c4": "one line with the merged pull request"
         },
         "r15": {
           "at": 15,
           "c1": "Cleanup done",
-          "c2": "Coordinator",
+          "c2": "Issue manager",
           "c3": "issue",
           "c4": "one line, after checking that nothing remains"
         },
@@ -153,7 +163,28 @@
           "c1": "no type",
           "c2": "Human",
           "c3": "issue",
-          "c4": "the problems found in the test: not defined by the protocol"
+          "c4": "what the human writes in the tracker: a comment without an author is by the human"
+        },
+        "r17": {
+          "at": 11.2,
+          "c1": "Clarification",
+          "c2": "Issue manager",
+          "c3": "issue",
+          "c4": "an answer that completes the issue, with its source"
+        },
+        "r18": {
+          "at": 11.4,
+          "c1": "Question",
+          "c2": "Issue manager",
+          "c3": "issue",
+          "c4": "a question for the human, the options and the recommendation, or why the issue needs the human"
+        },
+        "r19": {
+          "at": 11.6,
+          "c1": "Human answer",
+          "c2": "Coordinator, Issue manager",
+          "c3": "issue",
+          "c4": "what the human answered or found, in the human's words: the Issue manager when the human answered in the tracker"
         },
         "r2": {
           "at": 2,
@@ -161,6 +192,13 @@
           "c2": "Developer",
           "c3": "issue",
           "c4": "what changed with respect to the issue, why, which acceptance criteria"
+        },
+        "r20": {
+          "at": 11.8,
+          "c1": "Test outcome",
+          "c2": "Issue manager",
+          "c3": "issue",
+          "c4": "how each point of the human's test was read, and what the developer will do"
         },
         "r3": {
           "at": 3,
@@ -218,11 +256,11 @@
     },
     "e4": {
       "size": "small",
-      "text": "Source: plugin/protocol/comments.md. Every comment starts with its author and type, for example [Reviewer] Review done:. Yellow: the human's comment after a failed test has no type yet.",
+      "text": "Source: plugin/protocol/comments.md. Every comment starts with its author and type, for example [Reviewer] Review done:.",
       "type": "text",
       "wrap": 1190,
       "x": 0,
-      "y": 780
+      "y": 1000
     }
   }
 }

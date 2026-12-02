@@ -45,5 +45,6 @@ Used by the setup skill. `<project key>` is the key of the project in Jira, for 
 | Access to the project | `acli jira project view --key <project key> --json` (verified on 2026-11-26) |
 | `tracker.issue.url` | `<site>/browse/{key}`, for example `https://example.atlassian.net/browse/{key}` |
 | `tracker.issue.list.ready`, proposed | `acli jira workitem search --jql "project = <project key> AND status = \"<status of ready>\" ORDER BY rank" --fields "key,summary,labels" --json` (verified on 2026-11-26) |
+| `tracker.issue.list.started`, proposed | `acli jira workitem search --jql 'project = <project key> AND status in ("<status of in_progress>", "<status of in_review>", "<status of changes_requested>", "<status of human_review>", "<status of ready_to_merge>") ORDER BY rank' --fields "key,summary,status,labels" --json` |
 | `tracker.issue.create`, proposed | `acli jira workitem create --project <project key> --type Task --summary "{summary}" --description-file {file} --label "{label}" --json` |
 | Risk labels | a label exists in Jira as soon as an issue carries it: nothing to create |

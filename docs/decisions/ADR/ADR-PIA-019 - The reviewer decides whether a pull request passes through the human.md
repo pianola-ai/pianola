@@ -1,5 +1,5 @@
 # ADR-PIA-019 - The reviewer decides whether a pull request passes through the human
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-PIA-032](ADR-PIA-032%20-%20The%20reviewer%20decides%20whether%20a%20pull%20request%20passes%20through%20the%20human.md)
 - **Date:** 2026-11-25
 - **Relations:** supersedes [ADR-PIA-010](ADR-PIA-010%20-%20High%20and%20low%20risk%20levels%20decide%20what%20passes%20through%20the%20human.md)
 - **See:** [README](../../../README.md)

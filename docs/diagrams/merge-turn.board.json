@@ -1,0 +1,620 @@
+{
+  "whiteboard": "https://claude.ai/artifact/RK62qdWzMkUrsGGjQ1npNL",
+  "board": {
+    "meta": {
+      "order": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "e7",
+        "e8",
+        "e9",
+        "e10",
+        "e11",
+        "e12",
+        "e13",
+        "e14",
+        "e15",
+        "e16",
+        "e17",
+        "e18",
+        "e19",
+        "e20",
+        "e21",
+        "e22",
+        "e23",
+        "e24",
+        "e25",
+        "e26",
+        "e27",
+        "e28",
+        "e29",
+        "e30",
+        "e31",
+        "e32",
+        "e33",
+        "e34",
+        "e35",
+        "e36",
+        "e37",
+        "e38",
+        "e39",
+        "e40",
+        "e41",
+        "e42",
+        "e43",
+        "e44",
+        "e45",
+        "e46",
+        "e47",
+        "e48",
+        "e49",
+        "e50",
+        "e51",
+        "e52",
+        "e53",
+        "e54",
+        "e55",
+        "e56",
+        "e57",
+        "e58"
+      ],
+      "title": "Merge turn",
+      "v": 1
+    }
+  },
+  "elements": {
+    "e1": {
+      "size": "title",
+      "text": "Merge turn",
+      "type": "text",
+      "x": -980,
+      "y": -200
+    },
+    "e2": {
+      "size": "large",
+      "text": "From the assignment of the turn to the merge or the return of the turn",
+      "type": "text",
+      "x": -980,
+      "y": -120
+    },
+    "e3": {
+      "color": "purple",
+      "h": 70,
+      "kind": "rounded",
+      "text": "Coordinator gives the merge turn",
+      "type": "shape",
+      "w": 320,
+      "x": 0,
+      "y": 0
+    },
+    "e4": {
+      "color": "green",
+      "h": 170,
+      "kind": "diamond",
+      "text": "Issue in ready_to_merge?",
+      "type": "shape",
+      "w": 320,
+      "x": 0,
+      "y": 150
+    },
+    "e5": {
+      "color": "green",
+      "h": 90,
+      "kind": "pill",
+      "text": "**merge-turn.py verify**\nrun again on checks_pending",
+      "type": "shape",
+      "w": 320,
+      "x": 0,
+      "y": 410
+    },
+    "e6": {
+      "color": "green",
+      "h": 170,
+      "kind": "diamond",
+      "text": "Issue still in ready_to_merge?",
+      "type": "shape",
+      "w": 320,
+      "x": 0,
+      "y": 650
+    },
+    "e7": {
+      "color": "green",
+      "h": 80,
+      "kind": "pill",
+      "text": "**merge-turn.py merge**",
+      "type": "shape",
+      "w": 320,
+      "x": 0,
+      "y": 950
+    },
+    "e8": {
+      "color": "green",
+      "h": 90,
+      "kind": "rect",
+      "text": "Reads the pull request until it is merged",
+      "type": "shape",
+      "w": 320,
+      "x": 0,
+      "y": 1170
+    },
+    "e9": {
+      "color": "green",
+      "h": 200,
+      "kind": "diamond",
+      "text": "Another commit entered the base branch just before?",
+      "type": "shape",
+      "w": 400,
+      "x": -40,
+      "y": 1400
+    },
+    "e10": {
+      "color": "white",
+      "h": 70,
+      "kind": "rounded",
+      "text": "After the merge",
+      "type": "shape",
+      "w": 320,
+      "x": 0,
+      "y": 1740
+    },
+    "e11": {
+      "color": "green",
+      "h": 90,
+      "kind": "rect",
+      "text": "Reads the checks of the merged commit, for the report",
+      "type": "shape",
+      "w": 320,
+      "x": 680,
+      "y": 1455
+    },
+    "e12": {
+      "color": "blue",
+      "h": 100,
+      "kind": "hexagon",
+      "text": "Developer brings the branch up to date",
+      "type": "shape",
+      "w": 340,
+      "x": -540,
+      "y": 405
+    },
+    "e13": {
+      "color": "green",
+      "h": 150,
+      "kind": "diamond",
+      "text": "Were there conflicts?",
+      "type": "shape",
+      "w": 280,
+      "x": -980,
+      "y": 380
+    },
+    "e14": {
+      "color": "green",
+      "h": 90,
+      "kind": "rect",
+      "text": "Judges whether the human's test is still valid",
+      "type": "shape",
+      "w": 320,
+      "x": -1000,
+      "y": 670
+    },
+    "e15": {
+      "color": "peach",
+      "h": 90,
+      "kind": "hexagon",
+      "text": "Reviewer re-checks",
+      "type": "shape",
+      "w": 340,
+      "x": -1010,
+      "y": 830
+    },
+    "e16": {
+      "color": "green",
+      "h": 160,
+      "kind": "diamond",
+      "text": "State of the issue?",
+      "type": "shape",
+      "w": 300,
+      "x": -990,
+      "y": 990
+    },
+    "e17": {
+      "color": "green",
+      "h": 100,
+      "kind": "rect",
+      "text": "Removes the old test workspace, prepares the new one",
+      "type": "shape",
+      "w": 320,
+      "x": -520,
+      "y": 1020
+    },
+    "e18": {
+      "color": "white",
+      "h": 60,
+      "kind": "rounded",
+      "text": "Turn returned: **not ready to merge**",
+      "type": "shape",
+      "w": 320,
+      "x": 680,
+      "y": 205
+    },
+    "e19": {
+      "color": "white",
+      "h": 60,
+      "kind": "rounded",
+      "text": "Turn returned: **checks too slow**",
+      "type": "shape",
+      "w": 320,
+      "x": 680,
+      "y": 350
+    },
+    "e20": {
+      "color": "white",
+      "h": 60,
+      "kind": "rounded",
+      "text": "Turn returned: **checks failed**",
+      "type": "shape",
+      "w": 320,
+      "x": 680,
+      "y": 490
+    },
+    "e21": {
+      "color": "white",
+      "h": 60,
+      "kind": "rounded",
+      "text": "Turn returned: **not ready to merge**",
+      "type": "shape",
+      "w": 320,
+      "x": 680,
+      "y": 705
+    },
+    "e22": {
+      "color": "white",
+      "h": 60,
+      "kind": "rounded",
+      "text": "Turn returned: **merge refused**",
+      "type": "shape",
+      "w": 320,
+      "x": 680,
+      "y": 960
+    },
+    "e23": {
+      "color": "white",
+      "h": 60,
+      "kind": "rounded",
+      "text": "Turn returned: **merge refused**",
+      "type": "shape",
+      "w": 320,
+      "x": 680,
+      "y": 1185
+    },
+    "e24": {
+      "color": "white",
+      "h": 60,
+      "kind": "rounded",
+      "text": "Turn returned: **fixes needed**",
+      "type": "shape",
+      "w": 320,
+      "x": -1000,
+      "y": 1290
+    },
+    "e25": {
+      "color": "white",
+      "h": 60,
+      "kind": "rounded",
+      "text": "Turn returned: **human test needed**",
+      "type": "shape",
+      "w": 320,
+      "x": -520,
+      "y": 1290
+    },
+    "e26": {
+      "color": "purple",
+      "from": "e3",
+      "fromSide": "bottom",
+      "to": "e4",
+      "toSide": "top",
+      "type": "arrow"
+    },
+    "e27": {
+      "color": "green",
+      "from": "e4",
+      "fromSide": "bottom",
+      "label": "yes",
+      "to": "e5",
+      "toSide": "top",
+      "type": "arrow"
+    },
+    "e28": {
+      "color": "green",
+      "from": "e4",
+      "fromSide": "right",
+      "label": "no",
+      "to": "e18",
+      "toSide": "left",
+      "type": "arrow"
+    },
+    "e29": {
+      "color": "green",
+      "from": "e5",
+      "fromSide": "left",
+      "label": "behind",
+      "to": "e12",
+      "toSide": "right",
+      "type": "arrow"
+    },
+    "e30": {
+      "color": "blue",
+      "from": "e12",
+      "fromSide": "left",
+      "to": "e13",
+      "toSide": "right",
+      "type": "arrow"
+    },
+    "e31": {
+      "bends": [
+        "v",
+        -100
+      ],
+      "color": "green",
+      "from": "e13",
+      "label": "no",
+      "to": "e5",
+      "type": "arrow"
+    },
+    "e32": {
+      "color": "green",
+      "from": "e13",
+      "fromSide": "bottom",
+      "label": "yes",
+      "to": "e14",
+      "toSide": "top",
+      "type": "arrow"
+    },
+    "e33": {
+      "color": "green",
+      "from": "e14",
+      "fromSide": "bottom",
+      "to": "e15",
+      "toSide": "top",
+      "type": "arrow"
+    },
+    "e34": {
+      "color": "terracotta",
+      "from": "e15",
+      "fromSide": "bottom",
+      "to": "e16",
+      "toSide": "top",
+      "type": "arrow"
+    },
+    "e35": {
+      "bends": [
+        "h",
+        -260
+      ],
+      "color": "green",
+      "from": "e16",
+      "label": "ready_to_merge",
+      "to": "e4",
+      "type": "arrow"
+    },
+    "e36": {
+      "color": "green",
+      "from": "e16",
+      "fromSide": "bottom",
+      "label": "changes_requested",
+      "to": "e24",
+      "toSide": "top",
+      "type": "arrow"
+    },
+    "e37": {
+      "color": "green",
+      "from": "e16",
+      "fromSide": "right",
+      "label": "human_review",
+      "to": "e17",
+      "toSide": "left",
+      "type": "arrow"
+    },
+    "e38": {
+      "color": "green",
+      "from": "e17",
+      "fromSide": "bottom",
+      "to": "e25",
+      "toSide": "top",
+      "type": "arrow"
+    },
+    "e39": {
+      "color": "green",
+      "from": "e5",
+      "fromSide": "right",
+      "label": "checks_timeout",
+      "to": "e19",
+      "toSide": "left",
+      "type": "arrow"
+    },
+    "e40": {
+      "color": "green",
+      "from": "e5",
+      "fromSide": "right",
+      "label": "checks_failed",
+      "to": "e20",
+      "toSide": "left",
+      "type": "arrow"
+    },
+    "e41": {
+      "color": "green",
+      "from": "e5",
+      "fromSide": "bottom",
+      "label": "checks_passed",
+      "to": "e6",
+      "toSide": "top",
+      "type": "arrow"
+    },
+    "e42": {
+      "color": "green",
+      "from": "e6",
+      "fromSide": "bottom",
+      "label": "yes",
+      "to": "e7",
+      "toSide": "top",
+      "type": "arrow"
+    },
+    "e43": {
+      "color": "green",
+      "from": "e6",
+      "fromSide": "right",
+      "label": "no",
+      "to": "e21",
+      "toSide": "left",
+      "type": "arrow"
+    },
+    "e44": {
+      "color": "green",
+      "from": "e7",
+      "fromSide": "bottom",
+      "label": "accepted",
+      "to": "e8",
+      "toSide": "top",
+      "type": "arrow"
+    },
+    "e45": {
+      "color": "green",
+      "from": "e7",
+      "fromSide": "right",
+      "label": "refused",
+      "to": "e22",
+      "toSide": "left",
+      "type": "arrow"
+    },
+    "e46": {
+      "bends": [
+        "h",
+        -205
+      ],
+      "color": "green",
+      "from": "e7",
+      "label": "behind, branch_moved",
+      "to": "e4",
+      "type": "arrow"
+    },
+    "e47": {
+      "color": "green",
+      "from": "e8",
+      "fromSide": "bottom",
+      "label": "merged",
+      "to": "e9",
+      "toSide": "top",
+      "type": "arrow"
+    },
+    "e48": {
+      "color": "green",
+      "from": "e8",
+      "fromSide": "right",
+      "label": "not merged in time",
+      "to": "e23",
+      "toSide": "left",
+      "type": "arrow"
+    },
+    "e49": {
+      "color": "green",
+      "from": "e9",
+      "fromSide": "bottom",
+      "label": "no",
+      "to": "e10",
+      "toSide": "top",
+      "type": "arrow"
+    },
+    "e50": {
+      "color": "green",
+      "from": "e9",
+      "fromSide": "right",
+      "label": "yes",
+      "to": "e11",
+      "toSide": "left",
+      "type": "arrow"
+    },
+    "e51": {
+      "color": "green",
+      "from": "e11",
+      "fromSide": "bottom",
+      "to": "e10",
+      "toSide": "right",
+      "type": "arrow"
+    },
+    "e52": {
+      "size": "small",
+      "text": "If the pull request is already merged when the turn starts, or after a refused merge, the flow goes on from the merged pull request. Two more reasons return the turn from any step: **error**, when a step cannot be carried out, and **question**, when there is a Question: for the human.",
+      "type": "text",
+      "wrap": 780,
+      "x": -1000,
+      "y": 1480
+    },
+    "e53": {
+      "color": "purple",
+      "h": 56,
+      "kind": "rounded",
+      "size": "small",
+      "text": "coordinator",
+      "type": "shape",
+      "w": 170,
+      "x": -1000,
+      "y": 1600
+    },
+    "e54": {
+      "color": "green",
+      "h": 56,
+      "kind": "hexagon",
+      "size": "small",
+      "text": "issue manager",
+      "type": "shape",
+      "w": 190,
+      "x": -810,
+      "y": 1600
+    },
+    "e55": {
+      "color": "blue",
+      "h": 56,
+      "kind": "hexagon",
+      "size": "small",
+      "text": "developer",
+      "type": "shape",
+      "w": 170,
+      "x": -600,
+      "y": 1600
+    },
+    "e56": {
+      "color": "peach",
+      "h": 56,
+      "kind": "hexagon",
+      "size": "small",
+      "text": "reviewer",
+      "type": "shape",
+      "w": 170,
+      "x": -410,
+      "y": 1600
+    },
+    "e57": {
+      "color": "white",
+      "h": 56,
+      "kind": "pill",
+      "size": "small",
+      "text": "script",
+      "type": "shape",
+      "w": 170,
+      "x": -1000,
+      "y": 1680
+    },
+    "e58": {
+      "size": "small",
+      "text": "Sources: agents/issue-manager.md, protocol/reports.md, ADR-PIA-031.",
+      "type": "text",
+      "wrap": 780,
+      "x": -1000,
+      "y": 1790
+    }
+  }
+}

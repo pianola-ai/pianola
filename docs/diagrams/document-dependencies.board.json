@@ -44,16 +44,18 @@
         "c4": {
           "at": 4,
           "w": 300
+        },
+        "c5": {
+          "at": 5,
+          "w": 320
         }
       },
       "fills": {
         "r1": {
           "c2": "blue",
           "c3": "peach",
-          "c4": "purple"
-        },
-        "r4": {
-          "c4": "yellow"
+          "c4": "purple",
+          "c5": "green"
         },
         "r5": {
           "c4": "yellow"
@@ -65,84 +67,104 @@
           "c1": "Document",
           "c2": "Developer",
           "c3": "Reviewer",
-          "c4": "Coordinator"
+          "c4": "Coordinator",
+          "c5": "Issue manager"
         },
         "r10": {
           "at": 10,
           "c1": "rules.md, sections",
           "c2": "All agents, Developer",
           "c3": "All agents, Reviewer, Risk",
-          "c4": "All agents, Coordinator, Risk"
+          "c4": "All agents, Coordinator, Risk",
+          "c5": "All agents, Issue manager, Risk"
         },
         "r11": {
           "at": 11,
           "c1": "docs.definition_of_done",
           "c2": "✓",
           "c3": "✓",
-          "c4": ""
+          "c4": "",
+          "c5": ""
         },
         "r12": {
           "at": 12,
           "c1": "docs.domain_language",
           "c2": "✓",
           "c3": "",
-          "c4": ""
+          "c4": "",
+          "c5": ""
+        },
+        "r13": {
+          "at": 8.5,
+          "c1": "protocol/config.default.yaml",
+          "c2": "via project-file.md",
+          "c3": "via project-file.md",
+          "c4": "via project-file.md",
+          "c5": "via project-file.md"
         },
         "r2": {
           "at": 2,
           "c1": "protocol/project-file.md",
           "c2": "✓",
           "c3": "✓",
-          "c4": "✓"
+          "c4": "✓",
+          "c5": "✓"
         },
         "r3": {
           "at": 3,
           "c1": "protocol/states.md",
           "c2": "✓",
           "c3": "✓",
-          "c4": "✓"
+          "c4": "✓",
+          "c5": "✓"
         },
         "r4": {
           "at": 4,
           "c1": "protocol/comments.md",
           "c2": "✓",
           "c3": "✓",
-          "c4": "not cited"
+          "c4": "✓",
+          "c5": "✓"
         },
         "r5": {
           "at": 5,
           "c1": "protocol/reports.md",
           "c2": "✓",
           "c3": "✓",
-          "c4": "not cited"
+          "c4": "not cited",
+          "c5": "✓"
         },
         "r6": {
           "at": 6,
           "c1": "protocol/risk.md",
           "c2": "",
           "c3": "✓",
-          "c4": "✓"
+          "c4": "",
+          "c5": "✓"
         },
         "r7": {
           "at": 7,
           "c1": "protocol/safety.md",
           "c2": "✓",
           "c3": "✓",
-          "c4": "✓"
+          "c4": "✓",
+          "c5": "✓"
         },
         "r8": {
           "at": 8,
           "c1": "profiles: trackers/, git_hosts/",
           "c2": "via project-file.md",
           "c3": "via project-file.md",
-          "c4": "via project-file.md"
+          "c4": "via project-file.md",
+          "c5": "via project-file.md"
         },
         "r9": {
           "at": 9,
           "c1": "config.yaml",
           "c2": "✓",
           "c3": "✓",
-          "c4": "✓"
+          "c4": "✓",
+          "c5": "✓"
         }
       },
       "type": "table",
@@ -151,11 +173,11 @@
     },
     "e4": {
       "size": "small",
-      "text": "A tick means the role's definition cites the document. Yellow: the coordinator writes typed comments and checks the agents' reports, but its skill never cites the protocol files that define them.",
+      "text": "A tick means the role's definition cites the document. Yellow: the coordinator reads the reports of the issue managers, but its skill does not cite the protocol file that defines them.",
       "type": "text",
       "wrap": 1100,
       "x": 0,
-      "y": 620
+      "y": 670
     }
   }
 }

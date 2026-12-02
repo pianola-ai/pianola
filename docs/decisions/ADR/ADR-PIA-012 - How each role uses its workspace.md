@@ -1,5 +1,5 @@
 # ADR-PIA-012 - How each role uses its workspace
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-PIA-028](ADR-PIA-028%20-%20How%20each%20role%20uses%20its%20workspace.md)
 - **Date:** 2026-11-24
 - **Relations:** none
 - **See:** [README](../../../README.md)

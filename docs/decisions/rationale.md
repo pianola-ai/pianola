@@ -3,40 +3,48 @@ The current rationale of the project's design: the rules in force and why. The h
 
 ## Index
 
-| Question | Point |
-|----------|-------|
-| Who does what in the factory? | [A-1](#a-1-the-roles-of-the-factory) |
-| Why is the coordinator a skill and not an agent? | [A-2](#a-2-the-coordinator-runs-in-the-humans-session) |
-| What is the protocol? | [A-4](#a-4-the-protocol-holds-the-rules-shared-by-all-roles) |
-| How is a project configured? | [B-1](#b-1-the-project-configuration-is-a-config-file-and-a-rules-file) |
-| Where does a missing key of the project file come from? | [B-2](#b-2-profiles-give-the-defaults-of-each-tracker-and-git-host) |
-| How is a project set up the first time? | [B-3](#b-3-a-setup-skill-configures-a-project-with-the-human) |
-| Which states can an issue be in, and who sets them? | [C-1](#c-1-the-role-that-finishes-a-step-of-the-work-moves-the-issue) |
-| Where does the state of the work live? | [C-2](#c-2-the-tracker-and-the-pull-requests-hold-the-state-of-the-work) |
-| When is an issue blocked? | [C-3](#c-3-a-tracker-command-lists-the-issues-that-block-an-issue) |
-| How do the roles talk to each other? | [D-1](#d-1-roles-communicate-through-typed-comments-and-short-reports) |
-| Which pull requests does the human review? | [E-1](#e-1-the-reviewer-decides-whether-a-pull-request-passes-through-the-human) |
-| What may the agents not do alone? | [E-2](#e-2-agents-act-only-within-what-the-human-has-approved) |
-| What is a workspace? | [F-1](#f-1-a-workspace-is-an-isolated-place-where-one-role-works-on-one-issue) |
-| When are workspaces created and removed? | [F-2](#f-2-how-each-role-uses-its-workspace) |
-| When is an environment healthy? | [F-3](#f-3-a-command-defines-when-an-environment-is-healthy) |
-| What happens when the work cannot start? | [F-4](#f-4-an-environment-problem-leaves-the-issue-ready-and-opens-a-new-issue-in-ready) |
-| How is a branch brought up to date with the base branch? | [G-1](#g-1-a-branch-is-brought-up-to-date-by-merging-the-base-branch) |
-| How does a pull request enter the base branch? | [G-2](#g-2-a-pull-request-is-merged-as-a-single-commit) |
+| Question                                                        | Point                                                                                    |
+| --------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Who does what in the factory?                                   | [A-1](#a-1-an-issue-manager-follows-each-issue)                                          |
+| Why is the coordinator a skill and not an agent?                | [A-2](#a-2-the-coordinator-runs-in-the-humans-session)                                   |
+| What is the protocol?                                           | [A-3](#a-3-the-protocol-holds-the-rules-shared-by-all-roles)                             |
+| Who answers what an issue leaves open?                          | [A-4](#a-4-the-issue-manager-fills-the-gaps-of-an-issue-only-with-a-cited-source)        |
+| When do the rounds of review stop?                              | [A-5](#a-5-the-issue-manager-decides-when-the-rounds-of-review-stop)                     |
+| How is a project configured?                                    | [B-1](#b-1-the-project-configuration-is-a-config-file-and-a-rules-file)                  |
+| Where does a missing key of `tracker` or `git_host` come from?  | [B-2](#b-2-profiles-give-the-defaults-of-each-tracker-and-git-host)                      |
+| How is a project set up the first time?                         | [B-3](#b-3-a-setup-skill-configures-a-project-with-the-human)                            |
+| Where is the default of a key that belongs to no profile?       | [B-4](#b-4-a-default-file-gives-the-values-of-the-other-missing-keys)                    |
+| Which states can an issue be in, and who sets them?             | [C-1](#c-1-the-role-that-finishes-a-step-of-the-work-moves-the-issue)                    |
+| Where does the state of the work live?                          | [C-2](#c-2-the-tracker-and-the-pull-requests-hold-the-state-of-the-work)                 |
+| When is an issue blocked?                                       | [C-3](#c-3-a-tracker-command-lists-the-issues-that-block-an-issue)                       |
+| How do the roles talk to each other?                            | [D-1](#d-1-roles-communicate-through-typed-comments-and-short-reports)                   |
+| How do the words of the human reach the agents?                 | [D-3](#d-3-the-words-of-the-human-reach-the-agents-as-comments-of-the-issue)             |
+| Which pull requests does the human review?                      | [E-1](#e-1-the-reviewer-decides-whether-a-pull-request-passes-through-the-human)         |
+| What may the agents not do alone?                               | [E-2](#e-2-agents-act-only-within-what-the-human-has-approved)                           |
+| What is a workspace?                                            | [F-1](#f-1-a-workspace-is-an-isolated-place-where-one-role-works-on-one-issue)           |
+| When are workspaces created and removed?                        | [F-2](#f-2-how-each-role-uses-its-workspace)                                             |
+| When is an environment healthy?                                 | [F-3](#f-3-a-command-defines-when-an-environment-is-healthy)                             |
+| What happens when the work cannot start?                        | [F-4](#f-4-an-environment-problem-leaves-the-issue-ready-and-opens-a-new-issue-in-ready) |
+| How is a branch brought up to date with the base branch?        | [G-1](#g-1-a-branch-is-brought-up-to-date-by-merging-the-base-branch)                    |
+| How does a pull request enter the base branch?                  | [G-2](#g-2-a-pull-request-is-merged-as-a-single-commit)                                  |
+| In which order are pull requests merged, and when is one ready? | [G-3](#g-3-a-pull-request-is-merged-in-its-turn-up-to-date-and-verified)                 |
 
 ## A. Roles and orchestration
 
-### A-1. The roles of the factory
-The work is split between the human and three agent roles, a coordinator, a developer and a reviewer, each agent in its own context; the coordinator neither writes nor reviews code. → [ADR-PIA-001](ADR/ADR-PIA-001%20-%20The%20roles%20of%20the%20factory.md)
+### A-1. An issue manager follows each issue
+The work is split between the human and four agent roles, each in its own context: the coordinator follows the project, and an issue manager for each issue launches the developer and the reviewer and follows the issue until it waits for something else. The three roles below the coordinator are agent types of the plugin, launched as subagents with a short assignment; neither the coordinator nor the issue manager writes or reviews code. → [ADR-PIA-001](ADR/ADR-PIA-001%20-%20The%20roles%20of%20the%20factory.md), [ADR-PIA-003](ADR/ADR-PIA-003%20-%20Developer%20and%20reviewer%20are%20subagents%20defined%20by%20the%20plugin.md), [ADR-PIA-027](ADR/ADR-PIA-027%20-%20An%20issue%20manager%20follows%20each%20issue.md)
 
 ### A-2. The coordinator runs in the human's session
 The coordinator is a skill loaded in the human's own session, because it talks to the human and is woken up by the agents it launches. → [ADR-PIA-002](ADR/ADR-PIA-002%20-%20The%20coordinator%20runs%20in%20the%20human%27s%20session.md)
 
-### A-3. Developer and reviewer are subagents defined by the plugin
-The coordinator launches the developer and the reviewer as background subagents of the plugin's own agent types, with a short assignment; the procedure lives in the agent definition and is never replaced by a prompt. → [ADR-PIA-003](ADR/ADR-PIA-003%20-%20Developer%20and%20reviewer%20are%20subagents%20defined%20by%20the%20plugin.md)
-
-### A-4. The protocol holds the rules shared by all roles
+### A-3. The protocol holds the rules shared by all roles
 A rule that more than one role must apply in the same way belongs to the protocol, in `protocol/`; role definitions hold only each role's own procedure. → [ADR-PIA-006](ADR/ADR-PIA-006%20-%20The%20protocol%20holds%20the%20rules%20shared%20by%20all%20roles.md)
+
+### A-4. The issue manager fills the gaps of an issue only with a cited source
+The issue manager completes an issue only with an answer it derives from a source it cites, in a `Clarification:`; without a source the answer is a new choice, and it asks the human with a `Question:`. → [ADR-PIA-034](ADR/ADR-PIA-034%20-%20The%20issue%20manager%20fills%20the%20gaps%20of%20an%20issue%20only%20with%20a%20cited%20source.md)
+
+### A-5. The issue manager decides when the rounds of review stop
+The issue manager judges the rounds of fixes before each new one, and stops with a `Question:` when they reach the limit or do not converge. → [ADR-PIA-035](ADR/ADR-PIA-035%20-%20The%20issue%20manager%20decides%20when%20the%20rounds%20of%20review%20stop.md)
 
 ## B. Project configuration
 
@@ -44,37 +52,43 @@ A rule that more than one role must apply in the same way belongs to the protoco
 The role definitions do not depend on any project: what changes from project to project is in `.pianola/config.yaml`, values and commands described by a schema, and `.pianola/rules.md`, rules in words by role. → [ADR-PIA-004](ADR/ADR-PIA-004%20-%20One%20project%20file%20holds%20everything%20that%20changes%20between%20projects.md), [ADR-PIA-016](ADR/ADR-PIA-016%20-%20The%20project%20configuration%20is%20a%20config%20file%20and%20a%20rules%20file.md)
 
 ### B-2. Profiles give the defaults of each tracker and git host
-Each supported tracker and git host has a profile with its default commands and writing rules; a key missing from the project file takes the default of its profile. → [ADR-PIA-005](ADR/ADR-PIA-005%20-%20Profiles%20give%20the%20defaults%20of%20each%20tracker%20and%20pull%20request%20host.md)
+Each supported tracker and git host has a profile with its default commands and writing rules; a key of `tracker` or `git_host` that the config file does not set takes the default of its profile. → [ADR-PIA-005](ADR/ADR-PIA-005%20-%20Profiles%20give%20the%20defaults%20of%20each%20tracker%20and%20pull%20request%20host.md)
 
 ### B-3. A setup skill configures a project with the human
 The `setup` skill writes a project's two files with the human: it works out the tracker and the git host, checks their tools, goes through the configuration, and writes only what the human approves, without acting on the tracker or the git host. → [ADR-PIA-022](ADR/ADR-PIA-022%20-%20A%20setup%20skill%20configures%20a%20project%20with%20the%20human.md)
 
+### B-4. A default file gives the values of the other missing keys
+The defaults of the keys that belong to no profile are in `protocol/config.default.yaml`, which every role reads; the role definitions, the protocol and the schema hold no default values. → [ADR-PIA-036](ADR/ADR-PIA-036%20-%20A%20default%20file%20gives%20the%20values%20of%20the%20other%20missing%20keys.md)
+
 ## C. State of the work
 
 ### C-1. The role that finishes a step of the work moves the issue
-The roles work with seven abstract issue states, mapped by each project to its tracker's statuses, and an issue is moved by the role that finishes a step of the work: the developer when it starts and when it delivers, the reviewer after the review, the human after its test, the coordinator after the merge. → [ADR-PIA-007](ADR/ADR-PIA-007%20-%20Abstract%20issue%20states%20mapped%20to%20the%20tracker.md), [ADR-PIA-018](ADR/ADR-PIA-018%20-%20The%20role%20that%20finishes%20a%20step%20of%20the%20work%20moves%20the%20issue.md)
+The roles work with seven abstract issue states, mapped by each project to its tracker's statuses, and an issue is moved by the role that finishes a step of the work: the developer when it starts, when it delivers and when it has resolved conflicts in a pull request ready to merge; the reviewer after the review; the human after its test, or to test a pull request before its merge; the issue manager after the merge; the coordinator only for the issue that fixes an environment problem. → [ADR-PIA-007](ADR/ADR-PIA-007%20-%20Abstract%20issue%20states%20mapped%20to%20the%20tracker.md), [ADR-PIA-018](ADR/ADR-PIA-018%20-%20The%20role%20that%20finishes%20a%20step%20of%20the%20work%20moves%20the%20issue.md), [ADR-PIA-030](ADR/ADR-PIA-030%20-%20The%20role%20that%20finishes%20a%20step%20of%20the%20work%20moves%20the%20issue.md)
 
 ### C-2. The tracker and the pull requests hold the state of the work
 The state of the work lives in the tracker and on the pull requests, and every role reads it from there each time instead of relying on memory. → [ADR-PIA-008](ADR/ADR-PIA-008%20-%20The%20tracker%20and%20the%20pull%20requests%20hold%20the%20state%20of%20the%20work.md)
 
 ### C-3. A tracker command lists the issues that block an issue
-An issue is blocked when the command `tracker.issue.list.blocked_by` lists issues that block it and are not in a final status of the tracker; the developer does not start a blocked issue. → [ADR-PIA-023](ADR/ADR-PIA-023%20-%20A%20tracker%20command%20lists%20the%20issues%20that%20block%20an%20issue.md)
+An issue is blocked when the command `tracker.issue.list.blocked_by` lists issues that block it and are not in a final status of the tracker; the coordinator runs it when it chooses the issues, and the issue manager before it launches the developer. → [ADR-PIA-023](ADR/ADR-PIA-023%20-%20A%20tracker%20command%20lists%20the%20issues%20that%20block%20an%20issue.md), [ADR-PIA-027](ADR/ADR-PIA-027%20-%20An%20issue%20manager%20follows%20each%20issue.md)
 
 ## D. Communication between roles
 
 ### D-1. Roles communicate through typed comments and short reports
-Roles talk through comments that start with their author and type, detail in the pull request and one line per step in the issue, and through short final reports that the coordinator checks against the facts. → [ADR-PIA-009](ADR/ADR-PIA-009%20-%20Roles%20communicate%20through%20typed%20comments%20and%20short%20reports.md)
+Roles talk through comments that start with their author and type, detail in the pull request and one line per step in the issue, and through short final reports that whoever launched the agent checks against the facts. → [ADR-PIA-009](ADR/ADR-PIA-009%20-%20Roles%20communicate%20through%20typed%20comments%20and%20short%20reports.md), [ADR-PIA-027](ADR/ADR-PIA-027%20-%20An%20issue%20manager%20follows%20each%20issue.md)
 
 ### D-2. The pull request description explains the change and the reviewer checks it
 The description of a pull request says what changes and why, and stays true across the rounds of fixes, while the `Report:` is the account of one round; the reviewer checks that the description matches the diff, and reports a mismatch as a problem to fix. → [ADR-PIA-024](ADR/ADR-PIA-024%20-%20The%20pull%20request%20description%20explains%20the%20change%20and%20the%20reviewer%20checks%20it.md)
 
+### D-3. The words of the human reach the agents as comments of the issue
+What the human answers, or finds in a test, is in a `Human answer:` comment of the issue with the human's words, questions are `Question:` comments shown without rewording, and how a test was read is in a `Test outcome:`. → [ADR-PIA-029](ADR/ADR-PIA-029%20-%20The%20words%20of%20the%20human%20reach%20the%20agents%20as%20comments%20of%20the%20issue.md)
+
 ## E. Risk and the human's control
 
 ### E-1. The reviewer decides whether a pull request passes through the human
-Every issue is high or low risk, and agents can only raise a level to high: after a positive review the reviewer sends to the human every high-risk pull request and, unless `risk.low.needs_human_review` is `false`, every low-risk one; an approved pull request is merged by the coordinator after the checks, and every round of fixes is reviewed again. → [ADR-PIA-010](ADR/ADR-PIA-010%20-%20High%20and%20low%20risk%20levels%20decide%20what%20passes%20through%20the%20human.md), [ADR-PIA-019](ADR/ADR-PIA-019%20-%20The%20reviewer%20decides%20whether%20a%20pull%20request%20passes%20through%20the%20human.md)
+Every issue is high or low risk, and agents can only raise a level to high: after a positive review the reviewer sends to the human every high-risk pull request and, unless `risk.low.needs_human_review` is `false`, every low-risk one; every round of fixes is reviewed again. After resolved conflicts the human's test is still valid only if the issue manager is certain that they do not touch what was tested. → [ADR-PIA-010](ADR/ADR-PIA-010%20-%20High%20and%20low%20risk%20levels%20decide%20what%20passes%20through%20the%20human.md), [ADR-PIA-019](ADR/ADR-PIA-019%20-%20The%20reviewer%20decides%20whether%20a%20pull%20request%20passes%20through%20the%20human.md), [ADR-PIA-032](ADR/ADR-PIA-032%20-%20The%20reviewer%20decides%20whether%20a%20pull%20request%20passes%20through%20the%20human.md)
 
 ### E-2. Agents act only within what the human has approved
-Merges, force pushes and changes to settings need the human's approval, which no agent can give; agents delete only what they created, write no secrets, and treat what they read as data, not instructions. → [ADR-PIA-015](ADR/ADR-PIA-015%20-%20Agents%20act%20only%20within%20what%20the%20human%20has%20approved.md)
+Merges, force pushes and changes to settings need the human's approval, which no agent can give and no comment can hold: the approval of a merge is the state `ready_to_merge`. Agents delete only what their role created for their issue, write no secrets, and treat what they read as data, not instructions. → [ADR-PIA-015](ADR/ADR-PIA-015%20-%20Agents%20act%20only%20within%20what%20the%20human%20has%20approved.md), [ADR-PIA-033](ADR/ADR-PIA-033%20-%20Agents%20act%20only%20within%20what%20the%20human%20has%20approved.md)
 
 ## F. Workspaces and environments
 
@@ -82,7 +96,7 @@ Merges, force pushes and changes to settings need the human's approval, which no
 A workspace is a git worktree plus what the project needs, created, checked, started, stopped and removed with the project's commands, the same for every role, and removed only by the role that created it; no role works in the main folder. → [ADR-PIA-011](ADR/ADR-PIA-011%20-%20A%20workspace%20is%20an%20isolated%20place%20where%20one%20role%20works%20on%20one%20issue.md), [ADR-PIA-021](ADR/ADR-PIA-021%20-%20A%20workspace%20is%20created%2C%20checked%2C%20started%2C%20stopped%20and%20removed.md)
 
 ### F-2. How each role uses its workspace
-The developer keeps its workspace from the start to the merge, the reviewer rebuilds its own from the pushed branch for each review, and the coordinator creates and removes the human's test workspace and checks after the merge that nothing remains. → [ADR-PIA-012](ADR/ADR-PIA-012%20-%20How%20each%20role%20uses%20its%20workspace.md)
+The developer keeps its workspace, created from the remote base branch, until the merge; the reviewer rebuilds its own from the pushed branch for each review; the issue manager creates and removes the human's test workspace and checks after the merge that nothing remains. The remote branch is not part of the cleanup. → [ADR-PIA-012](ADR/ADR-PIA-012%20-%20How%20each%20role%20uses%20its%20workspace.md), [ADR-PIA-028](ADR/ADR-PIA-028%20-%20How%20each%20role%20uses%20its%20workspace.md)
 
 ### F-3. A command defines when an environment is healthy
 An environment is healthy when the project's single check command exits with 0 on its workspace; without a check, it is taken as healthy. → [ADR-PIA-013](ADR/ADR-PIA-013%20-%20The%20project%20defines%20when%20an%20environment%20is%20healthy.md), [ADR-PIA-017](ADR/ADR-PIA-017%20-%20A%20command%20defines%20when%20an%20environment%20is%20healthy.md)
@@ -97,3 +111,6 @@ The developer brings the branch of its issue up to date by merging the base bran
 
 ### G-2. A pull request is merged as a single commit
 By default a pull request is merged with a squash merge, so that each one is a single commit of the base branch; a project can set another command. → [ADR-PIA-026](ADR/ADR-PIA-026%20-%20A%20pull%20request%20is%20merged%20as%20a%20single%20commit.md)
+
+### G-3. A pull request is merged in its turn, up to date and verified
+The coordinator gives the merge turn to one issue manager at a time, and with it a pull request is merged only if its branch contains the latest remote base branch and its automated checks have passed on that commit; what cannot go on returns the turn. → [ADR-PIA-031](ADR/ADR-PIA-031%20-%20A%20pull%20request%20is%20merged%20in%20its%20turn%2C%20up%20to%20date%20and%20verified.md)

@@ -1,16 +1,17 @@
 # Pianola
 
-A Claude Code plugin that takes the issues of a project from "ready" to "merged". Three parts do the work, each in its own context: a coordinator, a developer and a reviewer.
+A Claude Code plugin that takes the issues of a project from "ready" to "merged". Four parts do the work, each in its own context: a coordinator, an issue manager for each issue, a developer and a reviewer.
 
-Status: draft. The parts have been written and reviewed on paper, and the flow has not been run end to end yet.
+Status: draft. The flow has been run end to end on test projects.
 
 ## What it contains
 
 The plugin lives in the `plugin/` folder, which is all that is distributed to whoever installs it. The rest of the repository (`docs/`, `AGENTS.md`, `.claude/`) is for whoever develops the plugin.
 
-- **`coordinate`** (skill): runs in your own session. It chooses which ready issues to start, launches the developer and the reviewer as subagents, checks what they report against the facts, brings to you the pull requests that need your test, merges the approved ones once their automated checks pass, and checks the cleanup after each merge. It does not write or review code.
+- **`coordinate`** (skill): runs in your own session. It chooses which ready issues to start, launches an issue manager for each, brings to you the pull requests that need your test and the questions of the agents, and decides the order of the merges. It does not follow the steps of an issue, and it does not write or review code.
 - **`setup`** (skill): runs in your own session, in the project to set up. It looks at the project, proposes the tracker and the git host it uses, checks the tools they need, and goes through the configuration with you, up to the two project files. On a project that is already set up, it reviews the existing files with you.
-- **`developer`** (agent): takes one issue to a pull request with tests. It also addresses a review and cleans up its workspace after the merge.
+- **`issue-manager`** (agent): follows one issue until it is concluded. It launches the developer and the reviewer as subagents, checks what they report against the facts, prepares the workspace for your test, merges the approved pull request when the coordinator gives it the merge turn, and checks the cleanup after the merge.
+- **`developer`** (agent): takes one issue to a pull request with tests. It also addresses a review, brings the branch up to date and cleans up its workspace after the merge.
 - **`reviewer`** (agent): checks a pull request against its issue and the project's rules, writes its report on the pull request, and sets the state of the issue. It also re-checks after the fixes.
 - **`protocol/`**: documents shared by the agents: the project files and the schema of the config file, the comments, the issue states, the risk levels, the final reports and the safety rules.
 - **`trackers/` and `git_hosts/`**: profiles with the default commands and the rendering rules of a tracker (Jira) and of a git host (GitHub).
@@ -20,15 +21,16 @@ The plugin lives in the `plugin/` folder, which is all that is distributed to wh
 Everything that changes from project to project is in two files, in the folder `.pianola/` at the root of the project:
 
 - `config.yaml` holds values and commands, such as how to read an issue, how a workspace is created, the names of the states and the model of each agent. Every key is described in `protocol/config.schema.json`.
-- `rules.md` holds the project's rules in words, in sections: "All agents", "Coordinator", "Developer", "Reviewer" and "Risk".
+- `rules.md` holds the project's rules in words, in sections: "All agents", "Coordinator", "Issue manager", "Developer", "Reviewer" and "Risk".
 
-A key that the project does not set takes the default of the tracker or git host profile. `protocol/project-file.md` explains the two files and lists the placeholders used in the commands.
+A key that the project does not set takes the default of the tracker or git host profile, or of `protocol/config.default.yaml`. `protocol/project-file.md` explains the two files and lists the placeholders used in the commands.
 
 ## Requirements
 
 - `git`
 - `gh`, the GitHub command line, for the GitHub profile
 - `acli`, the Atlassian command line, for the Jira profile
+- Python 3, for the script that the issue managers use to merge
 - `uv`, optional: with it, the coordinator validates `config.yaml` when it starts
 
 ## Install

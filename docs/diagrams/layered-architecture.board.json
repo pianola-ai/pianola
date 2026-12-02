@@ -58,7 +58,7 @@
       "color": "white",
       "h": 110,
       "kind": "hexagon",
-      "text": "**agents/**\ndeveloper, reviewer",
+      "text": "**agents/**\nissue-manager, developer, reviewer",
       "type": "shape",
       "w": 260,
       "x": 30,
@@ -78,7 +78,7 @@
       "color": "white",
       "h": 130,
       "kind": "document",
-      "text": "**protocol/**\nstates, comments, reports, risk, safety, config schema",
+      "text": "**protocol/**\nstates, comments, reports, risk, safety, config schema and defaults",
       "type": "shape",
       "w": 260,
       "x": 580,
@@ -96,13 +96,13 @@
     },
     "e8": {
       "color": "white",
-      "h": 90,
+      "h": 110,
       "kind": "pill",
-      "text": "**scripts/**\nvalidate-config.py",
+      "text": "**scripts/**\nvalidate-config.py\nmerge-turn.py",
       "type": "shape",
       "w": 210,
       "x": 1160,
-      "y": 60
+      "y": 50
     },
     "e9": {
       "h": 380,
@@ -154,7 +154,7 @@
       "color": "white",
       "h": 90,
       "kind": "pill",
-      "text": "**git host** commands\ncreate, read, checks, merge",
+      "text": "**git host** commands\ncreate, update, read, checks, merge",
       "type": "shape",
       "w": 300,
       "x": 700,

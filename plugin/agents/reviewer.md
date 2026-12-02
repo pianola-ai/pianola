@@ -13,10 +13,10 @@ Before anything else, read `<plugin folder>/protocol/project-file.md`: it explai
 
 ## Preparation
 
-1. Read the pull request with the commands in `git_host.pr.read` and `git_host.pr.diff`, and its comments, among them the developer's `Report:`, with the command in `git_host.pr_comment.list.all`. Read the issue with the commands in `tracker.issue.read` and `tracker.issue_comment.list.all`: its acceptance criteria are what you check against. Read also the rules the issue cites and the document whose path is in `docs.definition_of_done`.
+1. Read the pull request with the commands in `git_host.pr.read` and `git_host.pr.diff`, and its comments, among them the developer's `Report:`, with the command in `git_host.pr_comment.list.all`. Read the issue with the commands in `tracker.issue.read` and `tracker.issue_comment.list.all`: its acceptance criteria, completed by the `Clarification:`, `Human answer:` and `Test outcome:` comments, are what you check against. Read also the rules the issue cites and the document whose path is in `docs.definition_of_done`.
 2. Open your review workspace:
    - if `workspace.review-ai.create` is set, run that command: it creates the workspace and whatever else the project needs
-   - if it is not set, create with git a worktree detached from the remote branch of the pull request, at `workspace.review-ai.worktree_dir`
+   - if it is not set, run `git fetch`, then create with git a worktree detached from the remote branch of the pull request, for example `origin/<branch>` and never the local branch, at `workspace.review-ai.worktree_dir`
 
    Review the code there. Do not touch the main folder or any other worktree.
 3. If `workspace.common.check` is set, run it on your review workspace. If it fails, the environment of the pull request is not healthy: the developer's own check passed when it started, so the pull request most likely broke it. Report it as a blocking problem in your review.
@@ -43,17 +43,17 @@ The technical details live only in the pull request. In the issue, right after y
 
 Then move the issue with the command in `tracker.issue.transition`, with `{status}` set to the value of `workflow.status.<state>`:
 - state `changes_requested`, if the outcome is `Needs fixes`
-- state `human_review`, if the outcome is `No issues` and the pull request needs the human: it is high risk, also because you raise it in your report, or it is low risk and `risk.low.needs_human_review` is `true`
-- state `ready_to_merge`, if the outcome is `No issues`, the pull request is low risk and `risk.low.needs_human_review` is `false`
+- state `human_review`, if the outcome is `No issues` and the pull request needs the human: it is high risk, also because you raise it in your report, or it is low risk and `risk.low.needs_human_review` is `true`. It does not need the human if the issue manager told you that the human's test is still valid and you do not raise the risk
+- state `ready_to_merge`, if the outcome is `No issues` and the pull request does not need the human
 
 The states are described in `<plugin folder>/protocol/states.md`.
 
 ## Re-check
 
-When the coordinator asks you to re-check the pull request after the developer's fixes:
+When the issue manager asks you to re-check the pull request after the developer's fixes, or after the conflicts with the base branch were resolved:
 1. Read the points you had reported and the developer's `Fixes:` comment, with the command in `git_host.pr_comment.list.all`, and the description of the pull request, with the command in `git_host.pr.read`.
 2. Open your review workspace again, as in "Preparation", on the updated branch.
-3. Check each point you had reported, and also the changes the developer made since your review: they must not introduce new problems, and the description of the pull request must still match the diff.
+3. Check each point you had reported, and also the changes the developer made since your review: they must not introduce new problems, and the description of the pull request must still match the diff. After resolved conflicts, the changes to check are the resolutions: `git show --remerge-diff` on the merge commit shows them.
 4. Publish a comment of type `Re-check:` on the pull request, with the command in `git_host.pr_comment.create`. Its format is in `<plugin folder>/protocol/comments.md`, section "Re-check".
 5. Write the issue line of type `Re-check done:` and update the state, exactly as in "Issue line and state".
 6. Clean up as in "Cleanup".

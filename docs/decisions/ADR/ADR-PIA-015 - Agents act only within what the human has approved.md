@@ -1,5 +1,5 @@
 # ADR-PIA-015 - Agents act only within what the human has approved
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-PIA-033](ADR-PIA-033%20-%20Agents%20act%20only%20within%20what%20the%20human%20has%20approved.md)
 - **Date:** 2026-11-24
 - **Relations:** none
 - **See:** [README](../../../README.md)

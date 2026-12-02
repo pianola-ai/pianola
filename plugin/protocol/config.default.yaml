@@ -1,0 +1,11 @@
+# The values of the keys that the config file of a project does not set.
+# It is not an example and it is not copied into a project.
+# The defaults of the keys tracker.* and git_host.* are in their profiles.
+risk:
+  low:
+    needs_human_review: true
+
+coordination:
+  max_parallel_issues: 3
+  max_review_rounds: 2
+  max_checks_wait_minutes: 30

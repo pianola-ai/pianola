@@ -20,6 +20,7 @@ tracker:
     add_dependency: acli jira workitem link create --out {blocked} --in {blocker} --type Blocks --yes
     list:
       ready: python tools/ready-issues.py
+      started: acli jira workitem search --jql 'project = XXX AND status in ("In Progress", "AI Review", "Changes requested", "Human review", "Ready to merge") ORDER BY rank' --fields "key,summary,status,labels" --json
       # Default of trackers/jira.md.
       blocked_by: acli jira workitem search --jql 'issue in linkedIssues({key}, "is blocked by") AND statusCategory != Done' --fields "key,status,summary" --json
   issue_comment:
@@ -38,6 +39,8 @@ git_host:
     # Default of git_hosts/github.md, written here only to show the key.
     create: gh pr create --title "{title}" --body-file {file}
     # Default of git_hosts/github.md.
+    update: gh pr edit {pr} --title "{title}" --body-file {file}
+    # Default of git_hosts/github.md.
     read: gh pr view {pr}
     # Default of git_hosts/github.md.
     diff: gh pr diff {pr}
@@ -45,9 +48,14 @@ git_host:
     # Default of git_hosts/github.md.
     checks: gh pr checks {pr}
     # Default of git_hosts/github.md.
+    checks_count: gh pr view {pr} --json statusCheckRollup --jq ".statusCheckRollup | length"
+    # Default of git_hosts/github.md.
     files: gh pr diff {pr} --name-only
     title_pattern: "{title} ({key})"
     description_header: "Jira: [{key}]({issue_url})"
+  commit:
+    # Default of git_hosts/github.md.
+    checks: gh run list --commit {commit}
   pr_comment:
     # Default of git_hosts/github.md.
     create: gh pr comment {pr} --body-file {file}
@@ -92,8 +100,9 @@ risk:
     label: "risk:high"
 
 coordination:
-  max_parallel_developers: 3
+  max_parallel_issues: 3
   max_review_rounds: 2
+  max_checks_wait_minutes: 30
 
 workflow:
   status:
@@ -106,6 +115,7 @@ workflow:
     done: Done
 
 models:
+  issue_manager: claude-opus-5-5
   developer: claude-opus-5-5
   reviewer: claude-opus-5-5
 

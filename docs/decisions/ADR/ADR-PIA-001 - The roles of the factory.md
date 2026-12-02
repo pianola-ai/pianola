@@ -1,5 +1,5 @@
 # ADR-PIA-001 - The roles of the factory
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-PIA-027](ADR-PIA-027%20-%20An%20issue%20manager%20follows%20each%20issue.md)
 - **Date:** 2026-11-24
 - **Relations:** none
 - **See:** [README](../../../README.md)

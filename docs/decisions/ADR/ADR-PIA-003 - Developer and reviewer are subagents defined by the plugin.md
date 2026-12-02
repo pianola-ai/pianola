@@ -1,5 +1,5 @@
 # ADR-PIA-003 - Developer and reviewer are subagents defined by the plugin
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-PIA-027](ADR-PIA-027%20-%20An%20issue%20manager%20follows%20each%20issue.md)
 - **Date:** 2026-11-24
 - **Relations:** none
 - **See:** [README](../../../README.md)

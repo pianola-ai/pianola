@@ -10,8 +10,10 @@ Example of `.pianola/rules.md`. The rules come from a real project, with its nam
 
 ## Coordinator
 - The issues that are not for the agents, such as the prerequisites that the customer provides, are reminded to the user.
-- The user authorized the automatic merge of the low-risk pull requests after the automated checks. The pull requests are merged with a squash merge, and the host's own auto-merge is off: the coordinator runs the merge itself once the checks pass.
 - Issues that touch the same files (security configuration, Compose files) must not run together. The conflict is declared with a `Blocks` link between the two issues, like the other dependencies, never with labels or lines of text.
+
+## Issue manager
+- The user authorized the automatic merge of the low-risk pull requests after the automated checks. The pull requests are merged with a squash merge, and the host's own auto-merge is off: the issue manager runs the merge itself once the checks pass.
 
 ## Developer
 - The Docker stacks you start are called `xxx-<number>-<name>-build`, and the ports are assigned by `tools/issue_env.py`. For manual commands use `docker compose -p xxx-<number>-<name>-build --env-file .env.local ...` inside your worktree, so that Compose reads the right ports.

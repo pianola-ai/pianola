@@ -18,7 +18,6 @@
         "e13",
         "e14",
         "e15",
-        "e16",
         "e17",
         "e18",
         "e19",
@@ -75,28 +74,28 @@
       "color": "blue",
       "h": 100,
       "kind": "hexagon",
-      "text": "**Developer**\nsubagent, background",
+      "text": "**Developer**\nsubagent",
       "type": "shape",
       "w": 300,
-      "x": 620,
+      "x": 1180,
       "y": 40
     },
     "e7": {
       "size": "small",
-      "text": "Assignments:\n- work on the issue\n- fix an environment problem\n- address the review\n- clean up after the merge",
+      "text": "Assignments:\n- work on the issue\n- resume the work on the issue\n- address the review\n- bring the branch up to date\n- clean up after the merge",
       "type": "text",
       "wrap": 300,
-      "x": 620,
+      "x": 1180,
       "y": 160
     },
     "e8": {
       "color": "peach",
       "h": 100,
       "kind": "hexagon",
-      "text": "**Reviewer**\nsubagent, background",
+      "text": "**Reviewer**\nsubagent",
       "type": "shape",
       "w": 300,
-      "x": 620,
+      "x": 1180,
       "y": 330
     },
     "e9": {
@@ -104,8 +103,8 @@
       "text": "Assignments:\n- review the pull request\n- re-check the pull request",
       "type": "text",
       "wrap": 300,
-      "x": 620,
-      "y": 462.015366525323
+      "x": 1180,
+      "y": 442
     },
     "e10": {
       "color": "white",
@@ -130,16 +129,16 @@
       "from": "e5",
       "fromSide": "right",
       "label": "launches",
-      "to": "e6",
+      "to": "e21",
       "toSide": "left",
       "type": "arrow"
     },
     "e13": {
-      "color": "purple",
-      "from": "e5",
+      "color": "green",
+      "from": "e21",
       "fromSide": "right",
       "label": "launches",
-      "to": "e8",
+      "to": "e6",
       "toSide": "left",
       "type": "arrow"
     },
@@ -154,31 +153,22 @@
     },
     "e15": {
       "bends": [
-        "h",
-        220,
-        240
+        "v",
+        120
       ],
       "dash": true,
-      "from": "e6",
+      "from": "e21",
       "label": "final report wakes it up",
       "to": "e5",
       "type": "arrow"
     },
-    "e16": {
-      "dash": true,
-      "from": "e8",
-      "fromSide": "bottom",
-      "to": "e5",
-      "toSide": "bottom",
-      "type": "arrow"
-    },
     "e17": {
       "size": "small",
-      "text": "Colour = role. Shape = implementation: rounded = skill, hexagon = subagent, pill = script, section = session. Dashed = the final report wakes the coordinator up.",
+      "text": "Colour = role. Shape = implementation: rounded = skill, hexagon = subagent, pill = script, section = session. Dashed = the final report wakes the coordinator up. The issue manager launches one agent at a time and waits for its final report.",
       "type": "text",
       "wrap": 920,
       "x": 0,
-      "y": 640
+      "y": 720
     },
     "e18": {
       "color": "white",
@@ -206,6 +196,52 @@
       "label": "before writing, if uv",
       "to": "e10",
       "toSide": "top",
+      "type": "arrow"
+    },
+    "e21": {
+      "color": "green",
+      "h": 100,
+      "kind": "hexagon",
+      "text": "**Issue manager**\nsubagent, background",
+      "type": "shape",
+      "w": 320,
+      "x": 620,
+      "y": 330
+    },
+    "e22": {
+      "size": "small",
+      "text": "Assignments:\n- follow the issue\n- follow the issue that fixes an environment problem\n- take the merge turn",
+      "type": "text",
+      "wrap": 340,
+      "x": 620,
+      "y": 530
+    },
+    "e23": {
+      "color": "green",
+      "from": "e21",
+      "fromSide": "right",
+      "label": "launches",
+      "to": "e8",
+      "toSide": "left",
+      "type": "arrow"
+    },
+    "e24": {
+      "color": "white",
+      "h": 64,
+      "kind": "pill",
+      "text": "merge-turn.py",
+      "type": "shape",
+      "w": 260,
+      "x": 1180,
+      "y": 600
+    },
+    "e25": {
+      "color": "green",
+      "from": "e21",
+      "fromSide": "right",
+      "label": "in the merge turn",
+      "to": "e24",
+      "toSide": "left",
       "type": "arrow"
     }
   }

@@ -239,11 +239,11 @@
     "e20": {
       "color": "ink",
       "from": "e8",
-      "fromSide": "bottom",
+      "fromSide": "left",
       "label": "requests changes",
       "size": "body",
       "to": "e7",
-      "toSide": "bottom",
+      "toSide": "right",
       "type": "arrow",
       "width": 4
     },
@@ -259,13 +259,15 @@
       "width": 4
     },
     "e22": {
-      "color": "purple",
+      "bends": [
+        "h",
+        170
+      ],
+      "color": "green",
       "from": "e6",
-      "fromSide": "bottom",
       "label": "merges",
       "size": "body",
       "to": "e9",
-      "toSide": "right",
       "type": "arrow",
       "width": 4
     },
@@ -347,6 +349,53 @@
       "text": "reviewer",
       "type": "text",
       "x": 972,
+      "y": 1112
+    },
+    "e32": {
+      "bends": [
+        "h",
+        230,
+        -62
+      ],
+      "color": "blue",
+      "from": "e6",
+      "label": "resolves conflicts",
+      "size": "body",
+      "to": "e5",
+      "type": "arrow",
+      "width": 4
+    },
+    "e33": {
+      "bends": [
+        "v",
+        110
+      ],
+      "color": "ink",
+      "from": "e6",
+      "label": "wants to test it",
+      "size": "body",
+      "to": "e8",
+      "type": "arrow",
+      "width": 4
+    },
+    "e34": {
+      "color": "green",
+      "points": [
+        0,
+        0,
+        80,
+        0
+      ],
+      "type": "stroke",
+      "width": 8,
+      "x": 1180,
+      "y": 1132
+    },
+    "e35": {
+      "size": "large",
+      "text": "issue manager",
+      "type": "text",
+      "x": 1272,
       "y": 1112
     }
   }

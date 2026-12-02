@@ -94,7 +94,7 @@
       "type": "shape",
       "w": 300,
       "x": 20,
-      "y": 530
+      "y": 670
     },
     "e7": {
       "color": "purple",
@@ -104,7 +104,7 @@
       "type": "shape",
       "w": 230,
       "x": -340,
-      "y": 575
+      "y": 715
     },
     "e8": {
       "color": "purple",
@@ -114,17 +114,17 @@
       "type": "shape",
       "w": 300,
       "x": 20,
-      "y": 760
+      "y": 900
     },
     "e9": {
       "color": "purple",
       "h": 90,
       "kind": "rect",
-      "text": "Launch a developer on it: the environment is known to be unhealthy",
+      "text": "Launch an issue manager on it: the environment is known to be unhealthy",
       "type": "shape",
       "w": 340,
       "x": 0,
-      "y": 900
+      "y": 1040
     },
     "e10": {
       "color": "purple",
@@ -134,7 +134,7 @@
       "type": "shape",
       "w": 340,
       "x": 0,
-      "y": 1050
+      "y": 1190
     },
     "e11": {
       "color": "purple",
@@ -144,7 +144,7 @@
       "type": "shape",
       "w": 340,
       "x": 0,
-      "y": 1200
+      "y": 1340
     },
     "e12": {
       "color": "white",
@@ -154,7 +154,7 @@
       "type": "shape",
       "w": 340,
       "x": 0,
-      "y": 1340
+      "y": 1480
     },
     "e13": {
       "color": "blue",
@@ -170,11 +170,11 @@
       "color": "purple",
       "h": 70,
       "kind": "rect",
-      "text": "The coordinator brings it to the human",
+      "text": "The coordinator shows it to the human",
       "type": "shape",
       "w": 340,
       "x": 760,
-      "y": 540
+      "y": 940
     },
     "e15": {
       "color": "white",
@@ -184,7 +184,7 @@
       "type": "shape",
       "w": 160,
       "x": 850,
-      "y": 680
+      "y": 1070
     },
     "e16": {
       "from": "e3",
@@ -212,7 +212,7 @@
     "e19": {
       "from": "e5",
       "fromSide": "bottom",
-      "to": "e6",
+      "to": "e38",
       "toSide": "top",
       "type": "arrow"
     },
@@ -272,7 +272,7 @@
     "e27": {
       "from": "e13",
       "fromSide": "bottom",
-      "to": "e14",
+      "to": "e34",
       "toSide": "top",
       "type": "arrow"
     },
@@ -285,19 +285,19 @@
     },
     "e29": {
       "size": "small",
-      "text": "Examples: unhealthy environment (yes). Issue blocked, decision missing, workspace that cannot be created, key missing from the config (no).",
+      "text": "Examples: unhealthy environment (yes). Decision missing, workspace that cannot be created, key missing from the config (no). A blocked issue stops earlier, before the developer is launched.",
       "type": "text",
       "wrap": 400,
       "x": 760,
-      "y": 900
+      "y": 1260
     },
     "e30": {
       "size": "small",
-      "text": "After the work has started the tree does not apply: changes that break the environment and cannot be fixed end in DECISION NEEDED, and a failing check in the reviewer's workspace is a blocking problem of the review. Sources: ADR-PIA-020, agents/developer.md, skills/coordinate/SKILL.md.",
+      "text": "After the work has started the tree does not apply: changes that break the environment and cannot be fixed end in DECISION NEEDED, and a failing check in the reviewer's workspace is a blocking problem of the review. Sources: ADR-PIA-020, agents/issue-manager.md, agents/developer.md, skills/coordinate/SKILL.md.",
       "type": "text",
       "wrap": 400,
       "x": 760,
-      "y": 1030
+      "y": 1370
     },
     "e31": {
       "color": "blue",
@@ -308,7 +308,7 @@
       "type": "shape",
       "w": 170,
       "x": 760,
-      "y": 1220
+      "y": 1570
     },
     "e32": {
       "color": "purple",
@@ -319,14 +319,95 @@
       "type": "shape",
       "w": 170,
       "x": 950,
-      "y": 1220
+      "y": 1570
     },
     "e33": {
       "size": "small",
       "text": "Colour and shape = who acts",
       "type": "text",
       "x": 760,
-      "y": 1180
+      "y": 1530
+    },
+    "e34": {
+      "color": "green",
+      "h": 160,
+      "kind": "diamond",
+      "text": "Can a cited source answer it?",
+      "type": "shape",
+      "w": 300,
+      "x": 780,
+      "y": 540
+    },
+    "e35": {
+      "color": "green",
+      "h": 90,
+      "kind": "rect",
+      "text": "Writes the Clarification: and launches the developer again",
+      "type": "shape",
+      "w": 320,
+      "x": 1200,
+      "y": 575
+    },
+    "e36": {
+      "color": "green",
+      "h": 90,
+      "kind": "rect",
+      "text": "Writes the Question: and ends with DECISION NEEDED",
+      "type": "shape",
+      "w": 340,
+      "x": 760,
+      "y": 790
+    },
+    "e37": {
+      "color": "green",
+      "h": 56,
+      "kind": "hexagon",
+      "size": "small",
+      "text": "issue manager",
+      "type": "shape",
+      "w": 180,
+      "x": 1140,
+      "y": 1570
+    },
+    "e38": {
+      "color": "green",
+      "h": 70,
+      "kind": "rect",
+      "text": "Passes it on in its own report and ends",
+      "type": "shape",
+      "w": 340,
+      "x": 0,
+      "y": 530
+    },
+    "e39": {
+      "from": "e38",
+      "fromSide": "bottom",
+      "to": "e6",
+      "toSide": "top",
+      "type": "arrow"
+    },
+    "e40": {
+      "from": "e34",
+      "fromSide": "right",
+      "label": "yes",
+      "to": "e35",
+      "toSide": "left",
+      "type": "arrow"
+    },
+    "e41": {
+      "from": "e34",
+      "fromSide": "bottom",
+      "label": "no",
+      "to": "e36",
+      "toSide": "top",
+      "type": "arrow"
+    },
+    "e42": {
+      "from": "e36",
+      "fromSide": "bottom",
+      "to": "e14",
+      "toSide": "top",
+      "type": "arrow"
     }
   }
 }

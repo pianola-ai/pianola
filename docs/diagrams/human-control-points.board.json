@@ -65,17 +65,26 @@
         "r15": {
           "c1": "white"
         },
+        "r16": {
+          "c1": "yellow"
+        },
+        "r17": {
+          "c1": "yellow"
+        },
+        "r18": {
+          "c1": "peach"
+        },
         "r2": {
-          "c1": "green"
+          "c1": "pink"
         },
         "r3": {
-          "c1": "green"
+          "c1": "pink"
         },
         "r4": {
-          "c1": "green"
+          "c1": "pink"
         },
         "r5": {
-          "c1": "green"
+          "c1": "pink"
         },
         "r6": {
           "c1": "yellow"
@@ -101,9 +110,9 @@
         "r10": {
           "at": 10,
           "c1": "Stuck work",
-          "c2": "review still not positive after max_review_rounds",
-          "c3": "Coordinator",
-          "c4": "decides how to go on"
+          "c2": "review rounds at coordination.max_review_rounds, not converging, or a disagreement no source settles",
+          "c3": "Issue manager",
+          "c4": "answers the Question: of the issue"
         },
         "r11": {
           "at": 11,
@@ -116,13 +125,13 @@
           "at": 12,
           "c1": "Stuck work",
           "c2": "pull request missing, or issue in the wrong state",
-          "c3": "Coordinator",
+          "c3": "Issue manager",
           "c4": "decides how to go on"
         },
         "r13": {
           "at": 13,
           "c1": "Stuck work",
-          "c2": "repository refuses the merge, or the checks fail",
+          "c2": "merge turn returned: checks failed, merge refused or error",
           "c3": "Coordinator",
           "c4": "decides how to go on"
         },
@@ -140,6 +149,27 @@
           "c3": "Coordinator",
           "c4": "is informed, nothing to do"
         },
+        "r16": {
+          "at": 7.3,
+          "c1": "Missing input",
+          "c2": "issue blocked by another one",
+          "c3": "Issue manager",
+          "c4": "nothing until the other issue is done, or removes the dependency"
+        },
+        "r17": {
+          "at": 7.6,
+          "c1": "Missing input",
+          "c2": "test outcome: a requirement that is work of its own or contradicts the issue, a misunderstanding, or no problem described",
+          "c3": "Issue manager",
+          "c4": "answers the Question: of the issue"
+        },
+        "r18": {
+          "at": 13.5,
+          "c1": "Stuck work",
+          "c2": "merge turn returned twice in a row: checks too slow",
+          "c3": "Coordinator",
+          "c4": "decides how to go on"
+        },
         "r2": {
           "at": 2,
           "c1": "Approval",
@@ -152,20 +182,20 @@
           "c1": "Approval",
           "c2": "merge, force push, change to settings",
           "c3": "any agent",
-          "c4": "approves; only the coordinator merges, from ready_to_merge"
+          "c4": "approves; only the issue manager merges, in its turn, from ready_to_merge"
         },
         "r4": {
           "at": 4,
           "c1": "Approval",
           "c2": "low-risk merge without a test",
           "c3": "project config",
-          "c4": "approved in advance with risk.low_needs_human_review: false"
+          "c4": "approved in advance with risk.low.needs_human_review: false"
         },
         "r5": {
           "at": 5,
           "c1": "Approval",
           "c2": "risk back from high to low",
-          "c3": "Coordinator",
+          "c3": "Issue manager",
           "c4": "only the human changes the label"
         },
         "r6": {
@@ -178,15 +208,15 @@
         "r7": {
           "at": 7,
           "c1": "Missing input",
-          "c2": "issue blocked, or a decision is missing",
-          "c3": "Developer",
-          "c4": "answers the question in the issue"
+          "c2": "a gap in the issue that no source answers, or an issue too large for one pull request",
+          "c3": "Issue manager",
+          "c4": "answers the Question: of the issue"
         },
         "r8": {
           "at": 8,
           "c1": "Missing input",
           "c2": "config invalid, or a key the work needs is missing",
-          "c3": "Coordinator, Developer",
+          "c3": "any agent",
           "c4": "fixes the project files"
         },
         "r9": {
@@ -203,11 +233,11 @@
     },
     "e4": {
       "size": "small",
-      "text": "Sources: protocol/safety.md, protocol/risk.md, agents/developer.md, skills/coordinate/SKILL.md. Missing input and stuck work reach the human through DECISION NEEDED.",
+      "text": "Sources: protocol/safety.md, protocol/risk.md, agents/issue-manager.md, agents/developer.md, skills/coordinate/SKILL.md. The coordinator brings to the human what the other agents raise.",
       "type": "text",
       "wrap": 1250,
       "x": 0,
-      "y": 720
+      "y": 980
     }
   }
 }
