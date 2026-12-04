@@ -1,5 +1,5 @@
 # ADR-PIA-027 - An issue manager follows each issue
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-PIA-037](ADR-PIA-037%20-%20The%20issue%20manager%20may%20talk%20with%20the%20human%20about%20its%20issue.md)
 - **Date:** 2026-12-02
 - **Relations:** supersedes [ADR-PIA-001](ADR-PIA-001%20-%20The%20roles%20of%20the%20factory.md) and [ADR-PIA-003](ADR-PIA-003%20-%20Developer%20and%20reviewer%20are%20subagents%20defined%20by%20the%20plugin.md)
 - **See:** [README](../../../README.md)

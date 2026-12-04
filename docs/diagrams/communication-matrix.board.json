@@ -184,7 +184,7 @@
           "c1": "Human answer",
           "c2": "Coordinator, Issue manager",
           "c3": "issue",
-          "c4": "what the human answered or found, in the human's words: the Issue manager when the human answered in the tracker"
+          "c4": "what the human decided, in the human's words: the Issue manager when the human answered to it or in the tracker"
         },
         "r2": {
           "at": 2,

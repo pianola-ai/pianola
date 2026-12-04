@@ -18,7 +18,7 @@ The free text after the colon follows `language.texts` from the config file, lik
 | Re-check done | Reviewer | issue | one line: the outcome and the link to the re-check comment in the pull request |
 | Clarification | Issue manager | issue | an answer that completes the issue, with its source |
 | Question | Issue manager | issue | a question for the human, the options and the recommendation, or why the issue needs the human |
-| Human answer | Coordinator, or Issue manager when the human answered in the tracker | issue | what the human answered or found, in the human's words |
+| Human answer | Coordinator, or Issue manager when the human answered to it or in the tracker | issue | what the human answered or found, in the human's words |
 | Test outcome | Issue manager | issue | how each point of the human's test was read, and what the developer will do |
 | Blocked by | Coordinator | issue | one line: the issue that blocks this one and why |
 | Risk raised | Issue manager | issue | one line: why the risk of the pull request is high |
@@ -75,7 +75,7 @@ In issues started with an earlier version of the plugin, `Risk raised`, `Merged`
 - `[Issue manager] Cleanup done:`, written in the issue after checking that no worktree, branch or environment of the issue remains.
 - `[Issue manager] Clarification: <answer>. Source: <source>`. It completes the acceptance criteria of the issue: the developer and the reviewer follow it like them. The source is a rule, a document, a decision, an answer by the human, or a file of the code.
 - `[Issue manager] Question: <question>`, with the options and the recommendation. It is open until a `Human answer:` or a comment by the human follows it.
-- `[Coordinator] Human answer: <the human's words>`.
+- `[Coordinator] Human answer: <the human's words>`, or `[Issue manager] Human answer:` when the human answered to the issue manager. It holds a decision of the human: a conversation in which the human asks for clarifications is not written.
 - `[Issue manager] Test outcome:`, one line for each point: defect, new requirement or misunderstanding, and what the developer will do.
 
 A comment without an agent in square brackets at its start is by the human.

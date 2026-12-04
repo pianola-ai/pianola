@@ -38,7 +38,7 @@ Titles and subtitles follow the register of technical documentation. The title n
 ### Roles and responsibilities
 - **Shows:** a table with one column per role: implementation, what it does, what it must not do, the transitions it makes.
 - **Leaves out:** the order of the work.
-- **Sources:** ADR-PIA-027, `protocol/states.md`, `protocol/safety.md`, the agent definitions, `skills/coordinate/SKILL.md`.
+- **Sources:** ADR-PIA-037, `protocol/states.md`, `protocol/safety.md`, the agent definitions, `skills/coordinate/SKILL.md`.
 
 ### Activation graph
 - **Shows:** the entities that run something (the human's session, the skills, the subagents, the plugin's scripts), the arrows "launches, loads or runs" with the assignment or condition of each, and the final reports of the issue managers, which wake the coordinator up.

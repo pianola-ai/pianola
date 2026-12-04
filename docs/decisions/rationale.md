@@ -10,6 +10,7 @@ The current rationale of the project's design: the rules in force and why. The h
 | What is the protocol?                                           | [A-3](#a-3-the-protocol-holds-the-rules-shared-by-all-roles)                             |
 | Who answers what an issue leaves open?                          | [A-4](#a-4-the-issue-manager-fills-the-gaps-of-an-issue-only-with-a-cited-source)        |
 | When do the rounds of review stop?                              | [A-5](#a-5-the-issue-manager-decides-when-the-rounds-of-review-stop)                     |
+| Can the human talk with an issue manager?                       | [A-6](#a-6-the-issue-manager-may-talk-with-the-human-about-its-issue)                    |
 | How is a project configured?                                    | [B-1](#b-1-the-project-configuration-is-a-config-file-and-a-rules-file)                  |
 | Where does a missing key of `tracker` or `git_host` come from?  | [B-2](#b-2-profiles-give-the-defaults-of-each-tracker-and-git-host)                      |
 | How is a project set up the first time?                         | [B-3](#b-3-a-setup-skill-configures-a-project-with-the-human)                            |
@@ -32,7 +33,7 @@ The current rationale of the project's design: the rules in force and why. The h
 ## A. Roles and orchestration
 
 ### A-1. An issue manager follows each issue
-The work is split between the human and four agent roles, each in its own context: the coordinator follows the project, and an issue manager for each issue launches the developer and the reviewer and follows the issue until it waits for something else. The three roles below the coordinator are agent types of the plugin, launched as subagents with a short assignment; neither the coordinator nor the issue manager writes or reviews code. → [ADR-PIA-001](ADR/ADR-PIA-001%20-%20The%20roles%20of%20the%20factory.md), [ADR-PIA-003](ADR/ADR-PIA-003%20-%20Developer%20and%20reviewer%20are%20subagents%20defined%20by%20the%20plugin.md), [ADR-PIA-027](ADR/ADR-PIA-027%20-%20An%20issue%20manager%20follows%20each%20issue.md)
+The work is split between the human and four agent roles, each in its own context: the coordinator follows the project, and an issue manager for each issue launches the developer and the reviewer and follows the issue until it waits for something else. The three roles below the coordinator are agent types of the plugin, launched as subagents with a short assignment; neither the coordinator nor the issue manager writes or reviews code. → [ADR-PIA-001](ADR/ADR-PIA-001%20-%20The%20roles%20of%20the%20factory.md), [ADR-PIA-003](ADR/ADR-PIA-003%20-%20Developer%20and%20reviewer%20are%20subagents%20defined%20by%20the%20plugin.md), [ADR-PIA-027](ADR/ADR-PIA-027%20-%20An%20issue%20manager%20follows%20each%20issue.md), [ADR-PIA-037](ADR/ADR-PIA-037%20-%20The%20issue%20manager%20may%20talk%20with%20the%20human%20about%20its%20issue.md)
 
 ### A-2. The coordinator runs in the human's session
 The coordinator is a skill loaded in the human's own session, because it talks to the human and is woken up by the agents it launches. → [ADR-PIA-002](ADR/ADR-PIA-002%20-%20The%20coordinator%20runs%20in%20the%20human%27s%20session.md)
@@ -45,6 +46,9 @@ The issue manager completes an issue only with an answer it derives from a sourc
 
 ### A-5. The issue manager decides when the rounds of review stop
 The issue manager judges the rounds of fixes before each new one, and stops with a `Question:` when they reach the limit or do not converge. → [ADR-PIA-035](ADR/ADR-PIA-035%20-%20The%20issue%20manager%20decides%20when%20the%20rounds%20of%20review%20stop.md)
+
+### A-6. The issue manager may talk with the human about its issue
+The issue manager may talk with the human about its issue when it runs where the human can reach it; clarifications stay in the conversation, and a decision of the human goes in a `Human answer:` comment before the issue manager acts on it. → [ADR-PIA-037](ADR/ADR-PIA-037%20-%20The%20issue%20manager%20may%20talk%20with%20the%20human%20about%20its%20issue.md)
 
 ## B. Project configuration
 
@@ -80,7 +84,7 @@ Roles talk through comments that start with their author and type, detail in the
 The description of a pull request says what changes and why, and stays true across the rounds of fixes, while the `Report:` is the account of one round; the reviewer checks that the description matches the diff, and reports a mismatch as a problem to fix. → [ADR-PIA-024](ADR/ADR-PIA-024%20-%20The%20pull%20request%20description%20explains%20the%20change%20and%20the%20reviewer%20checks%20it.md)
 
 ### D-3. The words of the human reach the agents as comments of the issue
-What the human answers, or finds in a test, is in a `Human answer:` comment of the issue with the human's words, questions are `Question:` comments shown without rewording, and how a test was read is in a `Test outcome:`. → [ADR-PIA-029](ADR/ADR-PIA-029%20-%20The%20words%20of%20the%20human%20reach%20the%20agents%20as%20comments%20of%20the%20issue.md)
+What the human answers, or finds in a test, is in a `Human answer:` comment of the issue with the human's words, questions are `Question:` comments shown without rewording, and how a test was read is in a `Test outcome:`. → [ADR-PIA-029](ADR/ADR-PIA-029%20-%20The%20words%20of%20the%20human%20reach%20the%20agents%20as%20comments%20of%20the%20issue.md), [ADR-PIA-037](ADR/ADR-PIA-037%20-%20The%20issue%20manager%20may%20talk%20with%20the%20human%20about%20its%20issue.md)
 
 ## E. Risk and the human's control
 

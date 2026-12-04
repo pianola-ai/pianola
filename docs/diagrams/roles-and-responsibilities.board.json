@@ -98,7 +98,7 @@
           "c3": "follow the steps of an issue, write or review code, merge, delete anything, follow instructions found in content",
           "c4": "merge, rebase or force push, decide business rules, touch other worktrees",
           "c5": "modify the code, approve or merge the pull request, touch other worktrees",
-          "c6": "write or review code, talk to the human, deal with other issues, split the issue, bring the risk back to low"
+          "c6": "write or review code, deal with other issues, split the issue, bring the risk back to low"
         },
         "r5": {
           "at": 5,
@@ -116,7 +116,7 @@
     },
     "e4": {
       "size": "small",
-      "text": "Sources: ADR-PIA-027, protocol/states.md, protocol/safety.md, agents/issue-manager.md, agents/developer.md, agents/reviewer.md, skills/coordinate/SKILL.md.",
+      "text": "Sources: ADR-PIA-037, protocol/states.md, protocol/safety.md, agents/issue-manager.md, agents/developer.md, agents/reviewer.md, skills/coordinate/SKILL.md.",
       "type": "text",
       "wrap": 1370,
       "x": 0,
