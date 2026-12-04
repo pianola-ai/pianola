@@ -1,5 +1,5 @@
 # ADR-PIA-022 - A setup skill configures a project with the human
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-PIA-038](ADR-PIA-038%20-%20The%20setup%20skill%20creates%20on%20the%20tracker%20and%20the%20git%20host%20what%20the%20human%20approves.md)
 - **Date:** 2026-11-26
 - **Relations:** none
 - **See:** [README](../../../README.md)

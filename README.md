@@ -70,7 +70,7 @@ In the project, run:
 /pianola:setup
 ```
 
-The setup asks before every change, and writes nothing until you approve the two files. It does not commit them, and it does not create anything on the tracker or on the git host: it tells you what to create, such as missing workflow states or the remote repository.
+The setup asks before every change, and writes nothing until you approve the two files. It does not commit them. On the tracker and on the git host it creates what is missing only when the profile has a command for it and you approve each creation, such as the labels of GitHub issues; for the rest it tells you what to create, such as missing workflow states in Jira or the remote repository.
 
 To set up a project by hand instead, copy `plugin/examples/config.yaml` and `plugin/examples/rules.md` into `.pianola/`, keep the keys you need and change their values. `protocol/project-file.md` explains the two files. With `uv`, validate the config file:
 
