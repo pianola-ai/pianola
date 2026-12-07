@@ -11,10 +11,12 @@ Default commands, used when the config file does not set the key:
 | `tracker.issue.read` | `gh issue view {key} --json number,title,state,labels,body` |
 | `tracker.issue.add_dependency` | `gh api -X POST repos/:owner/:repo/issues/{blocked}/dependencies/blocked_by -F issue_id=$(gh api repos/:owner/:repo/issues/{blocker} --jq .id)` (verified on 2026-12-04 with gh 2.78.0: the API wants the internal id of the issue that blocks, not its number) |
 | `tracker.issue.list.blocked_by` | `gh api repos/:owner/:repo/issues/{key}/dependencies/blocked_by --jq '[.[] \| select(.state == "open") \| {number, title, state}]'` (without the backslashes, which only escape the table; verified on 2026-12-04: it prints `[]` once the issues that block are closed) |
+| `tracker.issue.list.human_needed` | `gh issue list --state open --label "{label}" --json number,title,labels` (verified on 2026-12-07: the list sees a label added or removed only after a few seconds) |
 | `tracker.issue_comment.create` | `gh issue comment {key} --body-file {file}` (verified on 2026-12-04: the body is published as markdown) |
 | `tracker.issue_comment.list.all` | `gh issue view {key} --json comments` |
 | `tracker.issue_label.add` | `gh issue edit {key} --add-label "{label}"` (the other labels stay, as verified for `tracker.issue_label.replace`) |
 | `tracker.issue_label.replace` | `gh issue edit {key} --remove-label "{from}" --add-label "{to}"` (verified on 2026-12-04: the other labels stay) |
+| `tracker.issue_label.remove` | `gh issue edit {key} --remove-label "{label}"` (verified on 2026-12-07) |
 
 ## Requirements
 

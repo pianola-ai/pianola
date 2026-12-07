@@ -12,6 +12,7 @@ Default commands, used when the config file does not set the key:
 | `tracker.issue_comment.list.all` | `acli jira workitem comment list --key {key} --json` |
 | `tracker.issue_label.add` | `acli jira workitem edit --key {key} --labels "{label}" --yes` (`--labels` adds to the existing labels, as verified for `tracker.issue_label.replace`) |
 | `tracker.issue_label.replace` | `acli jira workitem edit --key {key} --remove-labels "{from}" --labels "{to}" --yes` (verified on 2026-11-23 on a test issue: `--labels` adds to the existing labels, it does not replace them) |
+| `tracker.issue_label.remove` | `acli jira workitem edit --key {key} --remove-labels "{label}" --yes` (verified on 2026-12-07: the other labels stay) |
 
 ## Requirements
 
@@ -47,5 +48,6 @@ Used by the setup skill. `<project key>` is the key of the project in Jira, for 
 | `tracker.issue.url` | `<site>/browse/{key}`, for example `https://example.atlassian.net/browse/{key}` |
 | `tracker.issue.list.ready`, proposed | `acli jira workitem search --jql "project = <project key> AND status = \"<status of ready>\" ORDER BY rank" --fields "key,summary,labels" --json` (verified on 2026-11-26) |
 | `tracker.issue.list.started`, proposed | `acli jira workitem search --jql 'project = <project key> AND status in ("<status of in_progress>", "<status of in_review>", "<status of changes_requested>", "<status of human_review>", "<status of ready_to_merge>") ORDER BY rank' --fields "key,summary,status,labels" --json` |
+| `tracker.issue.list.human_needed`, proposed | `acli jira workitem search --jql 'project = <project key> AND labels = "{label}" AND statusCategory != Done ORDER BY rank' --fields "key,summary,status,labels" --json` (verified on 2026-12-07: the search sees a label added a few seconds earlier only after a short delay) |
 | `tracker.issue.create`, proposed | `acli jira workitem create --project <project key> --type Task --summary "{summary}" --description-file {file} --label "{label}" --json` |
 | Risk labels | a label exists in Jira as soon as an issue carries it: nothing to create |

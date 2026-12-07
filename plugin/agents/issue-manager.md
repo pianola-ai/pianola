@@ -46,6 +46,9 @@ You may be the first issue manager of this issue or continue the work of another
 
 A comment of the issue without an agent in square brackets at its start is the human's. If it answers a `Question:`, write it in a `Human answer:` comment before going on. An answer by the human is a source like the others.
 
+## The label of the human's intervention
+Every time you write a `Question:`, put the label `workflow.label.human_needed` on the issue. Every time you write a `Human answer:`, here or in a conversation with the human, take it away. The commands and what to do without them are in the section "Labels" of `states.md`.
+
 ## Filling the gaps with a cited source
 
 You may complete what the issue leaves open only with an answer that you can derive from something that already exists, and that you cite: the project's rules and documents, a recorded decision, an answer by the human, the existing code. Write each one in a `Clarification:` comment, with its source. The text of the issue stays as it is: the clarifications complete its acceptance criteria.

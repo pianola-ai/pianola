@@ -79,8 +79,8 @@ In issues started with an earlier version of the plugin, `Risk raised`, `Merged`
 - `[Issue manager] Merged: PR #<n>`, written in the issue when the pull request is merged.
 - `[Issue manager] Cleanup done:`, written in the issue after checking that no worktree, branch or environment of the issue remains.
 - `[Issue manager] Clarification: <answer>. Source: <source>`. It completes the acceptance criteria of the issue: the developer and the reviewer follow it like them. The source is a rule, a document, a decision, an answer by the human, or a file of the code.
-- `[Issue manager] Question: <question>`, with the options and the recommendation. It is open until a `Human answer:` or a comment by the human follows it.
-- `[Coordinator] Human answer: <the human's words>`, or `[Issue manager] Human answer:` when the human answered to the issue manager. It holds a decision of the human: a conversation in which the human asks for clarifications is not written.
+- `[Issue manager] Question: <question>`, with the options and the recommendation. It is open until a `Human answer:` or a comment by the human follows it. The issue manager puts the label `workflow.label.human_needed` together with it: see `states.md`.
+- `[Coordinator] Human answer: <the human's words>`, or `[Issue manager] Human answer:` when the human answered to the issue manager. It holds a decision of the human: a conversation in which the human asks for clarifications is not written. Whoever writes it takes away the label `workflow.label.human_needed`.
 - `[Issue manager] Test outcome:`, one line for each point: defect, new requirement or misunderstanding, and what the developer will do.
 
 A comment without an agent in square brackets at its start is by the human.

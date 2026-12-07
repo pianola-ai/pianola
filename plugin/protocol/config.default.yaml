@@ -9,3 +9,7 @@ coordination:
   max_parallel_issues: 3
   max_review_rounds: 2
   max_checks_wait_minutes: 30
+
+workflow:
+  label:
+    human_needed: "human:needed"

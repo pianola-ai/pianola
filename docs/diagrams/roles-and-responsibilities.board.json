@@ -89,7 +89,7 @@
           "c3": "chooses the issues to start, launches the issue managers, gives the merge turn and decides the order, presents tests and questions to the human, writes the human's answers",
           "c4": "takes one issue to a pull request with tests, addresses reviews, brings the branch up to date, removes its workspace after the merge",
           "c5": "checks a pull request against its issue and the rules, writes its report on the pull request, re-checks after fixes",
-          "c6": "follows one issue, fills its gaps with a cited source, launches the developer and the reviewer and checks their reports, judges the rounds, prepares the human's test workspace, merges in its turn, checks the cleanup"
+          "c6": "follows one issue, fills its gaps with a cited source, asks the human with a Question: and the label human_needed, launches the developer and the reviewer and checks their reports, judges the rounds, prepares the human's test workspace, merges in its turn, checks the cleanup"
         },
         "r4": {
           "at": 4,

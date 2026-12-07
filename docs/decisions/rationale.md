@@ -18,6 +18,7 @@ The current rationale of the project's design: the rules in force and why. The h
 | Which states can an issue be in, and who sets them?             | [C-1](#c-1-the-role-that-finishes-a-step-of-the-work-moves-the-issue)                    |
 | Where does the state of the work live?                          | [C-2](#c-2-the-tracker-and-the-pull-requests-hold-the-state-of-the-work)                 |
 | When is an issue blocked?                                       | [C-3](#c-3-a-tracker-command-lists-the-issues-that-block-an-issue)                       |
+| Which issues wait for the human?                                | [C-4](#c-4-a-label-shows-the-issues-that-wait-for-the-human)                             |
 | How do the roles talk to each other?                            | [D-1](#d-1-roles-communicate-through-typed-comments-and-short-reports)                   |
 | How do the words of the human reach the agents?                 | [D-3](#d-3-the-words-of-the-human-reach-the-agents-as-comments-of-the-issue)             |
 | Which pull requests does the human review?                      | [E-1](#e-1-the-reviewer-decides-whether-a-pull-request-passes-through-the-human)         |
@@ -76,6 +77,9 @@ The state of the work lives in the tracker and on the pull requests, and every r
 
 ### C-3. A tracker command lists the issues that block an issue
 An issue is blocked when the command `tracker.issue.list.blocked_by` lists issues that block it and are not in a final status of the tracker; the coordinator runs it when it chooses the issues, and the issue manager before it launches the developer. → [ADR-PIA-023](ADR/ADR-PIA-023%20-%20A%20tracker%20command%20lists%20the%20issues%20that%20block%20an%20issue.md), [ADR-PIA-027](ADR/ADR-PIA-027%20-%20An%20issue%20manager%20follows%20each%20issue.md)
+
+### C-4. A label shows the issues that wait for the human
+The label `workflow.label.human_needed` marks an issue that waits for an intervention of the human, next to its state: the issue manager puts it when it writes a `Question:`, whoever writes the `Human answer:` takes it away, and the command `tracker.issue.list.human_needed` lists the issues that carry it. → [ADR-PIA-041](ADR/ADR-PIA-041%20-%20A%20label%20shows%20the%20issues%20that%20wait%20for%20the%20human.md)
 
 ## D. Communication between roles
 

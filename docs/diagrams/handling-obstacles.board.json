@@ -352,7 +352,7 @@
       "color": "green",
       "h": 90,
       "kind": "rect",
-      "text": "Writes the Question: and ends with DECISION NEEDED",
+      "text": "Writes the Question:, puts the label human_needed and ends with DECISION NEEDED",
       "type": "shape",
       "w": 340,
       "x": 760,

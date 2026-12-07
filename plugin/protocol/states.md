@@ -35,3 +35,12 @@ An issue is moved by the role that finishes a step of the work, at the moment it
 | ready_to_merge → done                | the issue manager | after it has merged the pull request                                  |
 
 When the human asks the coordinator to make a transition, the transition is still the human's: the coordinator runs it on the human's explicit instruction.
+
+## Labels
+A label adds a fact to the state of an issue, and does not replace it: the issue stays in its state. Each project names the labels with the keys `workflow.label.<label>` of the config file.
+
+| Label | Meaning | Put by | Taken away by |
+|---|---|---|---|
+| human_needed | the issue waits for an intervention of the human | the issue manager, when it writes a `Question:` | whoever writes the `Human answer:` that follows it |
+
+When the human answers in the tracker, the label stays until an issue manager writes the `Human answer:`. Put the label with `tracker.issue_label.add` and take it away with `tracker.issue_label.remove`, with `{label}` set to the key of the label. If the command has no value, write the comment anyway and ask in your report for the human to put or take away the label.

@@ -35,7 +35,7 @@ Repeat these steps until no issue can be started and no issue manager is working
 
 ### 1. Where things stand
 
-At the start, and every time you are woken up after a long pause, read the project files again. Read the issues in progress with the command in `tracker.issue.list.started`; if it is not set, tell the human once that you only know the issues of this session and the ones the human names. Tell the human in a few lines: the issues in progress and what each one waits for, the ready issues, and what was merged since the last time.
+At the start, and every time you are woken up after a long pause, read the project files again. Read the issues in progress with the command in `tracker.issue.list.started`; if it is not set, tell the human once that you only know the issues of this session and the ones the human names. Read the issues that wait for the human with the command in `tracker.issue.list.human_needed`, with `{label}` set to `workflow.label.human_needed`; if it is not set, find them by reading the comments, as described below, and tell the human once. Tell the human in a few lines: the issues in progress and what each one waits for, the ready issues, and what was merged since the last time.
 
 Then resume what can be resumed:
 - **`in_progress`, `in_review` or `changes_requested` without an issue manager at work in this session:** the issue has stopped, or the human's test found a problem. If it has a `Question:` without an answer, it waits for the human. Otherwise launch an issue manager with "follow the issue". If another session may be working on it, ask the human first.
@@ -74,7 +74,7 @@ A report without one of these lines means that the issue manager was interrupted
 
 ## Questions for the human
 
-The question is in a `Question:` comment of the issue. Show it to the human with the link to the comment: do not reword it, and do not answer in the human's place. The human answers in the tracker or to you: in that case write the answer in the issue, in a `[Coordinator] Human answer:` comment, with the human's words. Then launch an issue manager with "follow the issue". Meanwhile the other issues go on.
+The question is in a `Question:` comment of the issue. Show it to the human with the link to the comment: do not reword it, and do not answer in the human's place. The human answers in the tracker or to you: in that case write the answer in the issue, in a `[Coordinator] Human answer:` comment, with the human's words, and take away the label `workflow.label.human_needed` as described in the section "Labels" of `states.md`. Then launch an issue manager with "follow the issue". Meanwhile the other issues go on.
 
 If the report has no `Question:` comment, for example because a key or a tool is missing, tell the human what it says.
 

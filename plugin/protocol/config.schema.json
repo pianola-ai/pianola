@@ -71,6 +71,10 @@
                 "blocked_by": {
                   "type": "string",
                   "description": "Command that lists the issues that block the issue {key} and are not done yet, and prints nothing or an empty list when there are none. An issue counts as done when its status belongs to a final category of the tracker."
+                },
+                "human_needed": {
+                  "type": "string",
+                  "description": "Command that lists the open issues that carry the label {label}, set to workflow.label.human_needed. Without it the coordinator finds the issues that wait for the human by reading their comments."
                 }
               }
             }
@@ -105,11 +109,15 @@
           "properties": {
             "add": {
               "type": "string",
-              "description": "Command that adds the label {label} to an issue, with {key}, leaving its other labels as they are. Used to assign the risk to an issue that has none."
+              "description": "Command that adds the label {label} to an issue, with {key}, leaving its other labels as they are. Used to assign the risk to an issue that has none, and to put workflow.label.human_needed."
             },
             "replace": {
               "type": "string",
               "description": "Command that replaces the label {from} of an issue with the label {to}, with {key}, leaving its other labels as they are. Used to raise the risk."
+            },
+            "remove": {
+              "type": "string",
+              "description": "Command that removes the label {label} from an issue, with {key}, leaving its other labels as they are. Used to take away workflow.label.human_needed."
             }
           }
         }
@@ -450,6 +458,17 @@
             "done"
           ],
           "description": "Tracker status of each abstract state of protocol/states.md."
+        },
+        "label": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Tracker labels that add a fact to the state of an issue.",
+          "properties": {
+            "human_needed": {
+              "type": "string",
+              "description": "Tracker label of an issue that waits for an intervention of the human, for example \"human:needed\"."
+            }
+          }
         }
       },
       "required": [
