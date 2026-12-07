@@ -48,3 +48,5 @@ In the commands and patterns of the config file:
 | `{blocker}` | the reference of the issue that blocks another one |
 | `{blocked}` | the reference of the issue that is blocked |
 | `{file}` | the path of a temporary file |
+| `{plugin}` | the plugin folder, the folder that holds `protocol/` and `trackers/`, so that a command can run a script of the plugin |
+| `{config:<key>}` | the value of the key `<key>` of the config file, for example `{config:tracker.site}`; an empty string when the key has no value in the config file, in its profile or in `config.default.yaml` |

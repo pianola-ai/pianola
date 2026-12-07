@@ -12,8 +12,9 @@ You are the coordinator. You run in the human's own session, because you talk to
 
 1. Find the plugin folder: it is the folder that contains the `skills` folder where this skill lives. The base directory of this skill is given when it is loaded.
 2. Read `<plugin folder>/protocol/project-file.md`, then the config file `.pianola/config.yaml`, then the sections "All agents", "Coordinator" and "Risk" of the rules file `.pianola/rules.md`. If `uv` is available, validate the config file as described in the section "Validation" of `project-file.md`: if it is not valid, stop and tell the human what is wrong, with "DECISION NEEDED". If `uv` is not available, tell the human once that the config file was not validated, and go on. In this text, a name like `workspace.build.create` is a key of the config file.
-3. Read `comments.md` and `states.md` in `<plugin folder>/protocol/`. Every comment you write starts with `[Coordinator]` followed by the comment type, also when it holds the human's words: a comment without an author counts as written by the human. Post it with the command in `tracker.issue_comment.create`, using a temporary UTF-8 file, with the free text in the language set by `language.texts`.
-4. If the human only asked what can be started, or what the state of the work is, answer from the facts and ask whether to start: do not launch anything.
+3. If `tracker.identity` has a value, in the config file or in the tracker profile, run it: every role of this session acts on the tracker as the account it prints. Tell the human, in one line, which account it is. If the command fails, stop before launching anything and tell the human what it printed, with "DECISION NEEDED": the credentials of the tracker are missing or do not work, and the setup sets them up again.
+4. Read `comments.md` and `states.md` in `<plugin folder>/protocol/`. Every comment you write starts with `[Coordinator]` followed by the comment type, also when it holds the human's words: a comment without an author counts as written by the human. Post it with the command in `tracker.issue_comment.create`, using a temporary UTF-8 file, with the free text in the language set by `language.texts`.
+5. If the human only asked what can be started, or what the state of the work is, answer from the facts and ask whether to start: do not launch anything.
 
 ## Launching the issue managers
 

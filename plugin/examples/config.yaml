@@ -9,32 +9,36 @@ language:
 
 tracker:
   kind: jira
+  site: https://example.atlassian.net
+  cloud_id: 00000000-0000-0000-0000-000000000000
+  # Default of trackers/jira.md, written here only to show the key.
+  identity: python3 {plugin}/scripts/jira --site "{config:tracker.site}" --cloud-id "{config:tracker.cloud_id}" whoami
   issue:
     url: https://example.atlassian.net/browse/{key}
-    create: acli jira workitem create --project XXX --type Task --summary "{summary}" --description-file {file} --label "{label}" --json
-    # Default of trackers/jira.md, written here only to show the key.
-    read: acli jira workitem view {key} --fields "summary,status,labels,parent,issuelinks,description" --json
+    create: python3 {plugin}/scripts/jira --site "{config:tracker.site}" --cloud-id "{config:tracker.cloud_id}" issue create --project XXX --type Task --summary "{summary}" --description-file {file} --label "{label}"
     # Default of trackers/jira.md.
-    transition: acli jira workitem transition --key {key} --status "{status}" --yes
+    read: python3 {plugin}/scripts/jira --site "{config:tracker.site}" --cloud-id "{config:tracker.cloud_id}" issue read {key}
     # Default of trackers/jira.md.
-    add_dependency: acli jira workitem link create --out {blocked} --in {blocker} --type Blocks --yes
+    transition: python3 {plugin}/scripts/jira --site "{config:tracker.site}" --cloud-id "{config:tracker.cloud_id}" issue transition {key} --status "{status}"
+    # Default of trackers/jira.md.
+    add_dependency: python3 {plugin}/scripts/jira --site "{config:tracker.site}" --cloud-id "{config:tracker.cloud_id}" issue link --blocker {blocker} --blocked {blocked}
     list:
       ready: python tools/ready-issues.py
-      started: acli jira workitem search --jql 'project = XXX AND status in ("In Progress", "AI Review", "Changes requested", "Human review", "Ready to merge") ORDER BY rank' --fields "key,summary,status,labels" --json
+      started: python3 {plugin}/scripts/jira --site "{config:tracker.site}" --cloud-id "{config:tracker.cloud_id}" issue search --jql 'project = XXX AND status in ("In Progress", "AI Review", "Changes requested", "Human review", "Ready to merge") ORDER BY rank'
       # Default of trackers/jira.md.
-      blocked_by: acli jira workitem search --jql 'issue in linkedIssues({key}, "is blocked by") AND statusCategory != Done' --fields "key,status,summary" --json
-      human_needed: acli jira workitem search --jql 'project = XXX AND labels = "{label}" AND statusCategory != Done ORDER BY rank' --fields "key,summary,status,labels" --json
+      blocked_by: python3 {plugin}/scripts/jira --site "{config:tracker.site}" --cloud-id "{config:tracker.cloud_id}" issue search --jql 'issue in linkedIssues({key}, "is blocked by") AND statusCategory != Done' --fields "summary,status"
+      human_needed: python3 {plugin}/scripts/jira --site "{config:tracker.site}" --cloud-id "{config:tracker.cloud_id}" issue search --jql 'project = XXX AND labels = "{label}" AND statusCategory != Done ORDER BY rank'
   issue_comment:
     # Default of trackers/jira.md.
-    create: acli jira workitem comment create --key {key} --body-file {file}
+    create: python3 {plugin}/scripts/jira --site "{config:tracker.site}" --cloud-id "{config:tracker.cloud_id}" comment create {key} --body-file {file}
     list:
       # Default of trackers/jira.md.
-      all: acli jira workitem comment list --key {key} --json
+      all: python3 {plugin}/scripts/jira --site "{config:tracker.site}" --cloud-id "{config:tracker.cloud_id}" comment list {key}
   issue_label:
     # Default of trackers/jira.md.
-    add: acli jira workitem edit --key {key} --labels "{label}" --yes
-    replace: acli jira workitem edit --key {key} --remove-labels "{from}" --labels "{to}" --yes
-    remove: acli jira workitem edit --key {key} --remove-labels "{label}" --yes
+    add: python3 {plugin}/scripts/jira --site "{config:tracker.site}" --cloud-id "{config:tracker.cloud_id}" label add {key} --label "{label}"
+    replace: python3 {plugin}/scripts/jira --site "{config:tracker.site}" --cloud-id "{config:tracker.cloud_id}" label replace {key} --from "{from}" --to "{to}"
+    remove: python3 {plugin}/scripts/jira --site "{config:tracker.site}" --cloud-id "{config:tracker.cloud_id}" label remove {key} --label "{label}"
 
 git_host:
   kind: github

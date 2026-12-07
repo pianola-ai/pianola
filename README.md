@@ -29,8 +29,8 @@ A key that the project does not set takes the default of the tracker or git host
 
 - `git`
 - `gh`, the GitHub command line, for the GitHub profile
-- `acli`, the Atlassian command line, for the Jira profile
-- Python 3, for the script that the issue managers use to merge
+- Python 3.9 or later, for the scripts of the plugin: the one that the issue managers use to merge, and the one of the Jira profile, which talks with the REST API of Jira
+- for the Jira profile, a Jira account with an API token, given to the factory in `.pianola/local/jira.json` (see `plugin/trackers/jira.md`)
 - `uv`, optional: with it, the coordinator validates `config.yaml` when it starts
 
 ## Install

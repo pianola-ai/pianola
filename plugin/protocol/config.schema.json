@@ -30,6 +30,18 @@
           "type": "string",
           "description": "The tracker profile, a file trackers/<kind>.md of the plugin, for example jira."
         },
+        "site": {
+          "type": "string",
+          "description": "Address of the tracker's site, for example https://example.atlassian.net. Used by the profiles whose commands reach the site, through {config:tracker.site}."
+        },
+        "cloud_id": {
+          "type": "string",
+          "description": "Id of the tracker's site, for the profiles that call the tracker through a gateway, such as Jira with a service account. The setup reads it from the site."
+        },
+        "identity": {
+          "type": "string",
+          "description": "Command that prints the account the factory acts as on the tracker, and fails when the credentials do not work. The coordinator runs it when it starts."
+        },
         "issue": {
           "type": "object",
           "additionalProperties": false,

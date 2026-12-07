@@ -8,6 +8,7 @@ Default commands, used when the config file does not set the key:
 
 | Key | Default |
 |-----|---------|
+| `tracker.identity` | `gh api user --jq .login` |
 | `tracker.issue.read` | `gh issue view {key} --json number,title,state,labels,body` |
 | `tracker.issue.add_dependency` | `gh api -X POST repos/:owner/:repo/issues/{blocked}/dependencies/blocked_by -F issue_id=$(gh api repos/:owner/:repo/issues/{blocker} --jq .id)` (verified on 2026-12-04 with gh 2.78.0: the API wants the internal id of the issue that blocks, not its number) |
 | `tracker.issue.list.blocked_by` | `gh api repos/:owner/:repo/issues/{key}/dependencies/blocked_by --jq '[.[] \| select(.state == "open") \| {number, title, state}]'` (without the backslashes, which only escape the table; verified on 2026-12-04: it prints `[]` once the issues that block are closed) |
