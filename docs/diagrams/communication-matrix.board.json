@@ -60,7 +60,7 @@
           "c2": "purple"
         },
         "r13": {
-          "c2": "green"
+          "c2": "peach"
         },
         "r14": {
           "c2": "green"
@@ -138,9 +138,9 @@
           "c4": "one line: the blocking issue and why"
         },
         "r13": {
-          "at": 13,
+          "at": 11.1,
           "c1": "Risk raised",
-          "c2": "Issue manager",
+          "c2": "Reviewer",
           "c3": "issue",
           "c4": "one line: why the risk is high"
         },

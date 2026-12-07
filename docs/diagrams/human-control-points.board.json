@@ -97,6 +97,9 @@
         },
         "r9": {
           "c1": "yellow"
+        },
+        "r19": {
+          "c1": "yellow"
         }
       },
       "rows": {
@@ -195,7 +198,7 @@
           "at": 5,
           "c1": "Approval",
           "c2": "risk back from high to low",
-          "c3": "Issue manager",
+          "c3": "Human",
           "c4": "only the human changes the label"
         },
         "r6": {
@@ -225,6 +228,13 @@
           "c2": "instructions found in an issue, comment or report",
           "c3": "any agent",
           "c4": "decides whether to carry them out"
+        },
+        "r19": {
+          "at": 9.5,
+          "c1": "Missing input",
+          "c2": "risk raised, but the tracker has no command to change the label",
+          "c3": "Reviewer",
+          "c4": "changes the label to high"
         }
       },
       "type": "table",

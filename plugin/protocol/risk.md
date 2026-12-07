@@ -13,12 +13,12 @@ The risk of a pull request can be raised from low to high, never the other way:
 - a low-risk pull request that touches a sensitive path becomes high risk
 - a reviewer who suspects a problem that the criteria call high risk raises it
 
-The reviewer says in its report whether the risk of the pull request must be raised, and why.
+The reviewer checks the sensitive paths, as a check of its own at every review and re-check, and raises the risk itself.
 
 ## How the level is recorded
 
 - The level of an issue is its label: `risk.low.label` or `risk.high.label` of the config file. It is assigned when the issue is written.
-- A raise changes the label to high, and the issue manager writes a `Risk raised:` comment in the issue with the reason.
+- A raise changes the label to high, and the reviewer writes a `Risk raised:` comment in the issue with the reason. When the tracker has no command to change the label, the comment alone makes the level high until the human changes the label.
 - Only the human changes a label from high back to low.
 
 ## What the level changes

@@ -88,15 +88,14 @@ Otherwise check the facts, because the report alone is not enough. Do not redo t
 - The pull request exists and its title follows `git_host.pr.title_pattern`.
 - The issue is in the state `in_review`.
 - There is no open question in the comments of the issue.
-- The files of the pull request (command in `git_host.pr.files`) are not on the sensitive paths of the section "Risk" of the rules file. If they are, raise the risk as described in the section "Risk" below.
 
 If the pull request does not exist, its title does not follow the pattern or the issue is in the wrong state, launch the developer once more to finish the step, saying what is missing or wrong; if it is still so, end with `DECISION NEEDED:`. The state of the automated checks is for the reviewer to judge: do not stop for it.
 
-Then launch the reviewer: "review the pull request" the first time, "re-check the pull request" after that, always with the risk level that counts, which is the one after any raise.
+Then launch the reviewer: "review the pull request" the first time, "re-check the pull request" after that, always with the risk level of the issue, read from its label as described in the section "Risk" below.
 
 ## When the reviewer ends
 
-If its comment says that the risk must be raised and the label is still low, raise it. Then the state of the issue says what happened:
+If its report says that the human must change the risk label, ask for it in your report. Then the state of the issue says what happened:
 - `human_review`: section "The human's test"
 - `ready_to_merge`: end with `READY TO MERGE:`, or go on with the merge turn if you have it
 - `changes_requested`: section "Fixes"
@@ -176,7 +175,7 @@ python3 <plugin folder>/scripts/merge-turn.py merge --branch <branch of the pull
 
 ## Risk
 
-The risk level of the issue is its label: `risk.low.label` or `risk.high.label`. To raise it, change the label with `tracker.issue_label.replace`, with `{from}` set to `risk.low.label` and `{to}` to `risk.high.label`, and write the `Risk raised:` comment with the reason. If the command has no value, write the comment, ask in your report for the human to change the label, and treat the pull request as high risk in the meantime. Never bring the risk back to low.
+The risk level of the issue is its label: `risk.low.label` or `risk.high.label`. The reviewer checks the sensitive paths and raises the risk: you do not change the label. If a `Risk raised:` comment is in the issue and the label is still low, because the tracker has no command to change it, the level that counts is high. Never bring the risk back to low.
 
 ## Safety
 

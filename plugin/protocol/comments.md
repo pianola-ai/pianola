@@ -21,7 +21,7 @@ The free text after the colon follows `language.texts` from the config file, lik
 | Human answer | Coordinator, or Issue manager when the human answered to it or in the tracker | issue | what the human answered or found, in the human's words |
 | Test outcome | Issue manager | issue | how each point of the human's test was read, and what the developer will do |
 | Blocked by | Coordinator | issue | one line: the issue that blocks this one and why |
-| Risk raised | Issue manager | issue | one line: why the risk of the pull request is high |
+| Risk raised | Reviewer | issue | one line: why the risk of the pull request is high |
 | Merged | Issue manager | issue | one line with the pull request that was merged |
 | Cleanup done | Issue manager | issue | one line, written after checking that nothing remains |
 
@@ -65,12 +65,15 @@ The comment starts with `[Reviewer] Re-check:` followed by the issue reference a
 
 `[Reviewer] Re-check done: <outcome>, details: <link to the re-check comment>`.
 
+## Risk raised
+
+`[Reviewer] Risk raised: <reason>`, written in the issue, together with the change of the label, when a pull request becomes high risk because of its files or the reviewer's judgment.
+
 ## Coordinator and issue manager comments
 
-In issues started with an earlier version of the plugin, `Risk raised`, `Merged` and `Cleanup done` may carry `[Coordinator]`: they count the same.
+In issues started with an earlier version of the plugin, `Risk raised`, `Merged` and `Cleanup done` may carry `[Coordinator]`, and `Risk raised` may carry `[Issue manager]`: they count the same.
 
 - `[Coordinator] Blocked by: <issue reference>, <reason>`, written in an issue that cannot go forward until another issue is done, for example an environment problem.
-- `[Issue manager] Risk raised: <reason>`, written in the issue, together with the change of the label, when a pull request becomes high risk because of its files or the reviewer's judgment.
 - `[Issue manager] Merged: PR #<n>`, written in the issue when the pull request is merged.
 - `[Issue manager] Cleanup done:`, written in the issue after checking that no worktree, branch or environment of the issue remains.
 - `[Issue manager] Clarification: <answer>. Source: <source>`. It completes the acceptance criteria of the issue: the developer and the reviewer follow it like them. The source is a rule, a document, a decision, an answer by the human, or a file of the code.

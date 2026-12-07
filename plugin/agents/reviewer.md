@@ -19,7 +19,12 @@ Before anything else, read `<plugin folder>/protocol/project-file.md`: it explai
    - if it is not set, run `git fetch`, then create with git a worktree detached from the remote branch of the pull request, for example `origin/<branch>` and never the local branch, at `workspace.review-ai.worktree_dir`
 
    Review the code there. Do not touch the main folder or any other worktree.
-3. If `workspace.common.check` is set, run it on your review workspace. If it fails, the environment of the pull request is not healthy: the developer's own check passed when it started, so the pull request most likely broke it. Report it as a blocking problem in your review.
+3. Check the sensitive paths, as described in "Sensitive paths".
+4. If `workspace.common.check` is set, run it on your review workspace. If it fails, the environment of the pull request is not healthy: the developer's own check passed when it started, so the pull request most likely broke it. Report it as a blocking problem in your review.
+
+## Sensitive paths
+
+This is a check of its own, done before the review of the content and never left to it. List the files of the pull request with the command in `git_host.pr.files`, and compare each of them with the sensitive paths of the section "Risk" of the rules file. If the pull request is low risk and at least one file is on a sensitive path, raise its risk as described in "Raising the risk", citing the files. Write in the **Verified** part of your report that the check was done, and its result.
 
 ## What you check
 
@@ -31,7 +36,16 @@ Before anything else, read `<plugin folder>/protocol/project-file.md`: it explai
 - The files touched outside the area of the issue.
 - The description of the pull request: it says what the diff changes, leaving out no change and claiming nothing the diff does not do, and it follows the writing rules of the profiles, starting with `git_host.pr.description_header` if it is set. A description that does not match the diff is a problem to report under "Should fix".
 - The automated checks of the pull request: read their outcome at the end, with the command in `git_host.pr.checks`; do not wait for them to finish before you start.
-- The risk: read `<plugin folder>/protocol/risk.md` and the section "Risk" of the rules file. If the pull request is low risk and touches a sensitive path, or you suspect a problem that the criteria call high risk, raise its risk to high in your report.
+- The risk: read `<plugin folder>/protocol/risk.md` and the section "Risk" of the rules file. If the pull request is low risk and you suspect a problem that the criteria call high risk, raise its risk as described in "Raising the risk".
+
+## Raising the risk
+
+The risk level of the issue is its label: `risk.low.label` or `risk.high.label`. To raise it, before moving the issue:
+1. Read the labels of the issue with the command in `tracker.issue.read`. If the label is already `risk.high.label`, there is nothing to change.
+2. Change the label with `tracker.issue_label.replace`, with `{from}` set to `risk.low.label` and `{to}` to `risk.high.label`.
+3. Write the `Risk raised:` comment in the issue with the reason, with the command in `tracker.issue_comment.create`. Its format is in `<plugin folder>/protocol/comments.md`.
+
+If `tracker.issue_label.replace` has no value, write the comment anyway and say in your final report that the label must be changed by the human. In every case, from the raise on treat the pull request as high risk. Never bring the risk back to low.
 
 ## Report
 
@@ -53,10 +67,11 @@ The states are described in `<plugin folder>/protocol/states.md`.
 When the issue manager asks you to re-check the pull request after the developer's fixes, or after the conflicts with the base branch were resolved:
 1. Read the points you had reported and the developer's `Fixes:` comment, with the command in `git_host.pr_comment.list.all`, and the description of the pull request, with the command in `git_host.pr.read`.
 2. Open your review workspace again, as in "Preparation", on the updated branch.
-3. Check each point you had reported, and also the changes the developer made since your review: they must not introduce new problems, and the description of the pull request must still match the diff. After resolved conflicts, the changes to check are the resolutions: `git show --remerge-diff` on the merge commit shows them.
-4. Publish a comment of type `Re-check:` on the pull request, with the command in `git_host.pr_comment.create`. Its format is in `<plugin folder>/protocol/comments.md`, section "Re-check".
-5. Write the issue line of type `Re-check done:` and update the state, exactly as in "Issue line and state".
-6. Clean up as in "Cleanup".
+3. Check the sensitive paths again, as described in "Sensitive paths": the fixes or the resolutions may have touched new files.
+4. Check each point you had reported, and also the changes the developer made since your review: they must not introduce new problems, and the description of the pull request must still match the diff. After resolved conflicts, the changes to check are the resolutions: `git show --remerge-diff` on the merge commit shows them.
+5. Publish a comment of type `Re-check:` on the pull request, with the command in `git_host.pr_comment.create`. Its format is in `<plugin folder>/protocol/comments.md`, section "Re-check".
+6. Write the issue line of type `Re-check done:` and update the state, exactly as in "Issue line and state".
+7. Clean up as in "Cleanup".
 
 ## Cleanup
 
@@ -70,6 +85,6 @@ Whoever makes a mess cleans it up. When you have finished, after a review or aft
 Your final report follows `<plugin folder>/protocol/reports.md`. Reply in at most four lines:
 - the outcome, `No issues` or `Needs fixes`
 - the link to your comment in the pull request
-- whether the risk of the pull request must be raised to high
+- whether you raised the risk of the pull request to high and, if `tracker.issue_label.replace` has no value, that the human must change the label
 
-You do not approve the pull request and you do not merge it. The only states you set are `changes_requested`, `human_review` and `ready_to_merge`.
+You do not approve the pull request and you do not merge it. The only states you set are `changes_requested`, `human_review` and `ready_to_merge`, and the only label you change is the risk label, from low to high.
