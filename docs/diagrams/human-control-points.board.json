@@ -103,6 +103,9 @@
         },
         "r20": {
           "c1": "yellow"
+        },
+        "r21": {
+          "c1": "yellow"
         }
       },
       "rows": {
@@ -245,6 +248,13 @@
           "c2": "a Question: is written or answered, but the tracker has no command to put or take away the label human_needed",
           "c3": "Issue manager or Coordinator",
           "c4": "puts or takes away the label"
+        },
+        "r21": {
+          "at": 8.5,
+          "c1": "Missing input",
+          "c2": "at start, the credentials of the tracker are missing or do not work",
+          "c3": "Coordinator",
+          "c4": "sets them up again with the setup"
         }
       },
       "type": "table",

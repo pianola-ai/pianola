@@ -19,6 +19,7 @@
         "e14",
         "e15",
         "e16",
+        "e25",
         "e18",
         "e19",
         "e20",
@@ -96,13 +97,13 @@
     },
     "e8": {
       "color": "white",
-      "h": 110,
+      "h": 130,
       "kind": "pill",
-      "text": "**scripts/**\nvalidate-config.py\nmerge-turn.py",
+      "text": "**scripts/**\nvalidate-config.py\nmerge-turn.py\njira/ (REST API client)",
       "type": "shape",
       "w": 210,
       "x": 1160,
-      "y": 50
+      "y": 40
     },
     "e9": {
       "h": 380,
@@ -124,7 +125,7 @@
       "color": "white",
       "h": 100,
       "kind": "rect",
-      "text": "**Values**\nstate names, models, limits",
+      "text": "**Values**\nstate names, models, limits, tracker site and cloud id",
       "type": "shape",
       "w": 240,
       "x": 70,
@@ -144,7 +145,7 @@
       "color": "white",
       "h": 90,
       "kind": "pill",
-      "text": "**tracker** commands\nread, comment, transition",
+      "text": "**tracker** commands\nidentity, read, comment, transition, labels",
       "type": "shape",
       "w": 300,
       "x": 360,
@@ -218,7 +219,7 @@
     "e22": {
       "from": "e14",
       "fromSide": "bottom",
-      "label": "e.g. acli",
+      "label": "e.g. scripts/jira",
       "to": "e18",
       "toSide": "top",
       "type": "arrow"
@@ -238,6 +239,16 @@
       "to": "e9",
       "toSide": "top",
       "type": "arrow"
+    },
+    "e25": {
+      "color": "white",
+      "h": 110,
+      "kind": "document",
+      "text": "**local/**\ncredentials of the tracker, outside git",
+      "type": "shape",
+      "w": 280,
+      "x": 1080,
+      "y": 580
     }
   }
 }
