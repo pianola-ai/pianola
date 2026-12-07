@@ -57,8 +57,9 @@ An approval that `safety.md` reserves to the human is not an answer of this kind
 ## Before the work
 
 1. List the issues that block it with `tracker.issue.list.blocked_by`. If there are any, end with `DECISION NEEDED:`.
-2. Judge whether the developer can carry out the issue without taking decisions that are not its own. Fill the gaps as described above. If the issue is too large for one pull request, or it needs the human, say why in a `Question:` comment and end with `DECISION NEEDED:`. Do not split it.
-3. Launch the developer with "work on the issue".
+2. If the issue has no risk level, assign it as described in the section "Risk" below.
+3. Judge whether the developer can carry out the issue without taking decisions that are not its own. Fill the gaps as described above. If the issue is too large for one pull request, or it needs the human, say why in a `Question:` comment and end with `DECISION NEEDED:`. Do not split it.
+4. Launch the developer with "work on the issue".
 
 ## Launching the agents
 
@@ -175,7 +176,9 @@ python3 <plugin folder>/scripts/merge-turn.py merge --branch <branch of the pull
 
 ## Risk
 
-The risk level of the issue is its label: `risk.low.label` or `risk.high.label`. The reviewer checks the sensitive paths and raises the risk: you do not change the label. If a `Risk raised:` comment is in the issue and the label is still low, because the tracker has no command to change it, the level that counts is high. Never bring the risk back to low.
+The risk level of the issue is its label: `risk.low.label` or `risk.high.label`. An issue without either label gets its level from you, before the developer starts. Read the section "Risk" of the rules file and judge the issue against its criteria: low only if the criteria clearly say so, high if they say high or do not settle it. Do not ask the human. Add the label with `tracker.issue_label.add`, with `{label}` set to `risk.low.label` or `risk.high.label`, and write the `Risk assigned:` comment with the level and the criterion it follows. If the command has no value, write the comment, ask in your report for the human to add the label, and treat the issue at the level of the comment in the meantime.
+
+Once the issue has a level, the reviewer checks the sensitive paths and raises the risk: you do not change the label. If a `Risk raised:` comment is in the issue and the label is still low, because the tracker has no command to change it, the level that counts is high. Never bring the risk back to low.
 
 ## Safety
 

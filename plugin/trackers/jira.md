@@ -10,6 +10,7 @@ Default commands, used when the config file does not set the key:
 | `tracker.issue.list.blocked_by` | `acli jira workitem search --jql 'issue in linkedIssues({key}, "is blocked by") AND statusCategory != Done' --fields "key,status,summary" --json` (verified on 2026-11-27: `"is blocked by"` returns the issues that block `{key}`, and the output is `[]` when they are all done) |
 | `tracker.issue_comment.create` | `acli jira workitem comment create --key {key} --body-file {file}` |
 | `tracker.issue_comment.list.all` | `acli jira workitem comment list --key {key} --json` |
+| `tracker.issue_label.add` | `acli jira workitem edit --key {key} --labels "{label}" --yes` (`--labels` adds to the existing labels, as verified for `tracker.issue_label.replace`) |
 | `tracker.issue_label.replace` | `acli jira workitem edit --key {key} --remove-labels "{from}" --labels "{to}" --yes` (verified on 2026-11-23 on a test issue: `--labels` adds to the existing labels, it does not replace them) |
 
 ## Requirements

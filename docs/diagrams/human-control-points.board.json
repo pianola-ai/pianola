@@ -204,9 +204,9 @@
         "r6": {
           "at": 6,
           "c1": "Missing input",
-          "c2": "issue without a risk level",
-          "c3": "Coordinator",
-          "c4": "assigns the level"
+          "c2": "risk assigned to an issue without one, but the tracker has no command to add the label",
+          "c3": "Issue manager",
+          "c4": "adds the label"
         },
         "r7": {
           "at": 7,

@@ -23,6 +23,7 @@ The current rationale of the project's design: the rules in force and why. The h
 | Which pull requests does the human review?                      | [E-1](#e-1-the-reviewer-decides-whether-a-pull-request-passes-through-the-human)         |
 | What may the agents not do alone?                               | [E-2](#e-2-agents-act-only-within-what-the-human-has-approved)                           |
 | Who raises the risk of a pull request?                          | [E-3](#e-3-the-reviewer-checks-the-sensitive-paths-and-raises-the-risk)                  |
+| Who assigns the risk to an issue without one?                   | [E-4](#e-4-the-issue-manager-assigns-the-risk-to-an-issue-without-one)                   |
 | What is a workspace?                                            | [F-1](#f-1-a-workspace-is-an-isolated-place-where-one-role-works-on-one-issue)           |
 | When are workspaces created and removed?                        | [F-2](#f-2-how-each-role-uses-its-workspace)                                             |
 | When is an environment healthy?                                 | [F-3](#f-3-a-command-defines-when-an-environment-is-healthy)                             |
@@ -97,6 +98,9 @@ Merges, force pushes and changes to settings need the human's approval, which no
 
 ### E-3. The reviewer checks the sensitive paths and raises the risk
 At every review and re-check the reviewer compares the files of the pull request with the sensitive paths as a step of its own, and when it raises the risk it changes the label and writes the `Risk raised:` comment itself; without a command to change the label, the comment makes the level high. → [ADR-PIA-039](ADR/ADR-PIA-039%20-%20The%20reviewer%20checks%20the%20sensitive%20paths%20and%20raises%20the%20risk.md)
+
+### E-4. The issue manager assigns the risk to an issue without one
+An issue without a risk level is worked: before the developer starts, the issue manager judges it against the criteria of the rules, low only when they clearly say so and high otherwise, adds the label and writes a `Risk assigned:` comment with the criterion. → [ADR-PIA-040](ADR/ADR-PIA-040%20-%20The%20issue%20manager%20assigns%20the%20risk%20to%20an%20issue%20without%20one.md)
 
 ## F. Workspaces and environments
 

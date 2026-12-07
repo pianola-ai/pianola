@@ -103,6 +103,10 @@
           "additionalProperties": false,
           "description": "The labels of an issue.",
           "properties": {
+            "add": {
+              "type": "string",
+              "description": "Command that adds the label {label} to an issue, with {key}, leaving its other labels as they are. Used to assign the risk to an issue that has none."
+            },
             "replace": {
               "type": "string",
               "description": "Command that replaces the label {from} of an issue with the label {to}, with {key}, leaving its other labels as they are. Used to raise the risk."

@@ -31,6 +31,7 @@ tracker:
       all: acli jira workitem comment list --key {key} --json
   issue_label:
     # Default of trackers/jira.md.
+    add: acli jira workitem edit --key {key} --labels "{label}" --yes
     replace: acli jira workitem edit --key {key} --remove-labels "{from}" --labels "{to}" --yes
 
 git_host:

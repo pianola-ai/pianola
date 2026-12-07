@@ -1,6 +1,6 @@
 # Risk levels
 
-Every issue has a risk level, `high` or `low`, assigned when the issue is written. The issue manager passes it to the reviewer.
+Every issue has a risk level, `high` or `low`, assigned when the issue is written. An issue written without one gets it from the issue manager before the work starts. The issue manager passes the level to the reviewer.
 
 - **high:** a mistake here is costly or hard to undo. The human looks at the pull request personally.
 - **low:** everything else.
@@ -18,6 +18,7 @@ The reviewer checks the sensitive paths, as a check of its own at every review a
 ## How the level is recorded
 
 - The level of an issue is its label: `risk.low.label` or `risk.high.label` of the config file. It is assigned when the issue is written.
+- When the issue has no label, the issue manager judges it against the criteria of the section "Risk" of the rules file: low only when the criteria clearly say so, high otherwise. It adds the label and writes a `Risk assigned:` comment with the level and the criterion. When the tracker has no command to add the label, the comment alone gives the level until the human adds the label.
 - A raise changes the label to high, and the reviewer writes a `Risk raised:` comment in the issue with the reason. When the tracker has no command to change the label, the comment alone makes the level high until the human changes the label.
 - Only the human changes a label from high back to low.
 

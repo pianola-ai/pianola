@@ -13,6 +13,7 @@ Default commands, used when the config file does not set the key:
 | `tracker.issue.list.blocked_by` | `gh api repos/:owner/:repo/issues/{key}/dependencies/blocked_by --jq '[.[] \| select(.state == "open") \| {number, title, state}]'` (without the backslashes, which only escape the table; verified on 2026-12-04: it prints `[]` once the issues that block are closed) |
 | `tracker.issue_comment.create` | `gh issue comment {key} --body-file {file}` (verified on 2026-12-04: the body is published as markdown) |
 | `tracker.issue_comment.list.all` | `gh issue view {key} --json comments` |
+| `tracker.issue_label.add` | `gh issue edit {key} --add-label "{label}"` (the other labels stay, as verified for `tracker.issue_label.replace`) |
 | `tracker.issue_label.replace` | `gh issue edit {key} --remove-label "{from}" --add-label "{to}"` (verified on 2026-12-04: the other labels stay) |
 
 ## Requirements

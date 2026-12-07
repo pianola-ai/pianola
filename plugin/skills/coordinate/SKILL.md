@@ -47,8 +47,7 @@ Then resume what can be resumed:
 1. If the human gave issue references, work on those. Otherwise read the ready issues with the command in `tracker.issue.list.ready`. If it is not set, stop and end with "DECISION NEEDED: tracker.issue.list.ready is not set in the config file".
 2. Have at most `coordination.max_parallel_issues` issue managers at work at the same time. An issue that waits for the human or for the merge turn has none at work, and does not count.
 3. Skip the issues that the section "Coordinator" of the rules file says are not for the agents, and remind them to the human.
-4. Skip the issues that have no risk level, and ask the human for it. The risk level of an issue is its label: `risk.low.label` for low, `risk.high.label` for high.
-5. Skip the issues that are blocked (command in `tracker.issue.list.blocked_by`), and the ones with a `Question:` without an answer in their comments: they need the human, and you show them as such.
+4. Skip the issues that are blocked (command in `tracker.issue.list.blocked_by`), and the ones with a `Question:` without an answer in their comments: they need the human, and you show them as such.
 
 For each chosen issue, launch an issue manager with "follow the issue". Do not move the issue: the states and who moves them are in `<plugin folder>/protocol/states.md`.
 

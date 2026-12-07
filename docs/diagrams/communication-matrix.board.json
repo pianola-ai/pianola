@@ -106,6 +106,9 @@
         },
         "r9": {
           "c2": "peach"
+        },
+        "r21": {
+          "c2": "green"
         }
       },
       "rows": {
@@ -248,6 +251,13 @@
           "c2": "Reviewer",
           "c3": "issue",
           "c4": "one line: outcome and link to the Review"
+        },
+        "r21": {
+          "at": 11.9,
+          "c1": "Risk assigned",
+          "c2": "Issue manager",
+          "c3": "issue",
+          "c4": "one line: the level given to an issue without one, and its criterion"
         }
       },
       "type": "table",
