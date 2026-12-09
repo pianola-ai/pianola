@@ -1,4 +1,4 @@
-# GitHub tracker profile
+# GitHub Issues tracker profile
 
 The issues are the GitHub issues of the repository of the project. The reference of an issue, `{key}`, is its number without `#`, for example `12`. The commands run in the folder of the project or of a workspace, where `gh` works out the repository from the git remote.
 

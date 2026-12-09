@@ -90,7 +90,7 @@
       "color": "white",
       "h": 130,
       "kind": "document",
-      "text": "**trackers/ · git_hosts/**\nprofiles: jira, github\ndefaults, requirements, setup commands",
+      "text": "**trackers/ · git_hosts/**\nprofiles: jira, github-issues · github\ndefaults, requirements, setup commands",
       "type": "shape",
       "w": 260,
       "x": 870,
