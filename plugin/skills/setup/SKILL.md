@@ -147,7 +147,7 @@ When every group is confirmed:
 5. **Preview:** show the two files in full. The human approves them or asks for changes.
 6. **Validation:** if `uv` is available, write `config.yaml` to a temporary file, validate it as `project-file.md` says, and fix it before writing the real one.
 7. **`git init`:** if the folder is not a git repository, ask the human for the permission to run `git init` now, because the factory works with git worktrees, with the branch confirmed for `workspace.common.branch.base` as its first branch (`git init -b <branch>`). If the repository has no remote, say that it must be created on the git host before the work on the issues starts; do not create it.
-8. **Writing:** write `.pianola/config.yaml` and `.pianola/rules.md`. Do not commit them: tell the human to commit them.
+8. **Writing:** write `.pianola/config.yaml`, with the key `version` set to the content of `<plugin folder>/VERSION`, and `.pianola/rules.md`. Do not commit them: tell the human to commit them.
 
 ## Setting up a project again
 When the survey finds `.pianola/`, finish the survey, then show the human what the existing setup holds, in the welcome: which of `config.yaml` and `rules.md` exist, and which one is missing. Then ask what to do:
@@ -156,8 +156,12 @@ When the survey finds `.pianola/`, finish the survey, then show the human what t
 
 Checking whether the existing files are valid, and fixing keys the schema no longer knows, is not this skill's work: it belongs to the check of the factory's health. If the human asks for it, say so.
 
-### Commands of tools the profile no longer uses
-When a written command of `tracker.*` or `git_host.*` runs a tool that is not among the requirements of its profile, such as `acli` in a project whose Jira profile now uses its own script, say so in its group and propose instead the default of the profile, by leaving the key out, or the command the section "Setup" of the profile proposes. The human chooses: a command kept as it is goes on working, with the account of that tool.
+### Upgrading from an earlier version
+Read the version of the plugin in `<plugin folder>/VERSION` and the key `version` of the existing config file: a file without it was set up before 0.1.0. If the version of the project is lower than the one of the plugin, read in `<plugin folder>/CHANGELOG.md` the sections "Upgrading" of the versions after the one of the project, all of them when the key is missing.
+
+For each change of those sections, look at the project as the change says to recognize it, in the config file, in `rules.md` and in the project. If it touches the project, tell the human in its group of the configuration what changes, why it matters for this project, citing the keys or the lines it touches, and propose what the change says, as the value of the key to confirm. The human chooses as for every other key: a value kept as it is stays in the file. A change that touches nothing in the project is not shown.
+
+If the version of the project is higher than the one of the plugin, the project was set up with a newer plugin: say so, tell the human to update the plugin, and stop without writing anything.
 
 ### Keys the schema no longer knows
 Use as proposals only the values of the keys that `config.schema.json` knows. Before the preview, list the keys of the existing file that it does not know: they stay in the file as they are, and fixing them is the work of the check of the factory's health.
@@ -165,4 +169,4 @@ Use as proposals only the values of the keys that `config.schema.json` knows. Be
 ### Preview and writing
 - **Preview:** instead of the two whole files, show only what changes from the existing ones: key by key for `config.yaml`, section by section for `rules.md`.
 - **`rules.md`:** replace only the sections that change; the lines written by hand in the other sections stay as they are.
-- **`config.yaml`:** change only the values that change, and leave the rest of the file as it is, comments included. If a change cannot be made without touching a comment, say so in the preview.
+- **`config.yaml`:** change only the values that change, and leave the rest of the file as it is, comments included. Set `version` to the content of `<plugin folder>/VERSION`, even when no other value changes. If a change cannot be made without touching a comment, say so in the preview.

@@ -13,6 +13,25 @@ uv run checks/run-all.py
 
 Run it before releasing a version of the plugin, and after every change to `plugin/protocol/config.schema.json`. A change to the schema updates `plugin/examples/config.yaml` too, because `checks/config-example.py` fails when the example misses a key of the schema.
 
+## Versions and releases
+The version of the plugin is in `plugin/VERSION`, as `MAJOR.MINOR.PATCH`, and the changes of each version are in `plugin/CHANGELOG.md`, whose introduction says how a version is written. The setup skill reads its sections "Upgrading" to upgrade the projects set up with an earlier version.
+
+A change to the plugin adds its entry under "Unreleased" in `plugin/CHANGELOG.md`, in the same commit. If a project set up before the change must change something too, the entry has a section "Upgrading" as well. A change outside `plugin/` needs no entry.
+
+To release a version:
+1. Rename "Unreleased" to the new version, raising the minor number if the version has a section "Upgrading" and the patch number otherwise, while the version is `0.x`.
+2. Write the same version in `plugin/VERSION`.
+3. Run the checks and the tests, commit, and push.
+4. Create the tag of the version and push it: the workflow `.github/workflows/release.yml` checks that the tag, `plugin/VERSION` and the changelog agree, and publishes the GitHub release with the notes of the version.
+
+```
+git tag v<version>
+```
+
+```
+git push origin v<version>
+```
+
 ## Tests
 The folder `tests/` holds the automated tests of the behaviour of the plugin's code, such as the scripts in `plugin/scripts/`. They are written with `pytest` and run with:
 

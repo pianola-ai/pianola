@@ -19,6 +19,7 @@ The current rationale of the project's design: the rules in force and why. The h
 | Where is the default of a key that belongs to no profile?       | [B-4](#b-4-a-default-file-gives-the-values-of-the-other-missing-keys)                    |
 | Where are the credentials of the tracker?                       | [B-5](#b-5-the-credentials-of-the-tracker-are-local-to-each-developer) |
 | Where are the credentials of the git host?                      | [B-7](#b-7-the-credentials-of-the-git-host-belong-to-the-developers-account-on-the-git-host) |
+| How does a project follow a new version of the plugin?          | [B-8](#b-8-the-plugin-has-a-version-and-the-setup-upgrades-the-projects-set-up-with-an-earlier-one) |
 | Which states can an issue be in, and who sets them?             | [C-1](#c-1-the-role-that-finishes-a-step-of-the-work-moves-the-issue)                    |
 | Where does the state of the work live?                          | [C-2](#c-2-the-tracker-and-the-pull-requests-hold-the-state-of-the-work)                 |
 | When is an issue blocked?                                       | [C-3](#c-3-a-tracker-command-lists-the-issues-that-block-an-issue)                       |
@@ -88,6 +89,9 @@ The placeholders `{plugin}` and `{config:<key>}` let a command run a script of t
 
 ### B-7. The credentials of the git host belong to the developer's account on the git host
 The credentials of the git host live in a folder of the developer for each account of the git host, outside every repository, shared by the projects of that account; the account of a project is the owner of its remote `origin`. → [ADR-PIA-047](ADR/ADR-PIA-047%20-%20The%20credentials%20of%20the%20git%20host%20belong%20to%20the%20developer%27s%20account%20on%20the%20git%20host.md)
+
+### B-8. The plugin has a version and the setup upgrades the projects set up with an earlier one
+`plugin/VERSION` holds the version of the plugin and the key `version` of the config file the one a project was set up with; the setup upgrades a project with the sections "Upgrading" of `plugin/CHANGELOG.md`, and the coordinator stops when the two versions are not compatible. → [ADR-PIA-048](ADR/ADR-PIA-048%20-%20The%20plugin%20has%20a%20version%20and%20the%20setup%20upgrades%20the%20projects%20set%20up%20with%20an%20earlier%20one.md)
 
 ## C. State of the work
 

@@ -12,6 +12,11 @@
     "workflow"
   ],
   "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "The version of Pianola, from the file VERSION of the plugin, that the project was last set up or upgraded with. Written by the setup skill only; the coordinator compares it with the version of the plugin when it starts. A project without it was set up before 0.1.0."
+    },
     "language": {
       "type": "object",
       "additionalProperties": false,

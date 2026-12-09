@@ -4,6 +4,8 @@
 # git_host.kind, risk.low.label, risk.high.label and workflow.status are required. The meaning of each key
 # is in the schema; the placeholders are listed in protocol/project-file.md.
 
+version: 0.1.0
+
 language:
   texts: Italian
 
