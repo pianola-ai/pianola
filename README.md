@@ -28,9 +28,10 @@ A key that the project does not set takes the default of the tracker or git host
 ## Requirements
 
 - `git`
-- `gh`, the GitHub command line, for the GitHub profile
-- Python 3.9 or later, for the scripts of the plugin: the one that the issue managers use to merge, and the one of the Jira profile, which talks with the REST API of Jira
+- `gh`, the GitHub command line, and `openssl`, for the GitHub profile
+- Python 3.9 or later, for the scripts of the plugin: the one that the issue managers use to merge, the one of the Jira profile, which talks with the REST API of Jira, and the one of the GitHub profile, which runs `gh` and `git` as a GitHub App
 - for the Jira profile, a Jira account with an API token, given to the factory in `.pianola/local/jira.json` (see `plugin/trackers/jira.md`)
+- for the GitHub profile, a GitHub App registered by the setup on the account that owns the repository, with its files in `~/.config/pianola/github/<account>/` (see `plugin/git_hosts/github.md`)
 - `uv`, optional: with it, the coordinator validates `config.yaml` when it starts
 
 ## Install

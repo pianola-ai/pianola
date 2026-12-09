@@ -12,11 +12,13 @@ The current rationale of the project's design: the rules in force and why. The h
 | When do the rounds of review stop?                              | [A-5](#a-5-the-issue-manager-decides-when-the-rounds-of-review-stop)                     |
 | Can the human talk with an issue manager?                       | [A-6](#a-6-the-issue-manager-may-talk-with-the-human-about-its-issue)                    |
 | Which account do the roles act as on the tracker?                | [A-7](#a-7-the-roles-act-on-the-tracker-with-the-account-configured-for-the-factory) |
+| Which account do the roles act as on the git host?               | [A-9](#a-9-the-roles-act-on-the-git-host-with-the-account-configured-for-the-factory) |
 | How is a project configured?                                    | [B-1](#b-1-the-project-configuration-is-a-config-file-and-a-rules-file)                  |
 | Where does a missing key of `tracker` or `git_host` come from?  | [B-2](#b-2-profiles-give-the-defaults-of-each-tracker-and-git-host)                      |
 | How is a project set up the first time?                         | [B-3](#b-3-a-setup-skill-configures-a-project-with-the-human)                            |
 | Where is the default of a key that belongs to no profile?       | [B-4](#b-4-a-default-file-gives-the-values-of-the-other-missing-keys)                    |
 | Where are the credentials of the tracker?                       | [B-5](#b-5-the-credentials-of-the-tracker-are-local-to-each-developer) |
+| Where are the credentials of the git host?                      | [B-7](#b-7-the-credentials-of-the-git-host-belong-to-the-developers-account-on-the-git-host) |
 | Which states can an issue be in, and who sets them?             | [C-1](#c-1-the-role-that-finishes-a-step-of-the-work-moves-the-issue)                    |
 | Where does the state of the work live?                          | [C-2](#c-2-the-tracker-and-the-pull-requests-hold-the-state-of-the-work)                 |
 | When is an issue blocked?                                       | [C-3](#c-3-a-tracker-command-lists-the-issues-that-block-an-issue)                       |
@@ -59,7 +61,10 @@ The issue manager may talk with the human about its issue when it runs where the
 Every role, the coordinator included, acts on the tracker with the account of the local credentials, so that the tracker tells the factory's changes from the human's. → [ADR-PIA-043](ADR/ADR-PIA-043%20-%20The%20roles%20act%20on%20the%20tracker%20with%20the%20account%20configured%20for%20the%20factory.md)
 
 ### A-8. The coordinator checks the account of the tracker when it starts
-When it starts, the coordinator runs `tracker.identity`, tells the human which account the roles act as, and stops before launching anything if the command fails. → [ADR-PIA-045](ADR/ADR-PIA-045%20-%20The%20coordinator%20checks%20the%20account%20of%20the%20tracker%20when%20it%20starts.md)
+When it starts, the coordinator runs `tracker.identity` and `git_host.identity`, tells the human which accounts the roles act as, and stops before launching anything if a command fails. → [ADR-PIA-045](ADR/ADR-PIA-045%20-%20The%20coordinator%20checks%20the%20account%20of%20the%20tracker%20when%20it%20starts.md), [ADR-PIA-046](ADR/ADR-PIA-046%20-%20The%20roles%20act%20on%20the%20git%20host%20with%20the%20account%20configured%20for%20the%20factory.md)
+
+### A-9. The roles act on the git host with the account configured for the factory
+Every role acts on the git host with the account of the factory's credentials, commits and pushes included through `git_host.git`, and the reviewer checks the authors of the commits; on GitHub that account is a GitHub App of the developer, registered with the manifest flow. → [ADR-PIA-046](ADR/ADR-PIA-046%20-%20The%20roles%20act%20on%20the%20git%20host%20with%20the%20account%20configured%20for%20the%20factory.md)
 
 ## B. Project configuration
 
@@ -80,6 +85,9 @@ The credentials of the tracker live in `.pianola/local/` of the main checkout, e
 
 ### B-6. Commands reach the plugin folder and the values of the config file
 The placeholders `{plugin}` and `{config:<key>}` let a command run a script of the plugin and pass it values of the config file. → [ADR-PIA-044](ADR/ADR-PIA-044%20-%20Commands%20reach%20the%20plugin%20folder%20and%20the%20values%20of%20the%20config%20file.md)
+
+### B-7. The credentials of the git host belong to the developer's account on the git host
+The credentials of the git host live in a folder of the developer for each account of the git host, outside every repository, shared by the projects of that account; the account of a project is the owner of its remote `origin`. → [ADR-PIA-047](ADR/ADR-PIA-047%20-%20The%20credentials%20of%20the%20git%20host%20belong%20to%20the%20developer%27s%20account%20on%20the%20git%20host.md)
 
 ## C. State of the work
 
