@@ -10,6 +10,8 @@ A version has the sections "Added", "Changed" and "Fixed" for people, and a sect
 Changes not released yet go under "Unreleased", at the top. While the version is `0.x`, a change that needs a section "Upgrading" raises the minor number, and any other change raises the patch number.
 
 ## Unreleased
+
+## 0.1.0
 The first numbered version.
 
 ### Added
