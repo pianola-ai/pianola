@@ -19,9 +19,9 @@ The plugin holds nothing tied to one harness besides the manifest that distribut
 A diff between the config file and the defaults of the profiles was not chosen: it shows which values differ, not which differences matter nor why.
 
 ## Consequences
-- `plugin/VERSION` and `plugin/CHANGELOG.md` are new; version 0.1.0 has the sections "Upgrading" of the changes to the Jira profile, to the GitHub profile and to the name of the GitHub Issues tracker profile.
+- `plugin/VERSION` and `plugin/CHANGELOG.md` are new; the first version, 0.1.0, has the sections "Upgrading" of the changes to the Jira profile, to the GitHub profile and to the name of the GitHub Issues tracker profile.
 - `plugin/protocol/config.schema.json` and `plugin/examples/config.yaml` have the key `version`.
 - `plugin/skills/setup/SKILL.md` writes `version` and applies the sections "Upgrading"; its rule on commands of tools a profile no longer requires is removed, because the changelog covers those cases.
 - `plugin/skills/coordinate/SKILL.md` checks the version at start.
-- `AGENTS.md` says how a change adds its entry and how a version is released; `.github/workflows/release.yml` publishes the GitHub release of a tag, and `checks/version.py` checks that the tag, `plugin/VERSION` and the changelog agree.
+- `AGENTS.md` says how a change adds its entry and how a version is released; the workflow `.github/workflows/release.yml`, started by hand, works out the version from the changelog, tags it and publishes the GitHub release, and `checks/version.py` checks that the tag, `plugin/VERSION` and the changelog agree.
 - Every project set up before this decision has no key `version`: its coordinator stops until the setup is run again.

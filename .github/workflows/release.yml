@@ -1,34 +1,46 @@
-# Publishes the GitHub release of a version of the plugin when its tag v<version> is pushed.
-# The notes of the release are the section of that version in plugin/CHANGELOG.md.
+# Releases a new version of the plugin. Started by hand from the tab Actions: "Release", then
+# "Run workflow". The version and the notes come from the section "Unreleased" of plugin/CHANGELOG.md:
+# see "Versions and releases" in AGENTS.md.
 name: Release
 
 on:
-  push:
-    tags:
-      - "v*"
+  workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency: release
 
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
-      - name: Check the tag, plugin/VERSION and plugin/CHANGELOG.md
-        run: python3 checks/version.py "$GITHUB_REF_NAME"
-
-      - name: Extract the notes of the version
+      - name: Work out the version and update the changelog
+        id: prepare
         run: |
-          version="${GITHUB_REF_NAME#v}"
-          awk -v v="$version" '
-            /^## / { inside = ($0 == "## " v); next }
-            inside { print }
-          ' plugin/CHANGELOG.md > notes.md
-          test -s notes.md
+          python3 .github/scripts/release.py "$RUNNER_TEMP/notes.md" > "$RUNNER_TEMP/release.txt"
+          echo "version=$(head -1 "$RUNNER_TEMP/release.txt")" >> "$GITHUB_OUTPUT"
+
+      - name: Check plugin/VERSION and plugin/CHANGELOG.md
+        run: python3 checks/version.py "v${{ steps.prepare.outputs.version }}"
+
+      - name: Commit, tag and push
+        env:
+          VERSION: ${{ steps.prepare.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add plugin/CHANGELOG.md plugin/VERSION
+          git commit -m "Release $VERSION"
+          git tag "v$VERSION"
+          git push origin main "v$VERSION"
 
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" --title "${GITHUB_REF_NAME#v}" --notes-file notes.md
+          VERSION: ${{ steps.prepare.outputs.version }}
+        run: gh release create "v$VERSION" --title "$VERSION" --notes-file "$RUNNER_TEMP/notes.md"

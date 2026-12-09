@@ -9,7 +9,7 @@ A version has the sections "Added", "Changed" and "Fixed" for people, and a sect
 
 Changes not released yet go under "Unreleased", at the top. While the version is `0.x`, a change that needs a section "Upgrading" raises the minor number, and any other change raises the patch number.
 
-## 0.1.0
+## Unreleased
 The first numbered version.
 
 ### Added
@@ -23,7 +23,7 @@ The first numbered version.
 - The tracker profile of GitHub Issues is named `github-issues`.
 
 ### Upgrading
-A project with no key `version` was set up before 0.1.0: every change below applies to it.
+A project with no key `version` was set up before this version: every change below applies to it.
 
 #### The Jira profile no longer uses `acli`
 - **What changes:** the commands of the Jira profile call `python3 {plugin}/scripts/jira`, with the new keys `tracker.site` and `tracker.cloud_id`, and with the credentials of the developer in `.pianola/local/jira.json`. `acli` is no longer a requirement.

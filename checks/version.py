@@ -1,4 +1,5 @@
-"""Checks that plugin/VERSION is the version of the first released section of plugin/CHANGELOG.md.
+"""Checks that plugin/VERSION is the version of the first released section of plugin/CHANGELOG.md,
+or 0.0.0 before the first release.
 
 With an argument, a tag such as v0.1.0, it also checks that the tag names the same version:
 the release workflow runs it so with the tag it was started by.
@@ -18,6 +19,8 @@ def main(argv):
         return 1
     headings = re.findall(r"^## (.+)$", (PLUGIN / "CHANGELOG.md").read_text(encoding="utf-8"), re.M)
     released = [h.strip() for h in headings if h.strip() != "Unreleased"]
+    if not released and version == "0.0.0":
+        return 0
     if not released or released[0] != version:
         print(f"plugin/VERSION is {version}, the latest version of plugin/CHANGELOG.md is {released[0] if released else 'missing'}")
         return 1
