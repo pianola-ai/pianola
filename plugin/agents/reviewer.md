@@ -35,6 +35,7 @@ This is a check of its own, done before the review of the content and never left
 - Security, personal data and concurrency, where the issue touches them.
 - The files touched outside the area of the issue.
 - The description of the pull request: it says what the diff changes, leaving out no change and claiming nothing the diff does not do, and it follows the writing rules of the profiles, starting with `git_host.pr.description_header` if it is set. A description that does not match the diff is a problem to report under "Should fix".
+- The authors of the commits of the pull request: if `git_host.identity` has a value, every commit the developer made is by the account it prints, which you read with `git log --format=%an` on the commits of the branch that are not in the base branch. Merges of the base branch keep their own authors. A commit by another account is a problem to fix, because the history would not tell the factory's work from the human's.
 - The automated checks of the pull request: read their outcome at the end, with the command in `git_host.pr.checks`; do not wait for them to finish before you start.
 - The risk: read `<plugin folder>/protocol/risk.md` and the section "Risk" of the rules file. If the pull request is low risk and you suspect a problem that the criteria call high risk, raise its risk as described in "Raising the risk".
 

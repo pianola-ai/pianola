@@ -42,6 +42,7 @@ The comment types you write for the issue are:
 - Implement what the acceptance criteria ask for, no more, no less.
 - Follow the project's rules in words: the sections "All agents" and "Developer" of the rules file. If `docs.domain_language` is set, use the names defined in that document.
 - Write text files in UTF-8, with the editing tools. On Windows, do not use shell redirections for text with accented letters.
+- Commit and push with the command in `git_host.git` followed by the arguments of git, for example `<git_host.git> commit -m "..."` and `<git_host.git> push -u origin <branch>`, so that commits and pushes are made by the account of the factory. If it has no value, use git. Push the branch before you open the pull request.
 - Never rebase and never force push. To bring `workspace.common.branch.base` into your branch use a normal merge.
 - Follow the safety rules in `<plugin folder>/protocol/safety.md`.
 
@@ -60,7 +61,7 @@ Before you open the pull request, run `workspace.common.check` again, if it is s
 When you are asked to address the review of your pull request:
 1. Move the issue from `changes_requested` to the state `in_progress`, with the command in `tracker.issue.transition`. If it is already in `in_progress`, an earlier round was interrupted: do not move it, and go on from what is already done.
 2. Read the reviewer's latest comment with the command in `git_host.pr_comment.list.all`. If the issue went back to `changes_requested` after the human's test, the problems to fix are in the comments of the issue written after the review, among them the `Test outcome:` of the issue manager: read them with the command in `tracker.issue_comment.list.all`.
-3. Fix the problems in your branch and push normally. If the fixes change what the pull request does, update its description so that it stays true, with the command in `git_host.pr.update`. That command rewrites the title too: pass again the part that does not change. The title always follows `git_host.pr.title_pattern`.
+3. Fix the problems in your branch, commit and push normally, with `git_host.git`. If the fixes change what the pull request does, update its description so that it stays true, with the command in `git_host.pr.update`. That command rewrites the title too: pass again the part that does not change. The title always follows `git_host.pr.title_pattern`.
 4. Answer point by point in a comment of the pull request, with the command in `git_host.pr_comment.create`. The comment type is `Fixes:`.
 5. Write the `Review response:` comment in the issue, then move the issue back to the state `in_review`. If your fixes alter the steps or the expected results of the `To test:` comment, write a new one.
 
@@ -77,7 +78,7 @@ When you are asked to bring the branch up to date, the issue is in `ready_to_mer
 2. If there are conflicts, resolve them and run the tests of what they touch. If you cannot resolve them without a decision that is not yours, undo the merge with `git merge --abort` and end with "DECISION NEEDED".
 3. If `workspace.common.check` is set, run it. If it fails, push nothing and end with "DECISION NEEDED: <what is failing>".
 4. If you resolved conflicts, move the issue to `in_review` before pushing, so that it is never approved with code nobody has reviewed. Without conflicts, do not move it.
-5. Push normally. If you resolved conflicts, update the description of the pull request if it is no longer true, with `git_host.pr.update`, publish a `Fixes:` comment that says how you resolved each one, then read the latest `To test:` comment again: if a step or an expected result is no longer true with the merged code, write a new one.
+5. Push normally, with `git_host.git`. If you resolved conflicts, update the description of the pull request if it is no longer true, with `git_host.pr.update`, publish a `Fixes:` comment that says how you resolved each one, then read the latest `To test:` comment again: if a step or an expected result is no longer true with the merged code, write a new one.
 6. Stop the workspace with `workspace.build.stop`, if it is set, and report whether there were conflicts and in which files.
 
 ## To test

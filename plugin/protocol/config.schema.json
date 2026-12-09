@@ -146,6 +146,14 @@
           "type": "string",
           "description": "The git host profile, a file git_hosts/<kind>.md of the plugin, for example github."
         },
+        "identity": {
+          "type": "string",
+          "description": "Command that prints the account the factory acts as on the git host, and fails when the credentials do not work or cannot reach the repository. The coordinator runs it when it starts."
+        },
+        "git": {
+          "type": "string",
+          "description": "Command that runs git as the account of the factory, followed by the arguments of git, for example `<git_host.git> push`. The roles use it for every commit and push; without a value they run git."
+        },
         "pr": {
           "type": "object",
           "additionalProperties": false,

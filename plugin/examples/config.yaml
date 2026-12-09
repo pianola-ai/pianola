@@ -42,33 +42,37 @@ tracker:
 
 git_host:
   kind: github
+  # Default of git_hosts/github.md, written here only to show the key.
+  identity: python3 {plugin}/scripts/github identity
+  # Default of git_hosts/github.md.
+  git: python3 {plugin}/scripts/github git
   pr:
     # Default of git_hosts/github.md, written here only to show the key.
-    create: gh pr create --title "{title}" --body-file {file}
+    create: python3 {plugin}/scripts/github gh pr create --title "{title}" --body-file {file}
     # Default of git_hosts/github.md.
-    update: gh pr edit {pr} --title "{title}" --body-file {file}
+    update: python3 {plugin}/scripts/github gh pr edit {pr} --title "{title}" --body-file {file}
     # Default of git_hosts/github.md.
-    read: gh pr view {pr}
+    read: python3 {plugin}/scripts/github gh pr view {pr}
     # Default of git_hosts/github.md.
-    diff: gh pr diff {pr}
-    merge: gh pr merge {pr} --squash
+    diff: python3 {plugin}/scripts/github gh pr diff {pr}
+    merge: python3 {plugin}/scripts/github gh pr merge {pr} --squash
     # Default of git_hosts/github.md.
-    checks: gh pr checks {pr}
+    checks: python3 {plugin}/scripts/github gh pr checks {pr}
     # Default of git_hosts/github.md.
-    checks_count: gh pr view {pr} --json statusCheckRollup --jq ".statusCheckRollup | length"
+    checks_count: python3 {plugin}/scripts/github gh pr view {pr} --json statusCheckRollup --jq ".statusCheckRollup | length"
     # Default of git_hosts/github.md.
-    files: gh pr diff {pr} --name-only
+    files: python3 {plugin}/scripts/github gh pr diff {pr} --name-only
     title_pattern: "{title} ({key})"
     description_header: "Jira: [{key}]({issue_url})"
   commit:
     # Default of git_hosts/github.md.
-    checks: gh run list --commit {commit}
+    checks: python3 {plugin}/scripts/github gh run list --commit {commit}
   pr_comment:
     # Default of git_hosts/github.md.
-    create: gh pr comment {pr} --body-file {file}
+    create: python3 {plugin}/scripts/github gh pr comment {pr} --body-file {file}
     list:
       # Default of git_hosts/github.md.
-      all: gh pr view {pr} --comments
+      all: python3 {plugin}/scripts/github gh pr view {pr} --comments
 
 workspace:
   common:
