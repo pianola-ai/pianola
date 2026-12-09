@@ -11,6 +11,8 @@ Changes not released yet go under "Unreleased", at the top. While the version is
 
 ## Unreleased
 
+## 0.2.0
+
 ### Changed
 - The GitHub Issues tracker profile acts on the issues as the GitHub App of the GitHub git host profile, through `scripts/github`; `gh` no longer needs to be logged in.
 
