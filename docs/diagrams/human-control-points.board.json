@@ -252,7 +252,7 @@
         "r21": {
           "at": 8.5,
           "c1": "Missing input",
-          "c2": "at start, the credentials of the tracker are missing or do not work",
+          "c2": "at start, the credentials of the tracker or of the git host are missing or do not work",
           "c3": "Coordinator",
           "c4": "sets them up again with the setup"
         }

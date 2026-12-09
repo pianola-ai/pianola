@@ -22,6 +22,7 @@
         "e25",
         "e18",
         "e19",
+        "e26",
         "e20",
         "e21",
         "e22",
@@ -97,13 +98,13 @@
     },
     "e8": {
       "color": "white",
-      "h": 130,
+      "h": 150,
       "kind": "pill",
-      "text": "**scripts/**\nvalidate-config.py\nmerge-turn.py\njira/ (REST API client)",
+      "text": "**scripts/**\nvalidate-config.py\nmerge-turn.py\njira/ (REST API client)\ngithub/ (gh and git as a GitHub App)",
       "type": "shape",
       "w": 210,
       "x": 1160,
-      "y": 40
+      "y": 30
     },
     "e9": {
       "h": 380,
@@ -155,7 +156,7 @@
       "color": "white",
       "h": 90,
       "kind": "pill",
-      "text": "**git host** commands\ncreate, update, read, checks, merge",
+      "text": "**git host** commands\nidentity, git, create, update, read, checks, merge",
       "type": "shape",
       "w": 300,
       "x": 700,
@@ -227,7 +228,7 @@
     "e23": {
       "from": "e15",
       "fromSide": "bottom",
-      "label": "e.g. gh",
+      "label": "e.g. scripts/github",
       "to": "e19",
       "toSide": "top",
       "type": "arrow"
@@ -249,6 +250,16 @@
       "w": 280,
       "x": 1080,
       "y": 580
+    },
+    "e26": {
+      "color": "white",
+      "h": 110,
+      "kind": "document",
+      "text": "**~/.config/pianola/github/**\ncredentials of the git host, one GitHub App per account, outside the project",
+      "type": "shape",
+      "w": 300,
+      "x": 1060,
+      "y": 900
     }
   }
 }
