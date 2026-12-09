@@ -11,11 +11,7 @@ Changes not released yet go under "Unreleased", at the top. While the version is
 
 ## Unreleased
 
-## 0.1.1
-
 ### Changed
-- The setup, run again on a project already set up, starts from a diagnosis of the project: version, validity of the config file, requirements, accounts, access, states and labels. It proposes to fix what does not work or to upgrade the project, and goes only through the groups that need it; reviewing everything is one of the choices.
-- When the coordinator stops at start for the version of the project or for an account, it offers to run the setup in the same session.
 - The GitHub Issues tracker profile acts on the issues as the GitHub App of the GitHub git host profile, through `scripts/github`; `gh` no longer needs to be logged in.
 
 ### Upgrading
@@ -25,6 +21,12 @@ Changes not released yet go under "Unreleased", at the top. While the version is
 - **Why it matters:** a command written in the config file that runs `gh` directly keeps acting with the developer's own account: the comments, the labels and the transitions of the issues look like the developer's.
 - **How to recognize it:** `tracker.kind` is `github-issues`, and a key `tracker.*` runs `gh` without `scripts/github`, as the proposed `tracker.issue.transition`, `tracker.issue.list.ready`, `tracker.issue.list.started` and `tracker.issue.create` do when written by an earlier setup; or the GitHub App of the account of the remote `origin` is not registered yet, which `tracker.identity` shows when it fails.
 - **What to propose:** for each such key, the same command with every `gh` run through `python3 {plugin}/scripts/github gh`, nested commands included, or no key where the profile has a default; register the GitHub App as the row "Credentials" of the section "Setup" of the profile says.
+
+## 0.1.1
+
+### Changed
+- The setup, run again on a project already set up, starts from a diagnosis of the project: version, validity of the config file, requirements, accounts, access, states and labels. It proposes to fix what does not work or to upgrade the project, and goes only through the groups that need it; reviewing everything is one of the choices.
+- When the coordinator stops at start for the version of the project or for an account, it offers to run the setup in the same session.
 
 ## 0.1.0
 The first numbered version.
