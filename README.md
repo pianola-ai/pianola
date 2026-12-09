@@ -49,7 +49,7 @@ claude plugin install pianola@pianola --scope user
 From GitHub, in a Claude Code session:
 
 ```
-/plugin marketplace add sakamura-ai/pianola
+/plugin marketplace add pianola-ai/pianola
 /plugin install pianola@pianola
 ```
 
