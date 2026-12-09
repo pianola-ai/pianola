@@ -11,6 +11,10 @@ Changes not released yet go under "Unreleased", at the top. While the version is
 
 ## Unreleased
 
+### Changed
+- The setup, run again on a project already set up, starts from a diagnosis of the project: version, validity of the config file, requirements, accounts, access, states and labels. It proposes to fix what does not work or to upgrade the project, and goes only through the groups that need it; reviewing everything is one of the choices.
+- When the coordinator stops at start for the version of the project or for an account, it offers to run the setup in the same session.
+
 ## 0.1.0
 The first numbered version.
 

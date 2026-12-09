@@ -150,21 +150,44 @@ When every group is confirmed:
 8. **Writing:** write `.pianola/config.yaml`, with the key `version` set to the content of `<plugin folder>/VERSION`, and `.pianola/rules.md`. Do not commit them: tell the human to commit them.
 
 ## Setting up a project again
-When the survey finds `.pianola/`, finish the survey, then show the human what the existing setup holds, in the welcome: which of `config.yaml` and `rules.md` exist, and which one is missing. Then ask what to do:
-- **Review:** go through every phase again, as in a new setup, with one difference in the configuration: the value proposed for each key is the one already written in the file, not the one worked out by the discovery, and the human confirms or corrects it group by group. In the choice of the systems, the kinds already written are the recommended options. When a corrected value is part of other values, such as the key of the project in the branch pattern and in the workspace folders, propose those values updated too, and show them. A missing file is created as in a new setup: its groups start with no written values.
+When the survey finds `.pianola/`, finish the survey, then diagnose the project before asking anything: most of the times the setup is run again, something has to be fixed or upgraded, and the human should not have to confirm again what works.
+
+### Diagnosis
+Read `<plugin folder>/protocol/project-file.md` and `<plugin folder>/protocol/config.schema.json`, the existing config file and the profiles of the kinds it names, then run these checks. They only read: write nothing and ask nothing until they are all done.
+1. **Files:** which of `config.yaml` and `rules.md` exist.
+2. **Version:** the key `version` of the config file against `<plugin folder>/VERSION`, as described in "Upgrading from an earlier version": whether the project is behind, ahead or up to date, and which changes of the sections "Upgrading" touch it.
+3. **Validity:** the validation of the config file described in `project-file.md`, if `uv` is available, and the keys of the file that `config.schema.json` does not know. A `tracker.kind` or a `git_host.kind` with no profile in the plugin goes here too.
+4. **Requirements:** the checks of "Check of the requirements", for the kinds written in the config file.
+5. **Accounts:** `tracker.identity` and `git_host.identity`, from the config file or from the profiles, and the account each one prints.
+6. **Access:** the access to the project in the tracker and to the repository on the git host, with the commands of the section "Setup" of the profiles. Skip the git host if the repository has no remote, and say so.
+7. **States and labels:** whether the statuses of `workflow.status` and the labels of `risk` and `workflow.label` exist in the tracker, with the commands of the section "Setup" of the tracker profile, where it has them.
+
+A check that cannot run because an earlier one failed, such as the access without an account, is reported as not checked, with the reason.
+
+### What you show and propose
+In the welcome, show the result in a few lines: what is in order, in one line, and each problem in a line of its own, in plain words and with what it breaks, for example "your GitHub App is not registered for this account, so the agents cannot open pull requests". Then propose what to do, the first that applies of:
+1. **Fix the problems:** if a check found one.
+2. **Upgrade:** if the project is behind the plugin and a change of the sections "Upgrading" touches it.
+3. **Nothing:** if everything is in order, say so.
+
+Then ask what to do, with the proposal as the recommended option, and always these too: change the keys of one group, review everything, leave everything as it is. If the project is ahead of the plugin, do not ask: say that the project was set up with a newer plugin, tell the human to update the plugin, and stop without writing anything.
+
+### Doing what the human chose
+- **Fix the problems:** go only through what each problem needs: the group of the configuration of the keys it touches; a missing requirement, with the instructions of its profile; the credentials, with the row "Credentials" of the section "Setup" of the profile, as in the closing of a new setup; a missing state or label, with the creation in the closing. Then run again the checks that had failed, and show their result.
+- **Upgrade:** go only through the groups of the configuration touched by the changes of "Upgrading from an earlier version".
+- **Change one group:** ask which, then go through that group only.
+- **Review everything:** go through every phase again, as in a new setup, with one difference in the configuration: the value proposed for each key is the one already written in the file, not the one worked out by the discovery, and the human confirms or corrects it group by group. In the choice of the systems, the kinds already written are the recommended options. A missing file is created as in a new setup: its groups start with no written values.
 - **Leave:** stop without changing anything.
 
-Checking whether the existing files are valid, and fixing keys the schema no longer knows, is not this skill's work: it belongs to the check of the factory's health. If the human asks for it, say so.
+In a group, the value proposed for each key is the one already written, unless a problem or a change of "Upgrading" proposes another. When a corrected value is part of other values, such as the key of the project in the branch pattern and in the workspace folders, propose those values updated too, and show them. Problems and upgrades found in the diagnosis that touch the same group are shown together in it.
 
 ### Upgrading from an earlier version
 Read the version of the plugin in `<plugin folder>/VERSION` and the key `version` of the existing config file: a file without it was set up before 0.1.0. If the version of the project is lower than the one of the plugin, read in `<plugin folder>/CHANGELOG.md` the sections "Upgrading" of the versions after the one of the project, all of them when the key is missing.
 
 For each change of those sections, look at the project as the change says to recognize it, in the config file, in `rules.md` and in the project. If it touches the project, tell the human in its group of the configuration what changes, why it matters for this project, citing the keys or the lines it touches, and propose what the change says, as the value of the key to confirm. The human chooses as for every other key: a value kept as it is stays in the file. A change that touches nothing in the project is not shown.
 
-If the version of the project is higher than the one of the plugin, the project was set up with a newer plugin: say so, tell the human to update the plugin, and stop without writing anything.
-
 ### Keys the schema no longer knows
-Use as proposals only the values of the keys that `config.schema.json` knows. Before the preview, list the keys of the existing file that it does not know: they stay in the file as they are, and fixing them is the work of the check of the factory's health.
+A key of the existing file that `config.schema.json` does not know is a problem of the diagnosis. If the schema knows a key that has the same role, for example after a rename named in a section "Upgrading", propose to rename it; otherwise propose to remove it. A key the human keeps stays in the file as it is, and makes the validation fail.
 
 ### Preview and writing
 - **Preview:** instead of the two whole files, show only what changes from the existing ones: key by key for `config.yaml`, section by section for `rules.md`.
