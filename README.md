@@ -7,6 +7,8 @@
 
 A Claude Code plugin that takes the issues of a project from "ready" to "merged". Four parts do the work, each in its own context: a coordinator, an issue manager for each issue, a developer and a reviewer.
 
+Website and documentation: [pianola.dev](https://pianola.dev)
+
 Status: draft. The flow has been run end to end on test projects.
 
 ## What it contains
