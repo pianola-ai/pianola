@@ -88,3 +88,6 @@ In a project that has its `.pianola/config.yaml` and `.pianola/rules.md` (see "S
 ```
 
 Pass issue references to work only on those: `/pianola:coordinate XXX-24 XXX-25`. If you only ask which issue is next, the coordinator answers and asks whether to start.
+
+## License
+Pianola is released under the [Apache License 2.0](LICENSE).
