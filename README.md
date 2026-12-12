@@ -9,7 +9,7 @@ A Claude Code plugin that takes the issues of a project from "ready" to "merged"
 
 Website and documentation: [pianola.dev](https://pianola.dev)
 
-Status: draft. The flow has been run end to end on test projects.
+Status: work in progress. The flow has been run end to end on test projects.
 
 ## What it contains
 
