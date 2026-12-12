@@ -1,11 +1,11 @@
 {
   "name": "pianola",
-  "owner": { "name": "owner" },
+  "owner": { "name": "Francesco Face and Gian Marco Tagliani" },
   "plugins": [
     {
       "name": "pianola",
       "source": "./plugin",
-      "description": "Takes the issues of a project from ready to merged, with a coordinator skill and a developer and a reviewer agent working in separate contexts"
+      "description": "Takes the issues of a project from ready to merged, with a coordinator skill and an issue manager, a developer and a reviewer agent working in separate contexts"
     }
   ]
 }
