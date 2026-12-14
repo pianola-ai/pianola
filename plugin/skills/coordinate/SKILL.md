@@ -1,7 +1,6 @@
 ---
 name: coordinate
 description: Coordinates the work on a project set up with Pianola, and is the human's point of entry to it. Says where the work stands and which issues can be started, launches an issue manager for each issue to work on, decides the order of the merges and brings to the human what needs the human. Use it for any request about the work on the issues of the project: what is ready, what is waiting, start or continue the work, answer a question of the agents, give the outcome of a test.
-argument-hint: "[issue references]"
 ---
 
 # Coordinate the work on a project

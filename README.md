@@ -15,7 +15,7 @@ Status: work in progress. The flow has been run end to end on test projects.
 
 The plugin lives in the `plugin/` folder, which is all that is distributed to whoever installs it. The rest of the repository (`docs/`, `AGENTS.md`, `.claude/`) is for whoever develops the plugin.
 
-- **`coordinate`** (skill): runs in your own session. It chooses which ready issues to start, launches an issue manager for each, brings to you the pull requests that need your test and the questions of the agents, and decides the order of the merges. It does not follow the steps of an issue, and it does not write or review code.
+- **`coordinate`** (skill, started with `play`): runs in your own session. It chooses which ready issues to start, launches an issue manager for each, brings to you the pull requests that need your test and the questions of the agents, and decides the order of the merges. It does not follow the steps of an issue, and it does not write or review code.
 - **`setup`** (skill): runs in your own session, in the project to set up. It looks at the project, proposes the tracker and the git host it uses, checks the tools they need, and goes through the configuration with you, up to the two project files. On a project that is already set up, it reviews the existing files with you.
 - **`issue-manager`** (agent): follows one issue until it is concluded. It launches the developer and the reviewer as subagents, checks what they report against the facts, prepares the workspace for your test, merges the approved pull request when the coordinator gives it the merge turn, and checks the cleanup after the merge.
 - **`developer`** (agent): takes one issue to a pull request with tests. It also addresses a review, brings the branch up to date and cleans up its workspace after the merge.
@@ -91,10 +91,10 @@ uv run <plugin folder>/scripts/validate-config.py .pianola/config.yaml
 In a project that has its `.pianola/config.yaml` and `.pianola/rules.md` (see "Set up a project"):
 
 ```
-/pianola:coordinate
+/pianola:play
 ```
 
-Pass issue references to work only on those: `/pianola:coordinate XXX-24 XXX-25`. If you only ask which issue is next, the coordinator answers and asks whether to start.
+Pass issue references to work only on those: `/pianola:play XXX-24 XXX-25`. If you only ask which issue is next, the coordinator answers and asks whether to start.
 
 ## License
 Pianola is released under the [Apache License 2.0](LICENSE).
