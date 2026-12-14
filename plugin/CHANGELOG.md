@@ -13,6 +13,7 @@ Changes not released yet go under "Unreleased", at the top. While the version is
 
 ### Added
 - The plugin is released under the Apache License 2.0: its folder holds `LICENSE` and `NOTICE`, and the manifest names the license.
+- The command `/pianola:play` starts the coordinator; `/pianola:coordinate` keeps working.
 
 ## 0.2.0
 
